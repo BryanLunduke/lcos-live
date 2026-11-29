@@ -1,0 +1,79 @@
+#!/bin/sh
+# LCOS 1.1 (editor 2026-11-28 CT): drop data-center NIC and switch firmware.
+#
+# auto/config builds with --firmware-chroot true, so live-build installs
+# every package that ships /lib/firmware files. That brings in firmware for
+# SmartNICs, switch ASICs and 10/25/40 GbE server cards that no LCOS
+# desktop or laptop has (about 218 MB installed):
+#   firmware-netronome         netronome/  (Agilio SmartNICs)       140.6 MB
+#   firmware-marvell-prestera  mrvl/prestera/ (switch ASICs)          59.0 MB
+#   firmware-cavium            liquidio/, cavium/ (LiquidIO, CNN55xx)   5.2 MB
+#   firmware-qlogic            qed/, qlogic/, ql2*00_fw.bin (FC/iSCSI)  4.6 MB
+#   firmware-myricom           myri10ge_*.dat (Myri-10G)               3.9 MB
+#   firmware-bnx2x             bnx2x/ (BCM57710/57711/57712 10GbE)     2.3 MB
+#   firmware-netxen            phanfw.bin (NetXen 10GbE)               2.1 MB
+# Nothing depends on them (firmware-libertas only Recommends
+# firmware-marvell-prestera). Purging the packages (instead of deleting
+# files) keeps dpkg consistent, and apt does not bring them back on
+# upgrades. Anyone who needs one can still "apt install" it.
+# firmware-bnx2 (NetXtreme II, older Dell/HP desktops) and all laptop and
+# desktop Wi-Fi, Ethernet, GPU, Bluetooth and audio firmware stay. Runs
+# before 0116-lcos-mark-manual. Any error fails the bake.
+set -eu
+
+drop="firmware-netronome firmware-marvell-prestera firmware-cavium \
+firmware-qlogic firmware-myricom firmware-bnx2x firmware-netxen"
+
+# Laptop/desktop firmware that must still be installed afterwards.
+keep="firmware-linux firmware-linux-nonfree firmware-misc-nonfree \
+firmware-amd-graphics firmware-intel-graphics firmware-intel-sound \
+firmware-intel-misc firmware-sof-signed firmware-iwlwifi firmware-realtek \
+firmware-atheros firmware-mediatek firmware-brcm80211 firmware-cirrus \
+firmware-nvidia-graphics firmware-nvidia-tesla-535-gsp firmware-bnx2 \
+firmware-libertas"
+
+installed() {
+	[ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null || true)" = installed ]
+}
+
+present=""
+for p in $drop; do
+	if installed "$p"; then
+		present="$present $p"
+	fi
+done
+
+if [ -n "$present" ]; then
+	# Refuse if the purge would take anything else with it.
+	# shellcheck disable=SC2086
+	gone=$(LC_ALL=C apt-get -s --purge remove $present |
+		awk '$1 == "Purg" || $1 == "Remv" { print $2 }' | sort -u)
+	bad=$(echo "$gone" | grep -vxF "$(echo $drop | tr ' ' '\n')" || true)
+	if [ -n "$bad" ]; then
+		echo "ERROR: purging the data-center firmware would also remove:" >&2
+		echo "$bad" >&2
+		exit 1
+	fi
+	# shellcheck disable=SC2086
+	DEBIAN_FRONTEND=noninteractive apt-get -y --purge remove $present
+fi
+
+for p in $drop; do
+	if installed "$p"; then
+		echo "ERROR: $p is still installed" >&2
+		exit 1
+	fi
+done
+for d in netronome mrvl/prestera liquidio qed bnx2x; do
+	if [ -e "/usr/lib/firmware/$d" ]; then
+		echo "ERROR: /usr/lib/firmware/$d still exists" >&2
+		exit 1
+	fi
+done
+for p in $keep; do
+	if ! installed "$p"; then
+		echo "ERROR: $p is not installed; laptop/desktop firmware must stay" >&2
+		exit 1
+	fi
+done
+echo "lcos-drop-datacenter-firmware: purged:${present:- (none were installed)}"
