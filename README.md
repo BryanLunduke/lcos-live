@@ -3,7 +3,7 @@
 > **1.1.0 track (opened 2026-11-12):** this repo's `master` is the LCOS 1.1.0
 > recipe, in development. Official 1.0.1 (`lcos-live-101-07`) is frozen on branch
 > **`lcos-1.0.1`** (hotfixes only; tag `lcos-1.0.1-release` on `b4d7bae`). Next
-> test bake: **`lcos-live-110-01.iso`**. lcos-base 1.1.0-2 caps dirty writeback
+> test bake: **`lcos-live-110-03.iso`**. lcos-base 1.1.0-2 caps dirty writeback
 > (LCOS #201; `SEED-system-1.1.0-2.txt`) and depends on libegl1. XLibre server
 > packages are 25.1.11-1+lcos2 (SingleDriver, #202).
 > lcos-base 1.1.0-3 adds firmware-mediatek to its copy of the backports apt pin

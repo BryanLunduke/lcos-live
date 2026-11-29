@@ -8,7 +8,7 @@ Working version: 1.1.0 - in development. Opened as a version bump only (identity
   Overlay live: https://lcos.lunduke.com/apt, lcosrepo1 master facb90f5 (1.0.1, signed; Release SHA256 6d1d0f03804d7005ff0ca9dc6e0c3fdf7a5265af3c95f959c3a226c6afd490be).
 1.0.1 hotfixes go on branch lcos-1.0.1; master is 1.1.0.
 Identity/overlay track: 1.1.0
-Next bake filename: lcos-live-110-01.iso (test bake; not published until approved)
+Next bake filename: lcos-live-110-03.iso (test bake; not published until approved; 110-02 was used)
 1.0.1 package versions (official 1.0.1):
   lcos-base 1.0.1-5, lcos-desktop-config 1.0.1-2, lcos-branding 1.0.1-3, Updates 1.0.1-1, About 1.0.1-1,
   Edit 1.0.1-1, Paint 1.0.1-1, City 1.0.1-1, firmware-sof-signed 2026.09.1-1, kernel LLK 7.2.15-lcos33,
@@ -86,6 +86,13 @@ Next bake filename: lcos-live-110-01.iso (test bake; not published until approve
     ~55 MB); Qt6/KF6 stay for Calamares. lunduke-video adds 18 packages (~67 MB, mostly libavfilter10
     deps). Upgraded systems keep an installed VLC. See SEED-lunduke-video-1.1.0-1.txt and
     SEED-lcos-desktop-config-1.1.0-4.txt. Not baked. No apt publish.
+  2026-11-29 (editor): installer fix after the lcos-live-110-02 test bake (UEFI install failed:
+    lcos-write-os-release not found, exit 127). Calamares' second try_remove listed libpython3.13;
+    autoremove had already purged it, so "apt-get --purge remove libpython3.13" read the name as a
+    regex and purged 31 packages (python3, lcos-base, lcos-desktop, xfce4, gdebi, ...).
+    libpython3.13 and libyaml-cpp0.8 come off the list (autoremove still takes both with calamares);
+    hook 0116 now fails the bake on any try_remove name with "." or "+", and allows "# autoremove:"
+    names from packages.conf. Image name lcos-live-110-03. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

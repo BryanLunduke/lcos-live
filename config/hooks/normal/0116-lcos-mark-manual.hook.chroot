@@ -94,6 +94,23 @@ if ! echo "$listed" | grep -qx calamares || ! echo "$listed" | grep -qx libqt6co
 	echo "ERROR: could not read the remove lists from $pconf" >&2
 	exit 1
 fi
+# Installer-only packages with "." or "+" in their names cannot be listed
+# (see below); packages.conf names them on "# autoremove: <name>" comment
+# lines instead. They are allowed to go, but only through autoremove.
+autorm=$(awk '/^[[:space:]]*#[[:space:]]*autoremove:[[:space:]]*[a-z0-9][a-z0-9.+-]*[[:space:]]*$/ { print $3 }' "$pconf" | sort -u)
+allowed=$(printf '%s\n%s\n' "$listed" "$autorm" | grep . | sort -u)
+
+# Calamares removes try_remove entries one at a time. A name that is no
+# longer installed by its turn is read by apt-get as a regex or glob if it
+# has "." or "+" in it ("libpython3.13" purged python3, lcos-base and
+# xfce4 in lcos-live-110-02), so only plain names are allowed.
+odd=$(echo "$listed" | grep -v '^[a-z0-9][a-z0-9-]*$' || true)
+if [ -n "$odd" ]; then
+	echo "ERROR: $pconf remove lists have names apt-get could read as a pattern:" >&2
+	echo "$odd" >&2
+	echo "Leave them to autoremove instead of listing them." >&2
+	exit 1
+fi
 installed_listed=""
 for p in $listed; do
 	if installed "$p"; then
@@ -109,7 +126,7 @@ check_removal() {
 	echo "lcos-mark-manual: $1 purges $(echo "$removed" | grep -c .) packages:"
 	echo "$removed" | tr '\n' ' '
 	echo
-	bad=$(echo "$removed" | grep -vxF "$listed" || true)
+	bad=$(echo "$removed" | grep -vxF "$allowed" || true)
 	if [ -n "$bad" ]; then
 		echo "ERROR: $1 would also purge packages that are not in $pconf:" >&2
 		echo "$bad" >&2
