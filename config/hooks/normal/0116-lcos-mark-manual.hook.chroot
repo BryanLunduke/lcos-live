@@ -18,8 +18,11 @@
 #     metapackages manual, so removing one Xfce piece cannot make Updates'
 #     "Remove Unused Packages" offer the whole desktop;
 #  3. marks a short list of user-facing command-line tools manual;
-#  4. simulates the Calamares removal plus autoremove and fails the bake if
-#     anything outside the known installer-only stack would be removed.
+#  4. simulates the Calamares removal plus autoremove, and the removal of
+#     every package in packages.conf's try_remove lists by name, and fails
+#     the bake if anything not listed there would be removed (1.1: the
+#     allowed set is read from /etc/calamares/modules/packages.conf instead
+#     of a regex here, so the two cannot drift apart).
 # Any error fails the bake.
 set -eu
 
@@ -66,30 +69,69 @@ if [ -n "$(apt-mark showauto fdisk)" ]; then
 fi
 echo "lcos-mark-manual: $(echo $mark | tr ' ' '\n' | sort -u | wc -l) packages marked manual"
 
-# 4. What Calamares' try_remove + autoremove will purge on an installed system.
+# 4. What Calamares' packages step will purge on an installed system.
 # The live image itself must have nothing to autoremove.
 if LC_ALL=C apt-get -s autoremove | grep -q '^Remv '; then
 	echo "ERROR: the live image has autoremovable packages:" >&2
 	LC_ALL=C apt-get -s autoremove | grep '^Remv ' >&2
 	exit 1
 fi
-removed=$(LC_ALL=C apt-get -s --purge --auto-remove remove \
+
+# The allowed set is exactly the try_remove/remove entries of Calamares'
+# packages.conf (live-boot, live-config, calamares, and since 1.1 the
+# explicit installer-only list: Qt6, KF6, kpmcore and their helpers).
+pconf=/etc/calamares/modules/packages.conf
+if [ ! -f "$pconf" ]; then
+	echo "ERROR: $pconf is missing" >&2
+	exit 1
+fi
+listed=$(awk '
+	/^[[:space:]]*-[[:space:]]*(try_remove|remove):[[:space:]]*$/ { op = 1; next }
+	/^[[:space:]]*-[[:space:]]*[a-z_]+:[[:space:]]*$/ { op = 0; next }
+	op && /^[[:space:]]+-[[:space:]]+[a-z0-9][a-z0-9.+-]*[[:space:]]*$/ { print $2 }
+' "$pconf" | sort -u)
+if ! echo "$listed" | grep -qx calamares || ! echo "$listed" | grep -qx libqt6core6t64; then
+	echo "ERROR: could not read the remove lists from $pconf" >&2
+	exit 1
+fi
+installed_listed=""
+for p in $listed; do
+	if installed "$p"; then
+		installed_listed="$installed_listed $p"
+	else
+		echo "lcos-mark-manual: note: $p (packages.conf remove list) is not installed"
+	fi
+done
+
+check_removal() {
+	# $1 = description; stdin = apt-get -s output
+	removed=$(awk '$1 == "Purg" || $1 == "Remv" { print $2 }' | sort -u)
+	echo "lcos-mark-manual: $1 purges $(echo "$removed" | grep -c .) packages:"
+	echo "$removed" | tr '\n' ' '
+	echo
+	bad=$(echo "$removed" | grep -vxF "$listed" || true)
+	if [ -n "$bad" ]; then
+		echo "ERROR: $1 would also purge packages that are not in $pconf:" >&2
+		echo "$bad" >&2
+		echo "Mark them manual in this hook, or add them to packages.conf if they are installer-only." >&2
+		exit 1
+	fi
+	if echo "$removed" | grep -Eq '^(lcos-|lunduke-)'; then
+		echo "ERROR: $1 would remove an LCOS package" >&2
+		exit 1
+	fi
+	if ! echo "$removed" | grep -qx calamares; then
+		echo "ERROR: $1 did not remove calamares" >&2
+		exit 1
+	fi
+}
+
+# a) The first try_remove plus autoremove (what Calamares runs first).
+LC_ALL=C apt-get -s --purge --auto-remove remove \
 	live-boot live-config live-config-sysvinit calamares |
-	awk '$1 == "Purg" || $1 == "Remv" { print $2 }' | sort -u)
-echo "lcos-mark-manual: installer removal purges $(echo "$removed" | wc -l) packages:"
-echo "$removed" | tr '\n' ' '
-echo
-# Installer-only stack: Calamares, its partitioner (kpmcore), Qt6/KF6, the
-# live-boot initramfs scripts, and Calamares' Python and YAML libraries.
-allowed='^(live-boot|live-boot-initramfs-tools|live-config|live-config-sysvinit|calamares|libkpmcore[0-9]+|kio6|kded6|kwallet6|libkf6.*|libqt6.*|libqca-qt6-2|libpolkit-qt6-1-1|libpython3\.[0-9]+|libyaml-cpp[0-9.]+|libts0t64|libxcb-cursor0|libxcb-res0|libb2-1|libpwquality1|libpwquality-common|libcrack2)$'
-bad=$(echo "$removed" | grep -Ev "$allowed" || true)
-if [ -n "$bad" ]; then
-	echo "ERROR: removing the installer would also purge packages outside the installer stack:" >&2
-	echo "$bad" >&2
-	echo "Mark them manual in this hook, or extend the allowed list if they are installer-only." >&2
-	exit 1
-fi
-if ! echo "$removed" | grep -qx calamares; then
-	echo "ERROR: the removal simulation did not remove calamares" >&2
-	exit 1
-fi
+	check_removal "removing the installer plus autoremove"
+# b) Every listed package that is installed, removed by name. Nothing
+#    outside the list (no reverse dependency) may go with them.
+# shellcheck disable=SC2086
+LC_ALL=C apt-get -s --purge remove $installed_listed |
+	check_removal "removing the packages.conf list by name"
