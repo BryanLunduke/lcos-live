@@ -1,27 +1,34 @@
 SEED LCOS lunduke-video 1.1.0-1 2026-11-28
-Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release, no tag.
-Editor 2026-11-28: package Lunduke Video for hardware testing and LCOS 1.1,
-and replace VLC with it.
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Editor 2026-11-28: merge the Lunduke Video 1.1.0 version PR, rebuild the deb
+for LCOS 1.1, then bake a test ISO (ISO bake is a later step).
 
 lunduke-video 1.1.0-1 amd64
   Built on the box (Debian trixie, g++ 14.2.0-19) with
-  dpkg-buildpackage -us -uc -b -d from BryanLunduke/LundukeVideo master
-  38399fa79f917049916c57e4110974d54507f27c (merge of PR #2). Source tree
-  unchanged except one debian/changelog entry 1.1.0-1 added in the
-  build copy (the repo's changelog stops at 0.1.0-1; not pushed).
+  dpkg-buildpackage -us -uc -b -d from BryanLunduke/LundukeVideo
+  e5d90ff47fa99d6e5f89a678bbc0b2e16fd6bbb8 (squash-merge of PR #3).
+  Annotated tag v1.1.0-1 (tag object bcb8417a) points at that commit,
+  matching the other 1.1 app tags. Source tree was not modified.
   libmpv-dev is not installed on the build host (it would remove
   libjack-jackd2-0, which qemu-system-gui needs): headers extracted from
   libmpv-dev 0.40.0-3+deb13u1 plus a shim mpv.pc that links the installed
   libmpv2. Meson tests: time_format, playback_policy, no_qt all OK.
   Hardening=+all (PIE, stack protector, FORTIFY, RELRO, BIND_NOW).
   Ships /usr/share/doc/lunduke-video/copyright and changelog.Debian.gz.
-  lintian: 0 errors; warnings appstream url-homepage-missing,
-  copyright-without-copyright-notice, no-manual-page (repo-side fixes).
-  meson project version is still 0.1.0, so the binary reports 0.1.0.
+  meson project version is 1.1.0; `lunduke-video --version` is not a
+  CLI option (prints "unknown option" and opens the GUI). About dialog
+  shows 1.1.0 and "Copyright 2026 Bryan Lunduke". debian/copyright is
+  "Copyright: 2026 Bryan Lunduke".
+  lintian: 0 errors; warning no-manual-page only (the previous appstream
+  and copyright-notice warnings are gone).
   Depends: libmpv2 (>= 0.29), gtkmm 3, libepoxy0, librsvg2-common,
   desktop-file-utils, gtk-update-icon-cache. No Qt.
-  Installed on the 110-01 build chroot (overlay): pulls 17 packages,
-  ~67 MB (libmpv2, libavfilter10 and its flite/pocketsphinx/lapack deps).
-  Size 60044 bytes.
+  llvmpipe smoke: 8/8 launches on a fresh Xvfb+xfwm4 each time showed
+  a picture and quit cleanly (q, exit 0). LIBGL_ALWAYS_SOFTWARE=1.
+  Size 59884 bytes.
 
-2ef98459293e62aad304f198ce507889e6102ee21c7fb0bb0bc0e187c8247d25  lunduke-video_1.1.0-1_amd64.deb
+032bbea9872684d7cb19a71d28b85e6c5e4b2f9f8892ca614659bb5c518fbded  lunduke-video_1.1.0-1_amd64.deb
+
+Superseded box-built deb from 38399fa7 (PR #2, meson still 0.1.0,
+SHA256 2ef98459293e62aad304f198ce507889e6102ee21c7fb0bb0bc0e187c8247d25)
+moved to gitignored superseded/lunduke-video_1.1.0-1_amd64-38399fa7.deb.
