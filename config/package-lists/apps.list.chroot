@@ -1,5 +1,4 @@
 brave-origin
-vlc
 # Lunduke Terminal is the default terminal (hook 5020 pins
 # x-terminal-emulator). Command Center is the settings front end.
 # Recommends are off, so list the retro fonts here. These are every
@@ -42,6 +41,9 @@ libsdl-mixer1.2
 aisleriot
 maelstrom
 lunduke-paint
+# Lunduke Video (GTK 3 + libmpv, no Qt) replaces VLC as the video player.
+# lcos-desktop-config 1.1.0-4 makes it the video MIME default. Editor 2026-11-28.
+lunduke-video
 lunduke-edit
 lunduke-about
 lcos-appimage-thumbnailer

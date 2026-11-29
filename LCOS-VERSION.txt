@@ -79,6 +79,13 @@ Next bake filename: lcos-live-110-01.iso (test bake; not published until approve
     SteelSeries, LeapRAID, NXP IW61x, Morse Micro HaLow); 1153 modules. New kernel release 7.3.6-lunduke:
     package list and 0095 hook KVER updated. Image + headers + meta seeded (no linux-libc-dev).
     lcos33 debs moved to superseded/ (gitignored). See SEED-llk-7.3.6-lcos34.txt. Not baked. No apt publish.
+  2026-11-28 (editor): Lunduke Video replaces VLC. lunduke-video 1.1.0-1 (LundukeVideo master
+    38399fa7, PR #2; GTK 3 + libmpv, no Qt) seeded and listed in apps.list.chroot; vlc removed from
+    apps.list.chroot. lcos-desktop-config 1.1.0-4 makes it the default for the 14 video MIME types it
+    declares and Depends on it. With VLC gone, vlc-plugin-qt and all of Qt5 leave the ISO (34 packages,
+    ~55 MB); Qt6/KF6 stay for Calamares. lunduke-video adds 18 packages (~67 MB, mostly libavfilter10
+    deps). Upgraded systems keep an installed VLC. See SEED-lunduke-video-1.1.0-1.txt and
+    SEED-lcos-desktop-config-1.1.0-4.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
