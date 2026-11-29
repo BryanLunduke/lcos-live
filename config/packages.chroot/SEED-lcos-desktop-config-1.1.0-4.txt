@@ -1,0 +1,22 @@
+SEED LCOS lcos-desktop-config 1.1.0-4 2026-11-28
+Built with LC_ALL=C packaging/build-110-system-debs.sh --only lcos-desktop-config
+(dpkg-deb, unsigned), copied in by hand; SHA256SUMS line replaced in place
+to keep its order. Testing only. No ISO bake, no apt publish.
+Replaces: lcos-desktop-config 1.1.0-3 (moved to superseded/, not committed;
+packaging/debs keeps it).
+
+Lunduke Video replaces VLC as the video player. /etc/xdg/mimeapps.list and
+/etc/skel/.config/mimeapps.list (and the includes.chroot copies) map the 14
+video types org.lunduke.LundukeVideo.desktop declares to it: video/mp4,
+video/x-matroska, video/webm, video/ogg, video/x-msvideo, video/quicktime,
+video/x-flv, video/x-ms-wmv, video/mpeg, video/mp2t, video/3gpp,
+video/3gpp2, video/x-m4v, video/x-ogm+ogg. Depends adds lunduke-video.
+No panel, menu or favorites entry pointed at VLC, so nothing else changed.
+Unpacked diff vs 1.1.0-3: the two mimeapps.list files and changelog.gz;
+control (version, Depends, description) and md5sums.
+Checked in an overlay of the 110-01 build chroot: gio mime video/mp4,
+video/x-matroska, video/webm, video/x-msvideo, video/quicktime all report
+org.lunduke.LundukeVideo.desktop.
+lcos-base stays 1.1.0-3 (VLC is only named in its libegl1 rationale text).
+
+61c16048464bfb15853dc1047fb3d3cfe8252b7832a075cb17810ea65af6890f  lcos-desktop-config_1.1.0-4_all.deb
