@@ -1,6 +1,6 @@
 #!/bin/bash
-# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-4 (Depends libegl1 so glamor keeps EGL after autoremove; 1.1.0-3 was the SingleDriver snippet, LCOS #202; 1.1.0-2 was the dirty writeback cap, LCOS #201). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-2 (Lunduke Terminal default, Command Center settings menu and hot-plug display divert, 2026-11-12). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
-# (lcos-base Depends and pin as 1.0.1-5, incl. less; lcos-desktop-config 1.1.0-2 is the terminal and Command Center change):
+# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-4 (1.1.0-3 plus the SingleDriver snippet naming XLibre 25.1.11-1+lcos3; 1.1.0-3 added firmware-mediatek to the backports pin, 2026-11-27; 1.1.0-2 was the dirty writeback cap, LCOS #201, and the SingleDriver snippet plus Depends libegl1, #202). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-4 (Lunduke Video replaces VLC as the video MIME default and is a Depends, 2026-11-28; 1.1.0-3 was NoDisplay for Print Settings, Advanced Network Configuration, Bluetooth Manager, Bluetooth Adapters, Panel, and Volume Control, 2026-11-27; 1.1.0-2 was Lunduke Terminal, Command Center, and the hot-plug display divert). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
+# (lcos-base Depends and pin as 1.0.1-5, incl. less, plus libegl1; lcos-desktop-config 1.1.0-4 is the Lunduke Video MIME default):
 # lcos-base (identity 1.1.0; Depends eject, cifs-utils, keyutils,
 # gvfs-backends, dialog as 0.9.2-5; ships the lcos-amd-backports.pref apt pin
 # incl. i386 Mesa, #129), lcos-branding, lcos-desktop-config,
@@ -8,6 +8,8 @@
 # lcos-desktop, lcos-theme-clearlooks, lcos-zork.
 # Copied from build-101-system-debs.sh. Usage:
 #   packaging/build-110-system-debs.sh [--seed] [--only pkg[,pkg...]]
+# lcos-bootmenu 1.1.0-1 is the UEFI rEFInd picker and the GRUB theme.
+# It is not a version bump of any other package.
 # --seed copies the debs into config/packages.chroot, moves older versions
 # of the same packages there to packages.chroot/superseded/ (gitignored), and rewrites SHA256SUMS for every top-level deb.
 # Builds straight from packaging/src/<pkg>. Editor signs later.
@@ -33,7 +35,7 @@ build() {
 	done
 	find "$root" -path "$root/DEBIAN" -prune -o -type d -exec chmod 0755 {} +
 	# executables we ship
-	for x in usr/local/sbin/lcos-write-os-release usr/lib/lcos/lcos-display-fix usr/lib/lcos/plymouth-quit-greeter usr/bin/lcos-appimage-thumbnailer usr/lib/lcos/lcos-reboot-required etc/grub.d/05_lcos_quirks usr/libexec/system-sleep/lcos-sleep; do
+	for x in usr/local/sbin/lcos-write-os-release usr/lib/lcos/lcos-display-fix usr/lib/lcos/plymouth-quit-greeter usr/bin/lcos-appimage-thumbnailer usr/lib/lcos/lcos-reboot-required etc/grub.d/05_lcos_quirks etc/grub.d/06_lcos_bootmenu usr/sbin/lcos-bootmenu usr/libexec/system-sleep/lcos-sleep; do
 		[ -f "$root/$x" ] && chmod 0755 "$root/$x"
 	done
 	local out="$DEBDIR/${name}_${ver}_all.deb"
@@ -44,11 +46,12 @@ build() {
 
 VER=0.9.4-1
 BASEVER=1.1.0-4
-DCVER=1.1.0-2
+DCVER=1.1.0-4
 BRVER=1.1.0-1
 ZORKVER=1.1.0-1
-ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-zork) echo "$ZORKVER";; *) echo "$VER";; esac; }
-PKGS="lcos-branding lcos-base lcos-desktop-config lcos-appimage-thumbnailer lcos-archive-keyring lcos-desktop lcos-theme-clearlooks lcos-zork"
+BOOTVER=1.1.0-1
+ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
+PKGS="lcos-branding lcos-base lcos-desktop-config lcos-appimage-thumbnailer lcos-archive-keyring lcos-desktop lcos-theme-clearlooks lcos-zork lcos-bootmenu"
 SEED=
 while [ $# -gt 0 ]; do
 	case "$1" in

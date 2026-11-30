@@ -5,7 +5,7 @@ reversioned so it sorts above that hotfix. Not recompiled.
 Tag xlibre-xserver-25.1.11 = ec1f2d37daa1450d8452abb547de4546321d7bb9,
 plus cherry-picks of 54a4b5f67 and 7d7a6c513 (SingleDriver, XLibre PR #1749).
 Patches: packaging/xlibre/hotfix-202/. Recipe, meson command, and why +lcos3: packaging/XLIBRE.md.
-Xorg is byte-identical to +lcos2 (BuildID 61c36fb470d674050d83680064715fadb75d5382).
+The XLibre server binary is byte-identical to +lcos2 (BuildID 61c36fb470d674050d83680064715fadb75d5382).
 NEEDED still has libnettle.so.8, libunwind.so.8, and libGL.so.1.
 ABI unchanged: input 26.0, video 28.0, extension 11.0, module dir /usr/lib/xorg/modules/xlibre-25.
 Reversioned (7): xserver-xlibre-core 2:, xserver-xlibre-common 2:, xserver-xlibre / xlibre /
@@ -18,14 +18,15 @@ Version: +lcos3, not +lcos1.1. dpkg compares 1+lcos3 > 1+lcos2. 1+lcos1.1 is les
   1+lcos2 because the number after lcos is 1 versus 2. 1.1+lcos1 would sort higher but
   leaves the +lcosN series used since 25.1.9.
 XLibre PR #4080 (merge c66273f7, revert of 2e425acb3, crash #4076 on AMD 9070/9060 XT)
-  is not in this build. It drops libxserver_glx from the Xorg link and needs a rebuild.
+  is not in this build. It drops libxserver_glx from the XLibre server link and needs a rebuild.
 ServerFlags snippet is not in these debs. It ships in lcos-base 1.1.0-4
-(/usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf; first added in 1.1.0-3).
-Without that file the backport does nothing. This server no longer Depends
-on libegl1 (+lcos1 did). lcos-base 1.1.0-4 depends on it, and
-xlibre.list.chroot lists it.
-Replaces the 25.1.11-1+lcos1 server and metapackages; rollback copies in
-packaging/debs/xlibre-25.1.11-1+lcos1-rollback/.
+(/usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf). That package is
+master's 1.1.0-3 (firmware-mediatek pin, dirty writeback, Depends libegl1)
+plus this snippet. Without that file the backport does nothing. This server
+no longer Depends on libegl1 (+lcos1 did). lcos-base 1.1.0-4 depends on it,
+base.list.chroot lists it, and xlibre.list.chroot lists it.
+Replaces the seeded 25.1.11-1+lcos2 server and metapackages. +lcos1 rollback
+copies stay in packaging/debs/xlibre-25.1.11-1+lcos1-rollback/.
 
 c5d9fb765810145720afaba0989d23654c0c0d59ba5d2717907af655a168067e  xlibre-x11-common_25.1.11-1+lcos3_all.deb
 d84b0094229d7a7e18bece2efd48297434c5c3ff945678be109c0343f829ed06  xlibre_25.1.11-1+lcos3_amd64.deb

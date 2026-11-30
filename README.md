@@ -3,15 +3,14 @@
 > **1.1.0 track (opened 2026-11-12):** this repo's `master` is the LCOS 1.1.0
 > recipe, in development. Official 1.0.1 (`lcos-live-101-07`) is frozen on branch
 > **`lcos-1.0.1`** (hotfixes only; tag `lcos-1.0.1-release` on `b4d7bae`). Next
-> test bake: **`lcos-live-110-01.iso`**. lcos-base 1.1.0-4 depends on libegl1
-> so glamor keeps EGL if Qt or VLC is removed (`SEED-system-1.1.0-4.txt`).
-> lcos-base 1.1.0-3 turns SingleDriver on (LCOS #202). XLibre server is
-> 25.1.11-1+lcos3 (`SEED-xlibre-25.1.11-1+lcos3.txt`), the 1.0.2 build
-> reversioned so it sorts above +lcos2. lcos-base 1.1.0-2 caps dirty writeback
-> (LCOS #201).
+> test bake: **`lcos-live-110-03.iso`**. lcos-base 1.1.0-4 keeps the 1.1.0-3
+> firmware-mediatek pin and the libegl1 dependency, and ships the SingleDriver
+> snippet for XLibre 25.1.11-1+lcos3 (`SEED-system-1.1.0-4.txt`,
+> `SEED-xlibre-25.1.11-1+lcos3.txt`). lcos-base 1.1.0-2 caps dirty writeback
+> (LCOS #201; `SEED-system-1.1.0-2.txt`).
 > Current versions and seeds: `LCOS-VERSION.txt`, `config/packages.chroot/SHA256SUMS`
 > and the `config/packages.chroot/SEED-*.txt` notes (apps 1.1.0-1, system 1.1.0-1,
-> lcos-base 1.1.0-4, LLK 7.2.15-lcos33).
+> lcos-base 1.1.0-4, XLibre 25.1.11-1+lcos3, LLK 7.3.6-lcos34).
 > The 1.0.1, 1.0.0, 0.9.x and 0.8 notes below are kept for history.
 
 Lunduke Computer Operating System. Devuan Excalibur live ISO with XLibre,
@@ -37,9 +36,9 @@ Public apt overlay remains the signed **0.7** tree (`lcosrepo1` master `53439b7`
 - Mirror: set in `auto/config`. Build-time fetches are pinned to FAU over HTTPS;
   the installed system's apt sources use `deb.devuan.org` (#163)
 - Init: sysvinit (`--initsystem sysvinit`, `sysvinit-core`, `live-config-sysvinit`)
-- Kernel (default ISO): **Lunduke Linux Kernel** (`linux-image-7.2.15-lunduke`, 1.1.0);
+- Kernel (default ISO): **Lunduke Linux Kernel** (`linux-image-7.3.6-lunduke`, 1.1.0);
   live-build `--linux-packages none` + `kernel-lunduke.list.chroot`. Seeded
-  7.2.15-lcos33 debs (see `config/packages.chroot/SEED-llk-7.2.15-lcos33.txt`). When the
+  7.3.6-lcos34 debs (Linux 7.3.6; see `config/packages.chroot/SEED-llk-7.3.6-lcos34.txt`). When the
   kernel release changes, keep the package list, `KVER` in
   `config/hooks/live/0095-lunduke-initramfs.hook.chroot` and the seeded debs in step. Bake
   override: `helpers/binary_linux-image` — see `helpers/README-LLK-BAKE.md`.

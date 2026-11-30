@@ -146,69 +146,54 @@ drivers were **not** rebuilt. Details and SHA256s: `config/packages.chroot/SEED-
 | xserver-xlibre-video-all | 1:25.1.11-1+lcos1 | e2eb436353f7ea6b75c9f88c94959d5337ee6ee0bf50486cb4f683ceb8c09d6b |
 | xserver-xlibre | 1:25.1.11-1+lcos1 | 4aa7391aa6a88f01d6a16eb2e601af616591c81aaf42593ef5385be26adb1f84 |
 
-## Update: 25.1.11-1+lcos3 (2026-11-12, America/Chicago)
+## Update: 25.1.11-1+lcos2 (2026-11-12, America/Chicago)
 
-LCOS 1.1.0 port of the 1.0.2 #202 hotfix (lcos-live PR #17). Dev/test on
-master only. Not baked. No apt publish. No GitHub release. Identity stays
-1.1.0 (os-release, issue, Calamares, iso volume are not touched).
-
-The seven server and metapackage debs are the PR #17 `+lcos2` build,
-reversioned to `+lcos3`. They were not compiled again. `Xorg` is
-byte-identical to that build (BuildID `61c36fb470d674050d83680064715fadb75d5382`).
-NEEDED still includes `libnettle.so.8`, `libunwind.so.8`, and `libGL.so.1`.
-`strings` has `SingleDriver`. `xorg.conf(5)` documents it. Source is tag
-**xlibre-xserver-25.1.11** (`ec1f2d37daa1450d8452abb547de4546321d7bb9`) plus
-the two cherry-picks below. Patches: `packaging/xlibre/hotfix-202/`. The
-third commit on XLibre PR #1749 (`f06db2d6c`) was not taken. ABI is still
-input 26.0 / video 28.0 / extension 11.0, so the drivers were not rebuilt.
-`xserver-xlibre-video-amdgpu` SHA256 is still
-`3e03da6ec399fadcf588f55f61504b3fc13124cbd770b153811b8afbd2bd5c67`.
+Port of the LCOS 1.0.2 #202 hotfix onto the 1.1 tree. The seven debs are the
+same bytes as tag `lcos-1.0.2-release` (commit 951696e9). Built from the same
+tag as 25.1.11-1+lcos1
+(**xlibre-xserver-25.1.11** = `ec1f2d37daa1450d8452abb547de4546321d7bb9`) plus two
+cherry-picks of XLibre master, applied cleanly with `git apply`:
 
 | Patch | Upstream commit | What |
 |---|---|---|
 | `packaging/xlibre/hotfix-202/0001-xfree86-common-introduce-SingleDriver-server-flag.patch` | `54a4b5f670de257c83cdb8b6a743a1592e2e78d4` | SingleDriver server flag |
 | `packaging/xlibre/hotfix-202/0002-xfree86-man-add-SingleDriver-server-flag-to-man-page.patch` | `7d7a6c513be268483ecb52ceb341d5600a7878c5` | man page |
 
+The third commit on XLibre PR #1749 (`f06db2d6c`) was not included. The amdgpu DDX was
+not rebuilt: ABI is still input 26.0 / video 28.0 / extension 11.0
+(`legacy_nvidia_padding=false` selects `SET_ABI_VERSION(28, 0)`; pkg-config still
+prints the raw `28.128.0` and that value is still ignored). Drivers stay at +lcos1.
+`xserver-xlibre-video-amdgpu` SHA256 is unchanged
+(`3e03da6ec399fadcf588f55f61504b3fc13124cbd770b153811b8afbd2bd5c67`).
+
 The option does nothing unless a config turns it on. That file is
-`/usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf` in **lcos-base 1.1.0-4**
-(added in 1.1.0-3; `ServerFlags` / `Option "SingleDriver" "on"`). It is not
-in the xserver deb. A later ServerFlags section can set it off.
+`/usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf` in **lcos-base 1.1.0-2**,
+not in the xserver deb. `/usr/share/X11/xorg.conf.d` is where lcos-base already
+shipped X server policy. A later ServerFlags section can set SingleDriver off.
 
-`xserver-xlibre-core` 2:25.1.11-1+lcos3 does not depend on `libegl1`
-(`+lcos1` did). Glamor dlopens libEGL through libepoxy. Qt and VLC were
-the other packages that pulled it in, so removing either and running
-autoremove can drop it. **lcos-base 1.1.0-4** depends on `libegl1`, and
-`config/package-lists/xlibre.list.chroot` lists it so the ISO keeps it.
+### Build environment
 
-### Why +lcos3
+Devuan Excalibur amd64 chroot, `debootstrap --variant=minbase` with
+`helpers/debootstrap-excalibur`, mirror `https://ftp.fau.de/devuan/merged`.
+Keyring package on that mirror is **devuan-keyring 2025.08.09** (the 2026.01.13
+keyring named in the 25.1.11 note is not published there now). libc6
+**2.41-12+deb13u4**. Toolchain: gcc **14.2.0** (Debian 14.2.0-19), meson **1.7.0**,
+ninja **1.12.1**. `libunwind-dev` 1.8.1-0.1 and `nettle-dev` 3.10.1-1 were
+installed. The xfont development package on Excalibur is `libxfont-dev`
+(1:2.0.6-1+deb13u1), which provides libxfont2. Unsigned `dpkg-deb`. No ISO bake,
+no apt publish.
 
-The repo's X revision is `25.1.11-1+lcosN` (epoch 2 on
-`xserver-xlibre-core` and `xserver-xlibre-common`, epoch 1 on the
-metapackages). `+lcos1` is what master shipped. `+lcos2` is the 1.0.2
-hotfix. `dpkg --compare-versions` says `2:25.1.11-1+lcos3` is greater than
-`2:25.1.11-1+lcos2`, and the same for epoch 1: after the shared prefix
-`1+lcos` the numbers 3 and 2 decide it.
+### Meson command
 
-`+lcos1.1` does not sort above `+lcos2`. The number after `lcos` is 1
-versus 2, so the `.1` is never compared. A Debian revision of `1.1+lcos1`
-does sort above `1+lcos2` (`.` sorts after `+`), but it leaves the
-`+lcosN` series this tree has used since 25.1.9. `+lcos3` stays in that
-series, so an upgrade from master's `+lcos1` or from the 1.0.2 `+lcos2`
-packages selects it.
-
-Control fields that embed the revision (`Version`, `Depends` lower bounds,
-`Provides` versions) say `+lcos3`. Payload files are the `+lcos2` files.
-`xserver-xlibre-core` and `xserver-xlibre-common` also gain a changelog
-stanza for `+lcos3`; their other files match `+lcos2`. The five
-metapackage / `xlibre-x11-common` payloads match `+lcos2` entirely.
-Previous `+lcos1` debs of these seven packages are in
-`packaging/debs/xlibre-25.1.11-1+lcos1-rollback/`.
-
-### Meson command (the one that produced the +lcos2 binaries)
-
-Excalibur chroot, libc6 2.41-12+deb13u4, gcc 14.2.0, meson 1.7.0, ninja
-1.12.1. `libunwind-dev` and `nettle-dev` installed. Recorded with the
-1.0.2 build and not re-run for `+lcos3`:
+Run from the patched tag checkout. This is the command that produced the debs.
+`-Dsha1=libnettle` and `-Dlibunwind=true` are explicit because the defaults do
+not select them: sha1 `auto` prefers libmd when `libmd-dev` is installed, and
+libunwind defaults to false. That is the 25.1.11 drift (SHA1 from libmd, no
+libunwind, no SECURITY extension). `-Dxcsecurity=true` turns the extension back
+on. `-Dglamor=true`, `-Dudev=true` and `-Dudev_kms=true` match what 25.1.9 and
+25.1.11 shipped. Xephyr, Xnest, Xvfb and xfbdev stay off, as in the 25.1.9 recipe.
+GLX stays linked into Xorg; that comes from upstream 25.1.11 (2e425acb3), not
+from a meson drift, and was left as upstream shipped it.
 
 ```
 meson setup /tmp/xlibre-build \
@@ -234,25 +219,82 @@ meson setup /tmp/xlibre-build \
   -Ddocs-pdf=false
 ```
 
-`-Dsha1=libnettle` and `-Dlibunwind=true` are explicit: sha1 `auto` prefers
-libmd when `libmd-dev` is present, and libunwind defaults to false.
+Meson 1.7.0 reported `xcsecurity: true`, `libunwind: true`, `sha1: libnettle`,
+`seatd_libseat: true`, `systemd_logind: false`. Generated `dix-config.h` has
+`#define XCSECURITY 1`, `#define HAVE_LIBUNWIND` and
+`#define HAVE_SHA1_IN_LIBNETTLE 1`. `ninja` then
+`DESTDIR=... ninja install`. Packaged files are the same set as 25.1.11-1+lcos1
+(no headers, no Xephyr/Xvfb). Binaries stripped.
 
-### XLibre PR #4080 is not in this build
+### Checks
 
-[X11Libre/xserver#4080](https://github.com/X11Libre/xserver/pull/4080)
-merged to `release/25.1` on 2026-11-12 (merge
-`c66273f7b623b7eba3e5b7cf958794673c918525`, patch commit
-`6f3d19537721929b639d69739bb0873fdcc0747b`). It deletes `libxserver_glx`
-from `xorg_link` in `hw/xfree86/meson.build`, reverting
-`2e425acb3514e637cfdd8a3f93ae140976069992`. That is the fix for the crash
-in X11Libre issue #4076 (AMD Radeon 9070 / 9060 XT). It is one line, and
-it applies on top of 25.1.11.
+`Xorg -version` prints `XLibre X Server 1.25.1.11`. NEEDED on the packaged Xorg:
+libnettle.so.8 and libunwind.so.8 are back (25.1.9 had them; 25.1.11-1+lcos1 had
+libmd.so.0 and no libunwind). libGL.so.1 is still needed, as in 25.1.11-1+lcos1.
+Glamor dlopens libEGL through libepoxy, and this xserver deb does not Depend
+on libegl1. lcos-base 1.1.0-2 does, and `base.list.chroot` lists it, so
+autoremove cannot drop it when Qt or VLC is removed.
+`Xorg -help` lists SECURITY as a runtime extension; the shipped 25.1.11-1+lcos1
+binary does not. `strings` contains `SingleDriver` and
+`Allowing %s one driver to add non-GPU screens`. `xorg.conf(5)` documents
+SingleDriver. An Xvfb built from the same tree with the same options except
+`-Dxvfb=true -Ddocs=false` came up on `:99`; `xdpyinfo` reported vendor XLibre,
+release 12501011, and the extension list included SECURITY.
+`Xorg -showopts` segfaults in this chroot for both this binary and the shipped
+25.1.11-1+lcos1 binary (null deref while scanning modules), so it was not used
+as the SingleDriver check.
 
-It is not in these debs. The `+lcos2` binary still links `libGL.so.1`
-because of `2e425acb3`, and that link was left as upstream 25.1.11 shipped
-it. Taking #4080 means compiling Xorg again. That would no longer be the
-PR #17 build, and it would change NEEDED and the shlibdeps line. A later
-1.1 rebuild can take the revert. It was not added to the 1.0.2 hotfix.
+25.1.11-1+lcos1 debs of the seven rebuilt packages are in
+`packaging/debs/xlibre-25.1.11-1+lcos1-rollback/`.
+
+| Package | Version | SHA256 |
+|---|---|---|
+| xlibre-x11-common | 1:25.1.11-1+lcos2 | f99127db9fca72c0f6aa0746f922c32410e33d2b6691def3760e17567c906fdf |
+| xlibre | 1:25.1.11-1+lcos2 | e068f7cb6da9e24e813572db25e291b0c5aca58726ffb889e428b2e65f95c0f0 |
+| xserver-xlibre-common | 2:25.1.11-1+lcos2 | 88e3cf2d087e0fd7d5bd39ed9498efdf4d2181e132e2d4398fe886f3875a52a1 |
+| xserver-xlibre-core | 2:25.1.11-1+lcos2 | 5347d94ed6587f9f2e5fb2df193d658d0bd8c99d9647e1e517a4d9f734bc9a2b |
+| xserver-xlibre-input-all | 1:25.1.11-1+lcos2 | 36891a07e013a8a6d8509f558e36f41b474ae125bf401c6c59fa539b9d996289 |
+| xserver-xlibre-video-all | 1:25.1.11-1+lcos2 | 8e086a2ce2560c4e3b5c05b26402089476c8cbbbc36aeeb412d05edec1553d1e |
+| xserver-xlibre | 1:25.1.11-1+lcos2 | 053663afe0080915eb69dc8f6ed35a27c661b533fd9117d38d8d165e1e053120 |
+
+## Update: 25.1.11-1+lcos3 (2026-11-30)
+
+The seeded XLibre server and metapackages are `25.1.11-1+lcos3`. They are
+the `+lcos2` build above, reversioned so an upgrade from either `+lcos1` or
+`+lcos2` selects them. They were not compiled again. The XLibre server
+binary is byte-identical to that build (BuildID
+`61c36fb470d674050d83680064715fadb75d5382`). NEEDED still includes
+`libnettle.so.8`, `libunwind.so.8`, and `libGL.so.1`. `strings` has
+`SingleDriver`. `xorg.conf(5)` documents it. Source is tag
+**xlibre-xserver-25.1.11** (`ec1f2d37daa1450d8452abb547de4546321d7bb9`) plus
+the two cherry-picks in `packaging/xlibre/hotfix-202/`. The third commit on
+XLibre PR #1749 (`f06db2d6c`) was not taken. ABI is unchanged, so the
+drivers stay `+lcos1`. `xserver-xlibre-video-amdgpu` SHA256 is still
+`3e03da6ec399fadcf588f55f61504b3fc13124cbd770b153811b8afbd2bd5c67`.
+
+`+lcos1.1` does not sort above `+lcos2`. After the shared prefix `1+lcos`,
+the numbers 1 and 2 decide it, so the `.1` is never compared. A revision of
+`1.1+lcos1` would sort higher (`.` sorts after `+`) but it leaves the
+`+lcosN` series used since 25.1.9. `+lcos3` stays in that series.
+
+Control fields that embed the revision (`Version`, `Depends` lower bounds,
+`Provides` versions) say `+lcos3`. `xserver-xlibre-core` and
+`xserver-xlibre-common` also gain a `+lcos3` changelog stanza. The other
+five payloads match `+lcos2`. Previous `+lcos1` debs of these seven
+packages stay in `packaging/debs/xlibre-25.1.11-1+lcos1-rollback/`.
+
+[XLibre PR #4080](https://github.com/X11Libre/xserver/pull/4080) (merge
+`c66273f7b623b7eba3e5b7cf958794673c918525`, patch
+`6f3d19537721929b639d69739bb0873fdcc0747b`) is not in this build. It drops
+`libxserver_glx` from the server link, which is the fix for the crash in
+X11Libre issue #4076 (AMD Radeon 9070 / 9060 XT). Taking it means compiling
+the server again, so these debs would no longer be the 1.0.2 binaries.
+
+The option is turned on by
+`/usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf` in **lcos-base
+1.1.0-4**. That package is master's 1.1.0-3 (firmware-mediatek pin, dirty
+writeback sysctl, `Depends: libegl1`) plus this snippet. `libegl1` is also
+listed in `base.list.chroot` and `xlibre.list.chroot`.
 
 | Package | Version | SHA256 |
 |---|---|---|
@@ -263,4 +305,4 @@ PR #17 build, and it would change NEEDED and the shlibdeps line. A later
 | xserver-xlibre-input-all | 1:25.1.11-1+lcos3 | 9fee90c3afcbbb06f1d26f48487a291517789e533aaa5e5ac1990ef0453acb1f |
 | xserver-xlibre-video-all | 1:25.1.11-1+lcos3 | 65c8f0db13a899d03cb5b905adf675bb217240bb085c188442ec15671a7eddd5 |
 | xserver-xlibre | 1:25.1.11-1+lcos3 | 347fd4172a690e86fa3e36de550ce8de1c1e40ddc98608c1b24670ceb947d04a |
-| lcos-base | 1.1.0-4 | d7ffe03ebad0eaabc04474edb4536e119252d9c5cff2d83a622ff7f4f0bd70f0 |
+| lcos-base | 1.1.0-4 | c54cf090742985643bba118f90b2a8e3d05652e78c945f8cf7eabeaddcc39f07 |

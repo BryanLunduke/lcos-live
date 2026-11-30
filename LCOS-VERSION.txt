@@ -1,6 +1,6 @@
 LCOS 1.1.0 recipe tree (git: BryanLunduke/lcos-live master)
 Opened 2026-11-12 (America/Chicago) from official 1.0.1.
-Working version: 1.1.0 - in development. This open is a version bump only (identity and the three system debs). No functional changes. Kernel 7.4 is not started.
+Working version: 1.1.0 - in development. Opened as a version bump only (identity and the three system debs). Kernel: LLK 7.3.6-lcos34 (Linux 7.3.6) since 2026-11-27.
 1.0.1 freeze point (last release):
   ISO lcos-live-101-07.iso, SHA256 5730641a4ec90ba188df463d0f77261494f333d4005869fc29c97ad33cd53841, 1557233664 bytes.
   The 101-07 bake used a preseeded stock Debian librsvg2-bin_2.60.0+dfsg-1+deb13u1 as a build-env workaround.
@@ -8,7 +8,7 @@ Working version: 1.1.0 - in development. This open is a version bump only (ident
   Overlay live: https://lcos.lunduke.com/apt, lcosrepo1 master facb90f5 (1.0.1, signed; Release SHA256 6d1d0f03804d7005ff0ca9dc6e0c3fdf7a5265af3c95f959c3a226c6afd490be).
 1.0.1 hotfixes go on branch lcos-1.0.1; master is 1.1.0.
 Identity/overlay track: 1.1.0
-Next bake filename: lcos-live-110-01.iso (test bake; not published until approved)
+Next bake filename: lcos-live-110-03.iso (test bake; not published until approved; 110-02 was used)
 1.0.1 package versions (official 1.0.1):
   lcos-base 1.0.1-5, lcos-desktop-config 1.0.1-2, lcos-branding 1.0.1-3, Updates 1.0.1-1, About 1.0.1-1,
   Edit 1.0.1-1, Paint 1.0.1-1, City 1.0.1-1, firmware-sof-signed 2026.09.1-1, kernel LLK 7.2.15-lcos33,
@@ -23,20 +23,86 @@ Next bake filename: lcos-live-110-01.iso (test bake; not published until approve
     copy cannot sit entirely in the page cache. procps 2:4.0.4-9devuan1 is already on the ISO and
     its init script runs sysctl --system at boot. ntfs-3g and exfatprogs were already listed.
     Not baked. No apt publish.
-  2026-11-12: lcos-base 1.1.0-3 (SEED-system-1.1.0-3.txt) and XLibre 25.1.11-1+lcos3
-    (SEED-xlibre-25.1.11-1+lcos3.txt). Port of the 1.0.2 #202 hotfix onto this track.
-    /usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf sets ServerFlags Option
-    SingleDriver on. The server debs are the 1.0.2 +lcos2 build (tag
-    xlibre-xserver-25.1.11 plus 54a4b5f67 and 7d7a6c513, meson xcsecurity /
-    libunwind / sha1=libnettle) reversioned to +lcos3 so they sort above +lcos2.
-    +lcos1.1 does not. Identity stays 1.1.0. XLibre PR #4080 is not in this build.
+  2026-11-19: port of the 1.0.2 hotfixes from branch lcos-1.0.1 at tag lcos-1.0.2-release
+    (951696e9). XLibre server and metapackages are 25.1.11-1+lcos2, the same debs as 1.0.2
+    (SingleDriver cherry-picks of XLibre PR #1749, #202). Drivers stay +lcos1. lcos-base stays
+    1.1.0-2 (not published, so no bump): Depends libegl1, and ships
+    /usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf. libegl1 is also in base.list.chroot.
+    1.0.2 identity strings and lcos-branding 1.0.2-1 were not brought over. Not baked.
+    No apt publish. No tag.
+  2026-11-27 (editor): firmware-mediatek pinned to excalibur-backports 20260916-1~bpo13+1
+    (lcos-amd-backports.pref, same upstream drop as the other pinned firmware) and listed in
+    hardware.list.chroot. Adds MT7927 and MT7902 Wi-Fi firmware for LLK 7.3.6 mt7925e/mt7921e
+    and newer MT7925 firmware (ISO had excalibur 20250410-2). lcos-base's copy of the pin is
+    not rebuilt in that commit (see next entry). Not baked. No apt publish.
+  2026-11-27 (editor): lcos-base 1.1.0-3 (SEED-system-1.1.0-3.txt): its copy of
+    /etc/apt/preferences.d/lcos-amd-backports.pref adds firmware-mediatek to the 990 pin,
+    identical to config/archives/lcos-amd-backports.pref, so installed systems keep
+    following excalibur-backports for it. Replaces 1.1.0-2 in config/packages.chroot.
+    Depends unchanged. Not baked. No apt publish.
+  lcos-bootmenu 1.1.0-1 (new package, not a bump of any other package): UEFI
+    installs use rEFInd 0.14.2 as the picker and chainload the existing GRUB
+    (cryptodisk, $lcos_quirks, update-grub, hidden timeout 0, "Boot options"
+    opens the GRUB menu). BIOS and the live ISO use the navy GRUB theme
+    (DejaVu, smooth badge, 16x16 desktop-image kept). Package scripts do not
+    write the ESP; Calamares runs `lcos-bootmenu install` after GRUB on a new
+    UEFI install only. refind/install_to_esp is forced false. Secure Boot is
+    unchanged (unsigned kernel, no shim/MOK). Seeded for the next bake
+    (SEED-lcos-bootmenu-1.1.0-1.txt). Not baked. No apt publish.
+  2026-11-22: lcos-desktop-config stays 1.1.0-2 (not published, so no bump).
+    lcos-settings stays 1.1.0-1. NoDisplay overrides, same mechanism as the
+    twelve already shipped, in packaging/src and the identical
+    includes.chroot copies: Window Manager opens
+    lcos-settings --page=window-manager. Window Manager Tweaks opens
+    --page=window-tweaks. Workspaces and Color Profiles are
+    hidden and are not redirected. Screensaver, Panel Preferences, Settings
+    Editor, pavucontrol, nm-connection-editor, blueman, and
+    system-config-printer stay in the menu. Seeded deb is unchanged.
     Not baked. No apt publish.
-  2026-11-12: lcos-base 1.1.0-4 (SEED-system-1.1.0-4.txt): Depends libegl1.
-    xserver-xlibre-core 2:25.1.11-1+lcos3 no longer depends on it (+lcos1 did).
-    Glamor dlopens libEGL through libepoxy, so removing Qt or VLC and running
-    autoremove can drop libegl1. xlibre.list.chroot lists it for the ISO.
-    Updates installs with Recommends off, so the Depends reaches upgraders.
-    SingleDriver snippet unchanged. Identity stays 1.1.0.
+  2026-11-27: lcos-desktop-config 1.1.0-3 (SEED-lcos-desktop-config-1.1.0-3.txt).
+    NoDisplay overrides, same /usr/local/share/applications mechanism and
+    identical includes.chroot copies, hide Print Settings
+    (system-config-printer.desktop), Advanced Network Configuration
+    (nm-connection-editor.desktop), Bluetooth Manager
+    (blueman-manager.desktop), Bluetooth Adapters
+    (blueman-adapters.desktop), Panel (panel-preferences.desktop), and
+    Volume Control. Trixie and Devuan excalibur pavucontrol 6.1-1 ship
+    org.pulseaudio.pavucontrol.desktop, not pavucontrol.desktop. The
+    packages stay installed. nm-applet, the blueman applet, and the
+    panel right-click Preferences action (xfce4-panel --preferences)
+    are unchanged. Check for Updates, Settings Editor, Thunar
+    Preferences, and Synaptic stay in the menu. Not baked. No apt publish.
+  2026-11-27 (editor): kernel LLK 7.3.6-lcos34 (lunduke-linux-kernel #31, master 7ddc16ae; no tag yet)
+    replaces 7.2.15-lcos33 as the LCOS 1.1 kernel. Linux 7.3.6 (7.3 expected to be the next LTS); lcos33
+    config carried forward with olddefconfig plus 12 new 7.3 drivers (RTL8922DE Wi-Fi 7, AW88399 Legion
+    speakers, SOF AMD ACP7X, AMD SFH tablet mode, Yoga Book 9 dock, AMD PMF util, MSI Claw, HyperX,
+    SteelSeries, LeapRAID, NXP IW61x, Morse Micro HaLow); 1153 modules. New kernel release 7.3.6-lunduke:
+    package list and 0095 hook KVER updated. Image + headers + meta seeded (no linux-libc-dev).
+    lcos33 debs moved to superseded/ (gitignored). See SEED-llk-7.3.6-lcos34.txt. Not baked. No apt publish.
+  2026-11-28 (editor): Lunduke Video replaces VLC. lunduke-video 1.1.0-1 (LundukeVideo master
+    38399fa7, PR #2; GTK 3 + libmpv, no Qt) seeded and listed in apps.list.chroot; vlc removed from
+    apps.list.chroot. lcos-desktop-config 1.1.0-4 makes it the default for the 14 video MIME types it
+    declares and Depends on it. With VLC gone, vlc-plugin-qt and all of Qt5 leave the ISO (34 packages,
+    ~55 MB); Qt6/KF6 stay for Calamares. lunduke-video adds 18 packages (~67 MB, mostly libavfilter10
+    deps). Upgraded systems keep an installed VLC. See SEED-lunduke-video-1.1.0-1.txt and
+    SEED-lcos-desktop-config-1.1.0-4.txt. Not baked. No apt publish.
+  2026-11-29 (editor): installer fix after the lcos-live-110-02 test bake (UEFI install failed:
+    lcos-write-os-release not found, exit 127). Calamares' second try_remove listed libpython3.13;
+    autoremove had already purged it, so "apt-get --purge remove libpython3.13" read the name as a
+    regex and purged 31 packages (python3, lcos-base, lcos-desktop, xfce4, gdebi, ...).
+    libpython3.13 and libyaml-cpp0.8 come off the list (autoremove still takes both with calamares);
+    hook 0116 now fails the bake on any try_remove name with "." or "+", and allows "# autoremove:"
+    names from packages.conf. Image name lcos-live-110-03. Not baked. No apt publish.
+  2026-11-30: lcos-base 1.1.0-4 (SEED-system-1.1.0-4.txt) and XLibre
+    25.1.11-1+lcos3 (SEED-xlibre-25.1.11-1+lcos3.txt). SingleDriver (#202).
+    The seeded XLibre server and metapackages are the 1.0.2 +lcos2 build
+    reversioned to +lcos3 so they sort above +lcos2. Drivers stay +lcos1.
+    +lcos1 rollback stays in packaging/debs/xlibre-25.1.11-1+lcos1-rollback/.
+    lcos-base 1.1.0-4 is master's 1.1.0-3 (firmware-mediatek pin, dirty
+    writeback, Depends libegl1) plus
+    /usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf naming +lcos3.
+    Stale lcos-base 1.1.0-2/-3/-4 debs built before that pin are not seeded.
+    XLibre PR #4080 is not in this build. Image name stays lcos-live-110-03.
     Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).

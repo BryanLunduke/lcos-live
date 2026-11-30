@@ -172,18 +172,26 @@ Description: LCOS 1.1.0 identity, GRUB drop-in, X/boot-order system config
  zeroes the matching *_ratio. procps is already on the ISO (Depends of
  lightdm, eudev, cups, ucf, gnumeric) and its sysvinit script runs
  sysctl --system at boot, which loads /usr/lib/sysctl.d. Postinst
- applies the file on upgrade outside a chroot. Depends unchanged.
- 1.1.0-3: ships /usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf
- (#202) so the XLibre server stops after the first driver that found a
- primary screen. That option is implemented by xserver-xlibre-core
- 2:25.1.11-1+lcos3 (same binaries as the 1.0.2 hotfix's +lcos2) and
- does nothing in an older server. A later ServerFlags section can set
- SingleDriver off. Identity stays 1.1.0. Depends unchanged from
- 1.1.0-2. Editor 2026-11-12.
- 1.1.0-4: Depends libegl1. xserver-xlibre-core 2:25.1.11-1+lcos3 no
- longer depends on it (+lcos1 did). Glamor dlopens libEGL through
- libepoxy, so removing Qt or VLC and running autoremove can drop
- libegl1 and leave glamor without EGL. Updates installs with
- Recommends off, so this is a Depends. Also listed in
- xlibre.list.chroot. The SingleDriver snippet is unchanged. Identity
- stays 1.1.0. Editor 2026-11-12.
+ applies the file on upgrade outside a chroot.
+ Also ships /usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf
+ (#202) so the XLibre server stops after the first driver that found
+ a primary screen. That option is implemented by xserver-xlibre-core
+ 2:25.1.11-1+lcos2 and does nothing in an older server. A later
+ ServerFlags section can set SingleDriver off. Depends libegl1.
+ Glamor dlopens libEGL through libepoxy. Qt5, Qt6 and VLC are the only
+ packages that pulled libegl1 onto the ISO, and they mark it auto, so
+ removing them and running autoremove deleted it and broke glamor.
+ xserver-xlibre-core 2:25.1.11-1+lcos2 does not depend on libegl1.
+ Updates installs with Recommends off, so this is a Depends. Also
+ listed in base.list.chroot. Version stays 1.1.0-2 (1.1.0 has not
+ been published). Editor 2026-11-19.
+ 1.1.0-3: the apt pin also takes firmware-mediatek from
+ excalibur-backports (20260916-1~bpo13+1): MT7927 and MT7902 Wi-Fi
+ firmware for LLK 7.3.6 mt7925e/mt7921e and newer MT7925 firmware.
+ Matches config/archives/lcos-amd-backports.pref. Editor 2026-11-27.
+ 1.1.0-4: rebuilt from 1.1.0-3. The firmware-mediatek pin, dirty
+ writeback sysctl, and Depends (including libegl1) are unchanged.
+ The SingleDriver snippet comment names xserver-xlibre-core
+ 2:25.1.11-1+lcos3 (XLibre PR #1749; the same binaries as 1.0.2's
+ +lcos2). ServerFlags Option "SingleDriver" "on" is unchanged.
+ Editor 2026-11-30.
