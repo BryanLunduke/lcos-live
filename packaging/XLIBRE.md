@@ -256,3 +256,53 @@ as the SingleDriver check.
 | xserver-xlibre-input-all | 1:25.1.11-1+lcos2 | 36891a07e013a8a6d8509f558e36f41b474ae125bf401c6c59fa539b9d996289 |
 | xserver-xlibre-video-all | 1:25.1.11-1+lcos2 | 8e086a2ce2560c4e3b5c05b26402089476c8cbbbc36aeeb412d05edec1553d1e |
 | xserver-xlibre | 1:25.1.11-1+lcos2 | 053663afe0080915eb69dc8f6ed35a27c661b533fd9117d38d8d165e1e053120 |
+
+## Update: 25.1.11-1+lcos3 (2026-11-30)
+
+The seeded XLibre server and metapackages are `25.1.11-1+lcos3`. They are
+the `+lcos2` build above, reversioned so an upgrade from either `+lcos1` or
+`+lcos2` selects them. They were not compiled again. The XLibre server
+binary is byte-identical to that build (BuildID
+`61c36fb470d674050d83680064715fadb75d5382`). NEEDED still includes
+`libnettle.so.8`, `libunwind.so.8`, and `libGL.so.1`. `strings` has
+`SingleDriver`. `xorg.conf(5)` documents it. Source is tag
+**xlibre-xserver-25.1.11** (`ec1f2d37daa1450d8452abb547de4546321d7bb9`) plus
+the two cherry-picks in `packaging/xlibre/hotfix-202/`. The third commit on
+XLibre PR #1749 (`f06db2d6c`) was not taken. ABI is unchanged, so the
+drivers stay `+lcos1`. `xserver-xlibre-video-amdgpu` SHA256 is still
+`3e03da6ec399fadcf588f55f61504b3fc13124cbd770b153811b8afbd2bd5c67`.
+
+`+lcos1.1` does not sort above `+lcos2`. After the shared prefix `1+lcos`,
+the numbers 1 and 2 decide it, so the `.1` is never compared. A revision of
+`1.1+lcos1` would sort higher (`.` sorts after `+`) but it leaves the
+`+lcosN` series used since 25.1.9. `+lcos3` stays in that series.
+
+Control fields that embed the revision (`Version`, `Depends` lower bounds,
+`Provides` versions) say `+lcos3`. `xserver-xlibre-core` and
+`xserver-xlibre-common` also gain a `+lcos3` changelog stanza. The other
+five payloads match `+lcos2`. Previous `+lcos1` debs of these seven
+packages stay in `packaging/debs/xlibre-25.1.11-1+lcos1-rollback/`.
+
+[XLibre PR #4080](https://github.com/X11Libre/xserver/pull/4080) (merge
+`c66273f7b623b7eba3e5b7cf958794673c918525`, patch
+`6f3d19537721929b639d69739bb0873fdcc0747b`) is not in this build. It drops
+`libxserver_glx` from the server link, which is the fix for the crash in
+X11Libre issue #4076 (AMD Radeon 9070 / 9060 XT). Taking it means compiling
+the server again, so these debs would no longer be the 1.0.2 binaries.
+
+The option is turned on by
+`/usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf` in **lcos-base
+1.1.0-4**. That package is master's 1.1.0-3 (firmware-mediatek pin, dirty
+writeback sysctl, `Depends: libegl1`) plus this snippet. `libegl1` is also
+listed in `base.list.chroot` and `xlibre.list.chroot`.
+
+| Package | Version | SHA256 |
+|---|---|---|
+| xlibre-x11-common | 1:25.1.11-1+lcos3 | c5d9fb765810145720afaba0989d23654c0c0d59ba5d2717907af655a168067e |
+| xlibre | 1:25.1.11-1+lcos3 | d84b0094229d7a7e18bece2efd48297434c5c3ff945678be109c0343f829ed06 |
+| xserver-xlibre-common | 2:25.1.11-1+lcos3 | 430fc544b28fb06f05baef46c9dd3e420114eca2817dbed57b23ebda44fc01c3 |
+| xserver-xlibre-core | 2:25.1.11-1+lcos3 | 8eec6ac88bf66ba58aaf813ec12a6158fc685bbf31e3aade1b73a2e902c4717e |
+| xserver-xlibre-input-all | 1:25.1.11-1+lcos3 | 9fee90c3afcbbb06f1d26f48487a291517789e533aaa5e5ac1990ef0453acb1f |
+| xserver-xlibre-video-all | 1:25.1.11-1+lcos3 | 65c8f0db13a899d03cb5b905adf675bb217240bb085c188442ec15671a7eddd5 |
+| xserver-xlibre | 1:25.1.11-1+lcos3 | 347fd4172a690e86fa3e36de550ce8de1c1e40ddc98608c1b24670ceb947d04a |
+| lcos-base | 1.1.0-4 | c54cf090742985643bba118f90b2a8e3d05652e78c945f8cf7eabeaddcc39f07 |

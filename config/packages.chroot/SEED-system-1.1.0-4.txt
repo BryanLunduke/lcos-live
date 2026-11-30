@@ -1,0 +1,20 @@
+SEED LCOS lcos-base 1.1.0-4 2026-11-30 (built by LC_ALL=C packaging/build-110-system-debs.sh --seed --only lcos-base)
+Rebuilt so the seeded lcos-base is master's 1.1.0-3 plus the SingleDriver
+snippet that names XLibre 25.1.11-1+lcos3. Testing only.
+No ISO bake / no apt publish / no GitHub release. Identity stays 1.1.0.
+Replaces: lcos-base 1.1.0-3 (moved to superseded/, kept in packaging/debs and git history).
+The 1.1.0-2/-3/-4 debs built before the firmware-mediatek pin are not seeded.
+lcos-base 1.1.0-4:
+  Keeps 1.1.0-3: /etc/apt/preferences.d/lcos-amd-backports.pref pins
+  firmware-mediatek to excalibur-backports, the dirty writeback sysctl,
+  and Depends including libegl1.
+  /usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf is the #202 snippet
+  (ServerFlags / Option "SingleDriver" "on"). The comment names
+  xserver-xlibre-core 2:25.1.11-1+lcos3 (same binaries as 1.0.2's +lcos2).
+  Unpacked diff vs master's 1.1.0-3: that snippet and changelog.gz.
+  Control archive also changes: version, description, md5sums. Installed-Size 240.
+lcos-desktop-config stays 1.1.0-4. lcos-branding stays 1.1.0-1.
+Kernel stays LLK 7.3.6-lcos34. XLibre server seed is 25.1.11-1+lcos3.
+Next test bake stays lcos-live-110-03.
+
+c54cf090742985643bba118f90b2a8e3d05652e78c945f8cf7eabeaddcc39f07  lcos-base_1.1.0-4_all.deb

@@ -1,5 +1,5 @@
 Package: lcos-base
-Version: 1.1.0-3
+Version: 1.1.0-4
 Section: admin
 Priority: optional
 Architecture: all
@@ -189,3 +189,9 @@ Description: LCOS 1.1.0 identity, GRUB drop-in, X/boot-order system config
  excalibur-backports (20260916-1~bpo13+1): MT7927 and MT7902 Wi-Fi
  firmware for LLK 7.3.6 mt7925e/mt7921e and newer MT7925 firmware.
  Matches config/archives/lcos-amd-backports.pref. Editor 2026-11-27.
+ 1.1.0-4: rebuilt from 1.1.0-3. The firmware-mediatek pin, dirty
+ writeback sysctl, and Depends (including libegl1) are unchanged.
+ The SingleDriver snippet comment names xserver-xlibre-core
+ 2:25.1.11-1+lcos3 (XLibre PR #1749; the same binaries as 1.0.2's
+ +lcos2). ServerFlags Option "SingleDriver" "on" is unchanged.
+ Editor 2026-11-30.
