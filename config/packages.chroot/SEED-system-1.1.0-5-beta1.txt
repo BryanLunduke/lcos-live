@@ -1,0 +1,20 @@
+SEED LCOS 1.1 Beta 1 identity and channel 2026-12-02 (built by packaging/build-110-system-debs.sh --seed --only lcos-base,lcos-archive-keyring)
+Editor 2026-12-02 10:33 AM CT: Beta series approved; separate signed suite lcos-beta;
+versions stay 1.1.0-N (no ~beta); Beta 1 shows "LCOS 1.1 Beta 1"; final shows "LCOS 1.1.0".
+No ISO bake / no apt publish / no lcosrepo1 push / no GitHub release.
+lcos-base 1.1.0-5 (replaces 1.1.0-4, moved to superseded/):
+  identity from packaging/lcos-release.conf via packaging/lcos-identity.sh:
+  PRETTY_NAME "LCOS 1.1 Beta 1", VERSION "1.1 Beta 1 (excalibur)", VERSION_ID 1.1.0-beta1,
+  issue/issue.net "LCOS 1.1 Beta 1". Depends, pins and scripts unchanged from 1.1.0-4.
+lcos-archive-keyring 1.1.0-1 (replaces 0.9.4-1, moved to superseded/):
+  /etc/apt/sources.list.d/lcos-overlay.list -> https://lcos.lunduke.com/apt lcos-beta main
+  /etc/apt/preferences.d/lcos-beta.pref: o=LCOS,n=lcos-beta at 700 (lcos.pref: n=excalibur 700).
+  Neither is a conffile. Key unchanged (5A01 D4BD CDD1 E153 1D45 6A75 60D6 E7F6 CBD6 D572).
+  Beta only: published to lcos-beta, never to excalibur. LCOS 1.0.x never sees it.
+ISO copies: config/includes.chroot/etc/apt/sources.list.d/lcos-overlay.list (lcos-beta) and
+  config/includes.chroot/etc/apt/preferences.d/lcos-beta.pref.
+Bake: config/apt/apt.conf (build-only) sends lcos.lunduke.com to a closed port, so the chroot
+  apt-get update does not fail on the unpublished lcos-beta suite.
+
+48aa066e7ef9b05bcfdb3a8ffecdb3b086d497c1ba17bfcb2410fde6e5a9801a  lcos-base_1.1.0-5_all.deb
+ecbb74c2856df298110f4670a22fbc6150f5b6311e8007f3e6b6f51c998b2453  lcos-archive-keyring_1.1.0-1_all.deb

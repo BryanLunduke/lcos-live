@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-4 (1.1.0-3 plus the SingleDriver snippet naming XLibre 25.1.11-1+lcos3; 1.1.0-3 added firmware-mediatek to the backports pin, 2026-11-27; 1.1.0-2 was the dirty writeback cap, LCOS #201, and the SingleDriver snippet plus Depends libegl1, #202). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-4 (Lunduke Video replaces VLC as the video MIME default and is a Depends, 2026-11-28; 1.1.0-3 was NoDisplay for Print Settings, Advanced Network Configuration, Bluetooth Manager, Bluetooth Adapters, Panel, and Volume Control, 2026-11-27; 1.1.0-2 was Lunduke Terminal, Command Center, and the hot-plug display divert). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
+# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-5 is identity LCOS 1.1 Beta 1 from packaging/lcos-release.conf (2026-12-02); lcos-archive-keyring 1.1.0-1 is the lcos-beta channel (list and n=lcos-beta 700 pin; lcos-beta suite only, never excalibur). lcos-base 1.1.0-4 (1.1.0-3 plus the SingleDriver snippet naming XLibre 25.1.11-1+lcos3; 1.1.0-3 added firmware-mediatek to the backports pin, 2026-11-27; 1.1.0-2 was the dirty writeback cap, LCOS #201, and the SingleDriver snippet plus Depends libegl1, #202). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-4 (Lunduke Video replaces VLC as the video MIME default and is a Depends, 2026-11-28; 1.1.0-3 was NoDisplay for Print Settings, Advanced Network Configuration, Bluetooth Manager, Bluetooth Adapters, Panel, and Volume Control, 2026-11-27; 1.1.0-2 was Lunduke Terminal, Command Center, and the hot-plug display divert). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
 # (lcos-base Depends and pin as 1.0.1-5, incl. less, plus libegl1; lcos-desktop-config 1.1.0-4 is the Lunduke Video MIME default):
 # lcos-base (identity 1.1.0; Depends eject, cifs-utils, keyutils,
 # gvfs-backends, dialog as 0.9.2-5; ships the lcos-amd-backports.pref apt pin
@@ -45,12 +45,13 @@ build() {
 }
 
 VER=0.9.4-1
-BASEVER=1.1.0-4
+BASEVER=1.1.0-5
+KEYVER=1.1.0-1
 DCVER=1.1.0-4
 BRVER=1.1.0-1
 ZORKVER=1.1.0-1
 BOOTVER=1.1.0-1
-ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
+ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-archive-keyring) echo "$KEYVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
 PKGS="lcos-branding lcos-base lcos-desktop-config lcos-appimage-thumbnailer lcos-archive-keyring lcos-desktop lcos-theme-clearlooks lcos-zork lcos-bootmenu"
 SEED=
 while [ $# -gt 0 ]; do
@@ -61,6 +62,8 @@ while [ $# -gt 0 ]; do
 	esac
 	shift
 done
+# LCOS 1.1 Beta (2026-12-02): identity files come from packaging/lcos-release.conf.
+case " $PKGS " in *" lcos-base "*) "$ROOT/packaging/lcos-identity.sh" check ;; esac
 for p in $PKGS; do build "$p" "$(ver_of "$p")"; done
 
 if [ -n "$SEED" ]; then

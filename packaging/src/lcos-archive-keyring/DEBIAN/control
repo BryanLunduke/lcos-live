@@ -1,12 +1,12 @@
 Package: lcos-archive-keyring
-Version: 0.9.4-1
+Version: 1.1.0-1
 Section: misc
 Priority: optional
 Architecture: all
-Installed-Size: 60
+Installed-Size: 68
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Description: LCOS archive signing keyring and overlay apt source
+Description: LCOS archive signing keyring and overlay apt source (1.1 Beta)
  Public keyring for the LCOS overlay at https://lcos.lunduke.com/apt
  plus /etc/apt/sources.list.d/lcos-overlay.list (signed-by this key).
  .
@@ -18,3 +18,11 @@ Description: LCOS archive signing keyring and overlay apt source
  Local edits may be overwritten on upgrade; add extras in another .list.
  .
  Unsigned package; editor signs the archive later. Do not replace this key.
+ .
+ 1.1.0-1 (LCOS 1.1 Beta channel): lcos-overlay.list points at the
+ lcos-beta suite instead of excalibur, and
+ /etc/apt/preferences.d/lcos-beta.pref pins o=LCOS,n=lcos-beta at 700
+ (lcos.pref gives n=excalibur 700). Neither is a conffile, so the final
+ 1.1.0 keyring overwrites the list back to excalibur and dpkg removes
+ the pin. This version is published only in lcos-beta, never in
+ excalibur, so LCOS 1.0.x systems never receive it. Key unchanged.

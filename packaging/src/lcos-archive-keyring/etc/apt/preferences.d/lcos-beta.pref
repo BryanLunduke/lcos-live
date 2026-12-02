@@ -1,0 +1,8 @@
+# LCOS 1.1 Beta channel (lcos-archive-keyring 1.1.0-1). Not a conffile:
+# the final 1.1.0 keyring no longer ships it, so dpkg removes it.
+# /etc/apt/preferences.d/lcos.pref gives n=excalibur (Devuan and the
+# excalibur overlay) 700. The lcos-beta suite has its own codename, so
+# without this it would get 500 and lose to Devuan for packages in both.
+Package: *
+Pin: release o=LCOS,n=lcos-beta
+Pin-Priority: 700

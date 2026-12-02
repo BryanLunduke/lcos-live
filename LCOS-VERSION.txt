@@ -1,6 +1,6 @@
 LCOS 1.1.0 recipe tree (git: BryanLunduke/lcos-live master)
 Opened 2026-11-12 (America/Chicago) from official 1.0.1.
-Working version: 1.1.0 - in development. Opened as a version bump only (identity and the three system debs). Kernel: LLK 7.3.6-lcos34 (Linux 7.3.6) since 2026-11-27.
+Working version: 1.1.0 - in development (identity: LCOS 1.1 Beta 1, packaging/lcos-release.conf). Opened as a version bump only (identity and the three system debs). Kernel: LLK 7.3.6-lcos34 (Linux 7.3.6) since 2026-11-27.
 1.0.1 freeze point (last release):
   ISO lcos-live-101-07.iso, SHA256 5730641a4ec90ba188df463d0f77261494f333d4005869fc29c97ad33cd53841, 1557233664 bytes.
   The 101-07 bake used a preseeded stock Debian librsvg2-bin_2.60.0+dfsg-1+deb13u1 as a build-env workaround.
@@ -104,6 +104,20 @@ Next bake filename: lcos-live-110-03.iso (test bake; not published until approve
     Stale lcos-base 1.1.0-2/-3/-4 debs built before that pin are not seeded.
     XLibre PR #4080 is not in this build. Image name stays lcos-live-110-03.
     Not baked. No apt publish.
+  2026-12-02 (editor 10:33 AM CT): LCOS 1.1 Beta series. Identity LCOS 1.1 Beta 1
+    (PRETTY_NAME "LCOS 1.1 Beta 1", VERSION_ID 1.1.0-beta1, ISO volume "LCOS 1.1 Beta 1").
+    All identity files (lcos-base os-release x2, issue, issue.net, lcos-write-os-release;
+    the includes.chroot copies; hook 8900; Calamares branding.desc; auto/config and
+    config/binary ISO volume) now come from packaging/lcos-release.conf via
+    packaging/lcos-identity.sh (apply|check; the system-deb build refuses on drift).
+    Final 1.1 will be LCOS_LABEL="1.1.0", VERSION_ID 1.1.0. Versions stay 1.1.0-N (no ~beta).
+    lcos-base 1.1.0-5 (identity only). lcos-archive-keyring 1.1.0-1: apt source
+    lcos-beta main and pin o=LCOS,n=lcos-beta 700 (not conffiles), Beta channel only:
+    goes to the lcos-beta suite, never to excalibur; 1.0.x systems are unaffected.
+    ISO's own lcos-overlay.list and lcos-beta.pref match. Build-only apt.conf sends
+    lcos.lunduke.com to a closed port during the bake. See SEED-system-1.1.0-5-beta1.txt.
+    lcosrepo1 lcos-beta suite staged locally only (not pushed, not signed). Not baked.
+    No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

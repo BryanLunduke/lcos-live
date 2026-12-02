@@ -11,6 +11,8 @@ MIRROR="http://deb.devuan.org/merged"
 BUILD_MIRROR="https://ftp.fau.de/devuan/merged"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 DSCRIPT="${HERE}/helpers/debootstrap-excalibur"
+# ISO volume label comes from the single identity file (packaging/lcos-identity.sh).
+. "${HERE}/packaging/lcos-release.conf"
 lb config noauto \
 	--mode debian \
 	--system live \
@@ -48,7 +50,7 @@ lb config noauto \
 	--binary-images iso-hybrid \
 	--iso-application "LCOS" \
 	--iso-publisher "The Lunduke Journal" \
-	--iso-volume "LCOS 1.1.0" \
+	--iso-volume "${LCOS_ISO_VOLUME}" \
 	--image-name "lcos-live-110-03" \
 	--linux-packages "none" \
 	--bootappend-live "boot=live components hostname=LCOS username=lcos user-password=live quiet splash loglevel=2" \

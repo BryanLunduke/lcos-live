@@ -1,4 +1,7 @@
 # LCOS thin signed overlay (https://lcos.lunduke.com/ → GitHub Pages).
 # Editor owns DNS + signing key. Do NOT add xlibre-deb.github.io here.
 # Distro-managed apt source — do not hand-edit; add extras in another .list.
-deb [signed-by=/usr/share/keyrings/lcos-archive-keyring.gpg] https://lcos.lunduke.com/apt excalibur main
+# LCOS 1.1 Beta channel (lcos-archive-keyring 1.1.0-1): this system follows
+# the lcos-beta suite only. The final 1.1.0 keyring points it back to
+# excalibur. LCOS 1.0.x systems never see this file or this suite.
+deb [signed-by=/usr/share/keyrings/lcos-archive-keyring.gpg] https://lcos.lunduke.com/apt lcos-beta main

@@ -3,14 +3,17 @@
 > **1.1.0 track (opened 2026-11-12):** this repo's `master` is the LCOS 1.1.0
 > recipe, in development. Official 1.0.1 (`lcos-live-101-07`) is frozen on branch
 > **`lcos-1.0.1`** (hotfixes only; tag `lcos-1.0.1-release` on `b4d7bae`). Next
-> test bake: **`lcos-live-110-03.iso`**. lcos-base 1.1.0-4 keeps the 1.1.0-3
+> test bake: **`lcos-live-110-03.iso`**. Identity is **LCOS 1.1 Beta 1** from
+> `packaging/lcos-release.conf` (lcos-base 1.1.0-5; Beta channel keyring
+> lcos-archive-keyring 1.1.0-1 -> lcos-beta suite; `SEED-system-1.1.0-5-beta1.txt`).
+> lcos-base 1.1.0-4 kept the 1.1.0-3
 > firmware-mediatek pin and the libegl1 dependency, and ships the SingleDriver
 > snippet for XLibre 25.1.11-1+lcos3 (`SEED-system-1.1.0-4.txt`,
 > `SEED-xlibre-25.1.11-1+lcos3.txt`). lcos-base 1.1.0-2 caps dirty writeback
 > (LCOS #201; `SEED-system-1.1.0-2.txt`).
 > Current versions and seeds: `LCOS-VERSION.txt`, `config/packages.chroot/SHA256SUMS`
 > and the `config/packages.chroot/SEED-*.txt` notes (apps 1.1.0-1, system 1.1.0-1,
-> lcos-base 1.1.0-4, XLibre 25.1.11-1+lcos3, LLK 7.3.6-lcos34).
+> lcos-base 1.1.0-5, XLibre 25.1.11-1+lcos3, LLK 7.3.6-lcos34).
 > The 1.0.1, 1.0.0, 0.9.x and 0.8 notes below are kept for history.
 
 Lunduke Computer Operating System. Devuan Excalibur live ISO with XLibre,
@@ -73,7 +76,7 @@ Public apt overlay remains the signed **0.7** tree (`lcosrepo1` master `53439b7`
   `--force-confold` so branding/plymouth conffile order does not hang the build.
 - Installer art: Calamares welcome `lcos-05-ideals.png`; progress slideshow
   `lcos-05-slide-01`…`06` (680×360, top-anchored, no sidebands). Asset
-  filenames kept; Calamares `version` / `shortVersion` are **1.1.0**.
+  filenames kept; Calamares `version` / `shortVersion` come from `packaging/lcos-release.conf` (now **1.1 Beta 1**).
 
 ## Apt overlay
 
