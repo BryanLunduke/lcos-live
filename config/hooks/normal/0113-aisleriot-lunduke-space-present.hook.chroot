@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+# Aisleriot from Excalibur apt; Lunduke Space from packages.chroot.
+# Fail the bake if the binaries the Games menu will Exec are missing.
+if [ ! -x /usr/games/sol ]; then
+	echo "ERROR: /usr/games/sol missing; aisleriot did not land" >&2
+	exit 1
+fi
+if [ ! -x /usr/bin/lunduke-space ]; then
+	echo "ERROR: /usr/bin/lunduke-space missing; lunduke-space deb did not land" >&2
+	exit 1
+fi

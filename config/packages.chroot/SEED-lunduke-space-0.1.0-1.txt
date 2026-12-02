@@ -1,0 +1,20 @@
+SEED LCOS lunduke-space 0.1.0-1 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+New package; first seed. Replaces Maelstrom on new 1.1 ISOs only
+(maelstrom stays in Devuan excalibur; 1.0.x upgrades are left unchanged).
+
+lunduke-space 0.1.0-1 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/LundukeSpace main
+  477e154cc911211508c276fc836b4b57cbcfd3e8 (squash-merge of PR #6,
+  "Package lunduke-space 0.1.0-1 for LCOS 1.1").
+  Lightweight tag v0.1.0-1 points at that commit (not annotated).
+  Upstream version stays 0.1.0; the Debian revision is 0.1.0-1.
+  Meson tests: 22/22 OK (including headless smoke and ui_test). No Xvfb.
+  Depends: libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgcc-s1 (>= 3.0),
+  libsdl3-0 (>= 3.2.0), libstdc++6 (>= 13.1). libsdl3-0 is in Devuan
+  excalibur (3.2.10+ds-1).
+  lintian -I --pedantic: E: package-section-games-but-contains-no-game
+  only (binary is in /usr/bin, same as lunduke-city). No other tags.
+
+52dd08b0a67d01cbaba0153bb24a7bb2d60ed4a342bb7e5a47bc334e5b60d3cc  lunduke-space_0.1.0-1_amd64.deb

@@ -127,6 +127,13 @@ Next bake filename: lcos-live-110-03.iso (test bake; not published until approve
     Depends unchanged. See SEED-lunduke-about-1.1.0-2.txt,
     SEED-lunduke-terminal-1.1.0-2.txt, SEED-lunduke-paint-1.1.0-2.txt.
     Not baked. No apt publish.
+  2026-12-02: Lunduke Space 0.1.0-1 seeded for the 1.1 ISO Games menu,
+    replacing Maelstrom on new images only (the maelstrom package stays
+    in Devuan excalibur; 1.0.x upgrades keep it). Box-built from
+    BryanLunduke/LundukeSpace main 477e154c (PR #6), tag v0.1.0-1.
+    Maelstrom, libsdl1.2debian and libsdl-mixer1.2 dropped from
+    apps.list.chroot. See SEED-lunduke-space-0.1.0-1.txt.
+    Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

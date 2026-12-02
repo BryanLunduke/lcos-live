@@ -36,10 +36,8 @@ abiword
 nano
 galculator
 frotz
-libsdl1.2debian
-libsdl-mixer1.2
 aisleriot
-maelstrom
+lunduke-space
 lunduke-paint
 # Lunduke Video (GTK 3 + libmpv, no Qt) replaces VLC as the video player.
 # lcos-desktop-config 1.1.0-4 makes it the video MIME default. Editor 2026-11-28.
