@@ -1,0 +1,25 @@
+SEED LCOS lunduke-video 1.1.0-12 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-video 1.1.0-1 (removed from this directory; git history has it;
+SEED-lunduke-video-1.1.0-1.txt is kept as the record of that build).
+
+lunduke-video 1.1.0-12 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with
+  dpkg-buildpackage -us -uc -b -d under xvfb-run, from
+  BryanLunduke/LundukeVideo master d8b64c641536ffb738076fc4e74521d4ca311613
+  (squash-merge of PR #9, "Give every context menu item a unique mnemonic").
+  Annotated tag v1.1.0-12 points at that commit.
+  Includes PR #5 review fixes, #6/#7 round-2/3 fixes and speedups, #8 optional
+  CRT video effects, #9 unique menu mnemonics.
+  libmpv-dev is not installed on the build host (it would remove
+  libjack-jackd2-0, which qemu-system-gui needs): headers from libmpv-dev
+  0.40.0-3+deb13u1 plus a shim mpv.pc that links the installed libmpv2
+  (PKG_CONFIG_PATH=/workspace/lunduke-video/pkg-110/mpvdev/lib/pkgconfig).
+  Meson tests: 12/12 OK (cli, video_effect, menu_mnemonics, shader_load, no_qt ...).
+  Depends: libmpv2 (>= 0.29), gtkmm 3, libepoxy0, librsvg2-common,
+  desktop-file-utils, gtk-update-icon-cache. No Qt.
+  lintian -I --pedantic: clean (no output).
+  Not byte-identical to the box-installed a899d3cf...ef47 (PR #9 verify build);
+  same commit, different build path and timestamps.
+
+9a67315923aac814b64e2fbc71bc10ae94ce4b031cfa88f88d92ab134ddaff4c  lunduke-video_1.1.0-12_amd64.deb

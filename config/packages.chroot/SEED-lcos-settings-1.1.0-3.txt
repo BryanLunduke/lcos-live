@@ -1,0 +1,18 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-3 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-2 (removed from this directory; git history has it).
+
+lcos-settings 1.1.0-3 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  (dpkg-buildpackage -us -uc -b, full test suite, no nocheck) from
+  BryanLunduke/lcos-settings master d39d6416648c4b980b59927f8ccd218bb06665ff
+  (squash-merge of PR #19, "Fix Command Center test-pass findings").
+  Annotated tag v1.1.0-3 points at that commit.
+  Build-Depends installed from Debian trixie, so dpkg-shlibdeps produced
+  the Depends (no shlibs.local). Meson tests: logic, session, ui all OK.
+  Depends and Recommends are unchanged from 1.1.0-2. New file: man page
+  /usr/share/man/man1/lcos-settings.1.gz.
+  lintian -I --pedantic: clean (no output).
+  Size: see SHA256SUMS.
+
+17ff7fc0db8a3ada1232068790f5485dcb54d596ab603810e5a0f639cbf0104b  lcos-settings_1.1.0-3_amd64.deb
