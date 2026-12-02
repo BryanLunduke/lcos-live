@@ -1,0 +1,26 @@
+SEED LCOS lunduke-city-2 2.0.0-1 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+New package, separate from lunduke-city 1.x. Replaces City 1 on new 1.1
+ISOs only. City 1 1.1.0-1 was removed from packages.chroot and saved for
+later lcos-beta staging (repo-only); 1.0.x users still see only
+lunduke-city 1.0.1-1 in excalibur and keep City 1 on upgrade.
+
+lunduke-city-2 2.0.0-1 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/lundukecity2 master
+  58e3f7ec851bcb27f21941fe82a175b3859dc707 (squash-merge of PR #70,
+  "Package Lunduke City 2 as non-native Debian 2.0.0-1.").
+  Lightweight tag v2.0.0-1 points at that commit (not annotated).
+  Upstream version stays 2.0.0; the Debian revision is 2.0.0-1.
+  Meson tests: 76 OK, 1 skipped (round11, LUNDUKE_CITY_FULL_DIR unset).
+  Depends: libc6 (>= 2.38), libcairo2 (>= 1.4.10), libfontconfig1 (>= 2.12.6),
+  libgcc-s1 (>= 3.0), libglib2.0-0t64 (>= 2.12.0), libpango-1.0-0 (>= 1.22.0),
+  libpangocairo-1.0-0 (>= 1.22.0), libsdl3-0 (>= 3.2.0), libstdc++6 (>= 13.1),
+  desktop-file-utils, gtk-update-icon-cache, shared-mime-info.
+  libsdl3-0 is in Devuan excalibur (3.2.10+ds-1).
+  lintian -I --pedantic: E: package-section-games-but-contains-no-game
+  (binary is in /usr/bin, same as lunduke-city and lunduke-space);
+  W: duplicate-font-file (vendored DejaVu Serif), initial-upload-closes-no-bugs,
+  no-manual-page. No other errors.
+
+e87687081bed0aa732c4a8eac9c37f0825dfd474f8ea2927d6551192b7bc9651  lunduke-city-2_2.0.0-1_amd64.deb

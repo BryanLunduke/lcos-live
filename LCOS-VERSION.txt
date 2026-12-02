@@ -134,6 +134,13 @@ Next bake filename: lcos-live-110-03.iso (test bake; not published until approve
     Maelstrom, libsdl1.2debian and libsdl-mixer1.2 dropped from
     apps.list.chroot. See SEED-lunduke-space-0.1.0-1.txt.
     Not baked. No apt publish.
+  2026-12-02: Lunduke City 2 2.0.0-1 seeded for the 1.1 ISO Games menu,
+    replacing City 1 on new images only. Box-built from
+    BryanLunduke/lundukecity2 master 58e3f7ec (PR #70), tag v2.0.0-1.
+    lunduke-city_1.1.0-1.deb removed from packages.chroot (kept for later
+    lcos-beta staging; 1.0.x excalibur still has lunduke-city 1.0.1-1, and
+    upgrades leave City 1 installed). See SEED-lunduke-city-2-2.0.0-1.txt.
+    Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
