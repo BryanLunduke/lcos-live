@@ -1,0 +1,20 @@
+SEED LCOS lunduke-about 1.1.0-2 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-about 1.1.0-1 (moved to config/packages.chroot/superseded/,
+not committed; git history has it).
+
+lunduke-about 1.1.0-2 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/LCOS-AboutThisComputer master
+  ebd6928957ab8bd3cd6619330fc76b15b8e036ac (squash-merge of PR #66,
+  "lunduke-about 1.1.0-2: version bump for smooth logo icons").
+  Annotated tag v1.1.0-2 points at that commit.
+  Includes PR #65 smooth LCOS outline icon re-renders.
+  Meson tests: 5/5 OK. GUI tests used Xvfb :303 (recorded PID, then killed).
+  Depends unchanged from 1.1.0-1.
+  lintian -I --pedantic: same tags as the 1.1.0-1 seed (E: no-changelog,
+  E: no-copyright-file, W: no-manual-page). No new tags.
+  Cloud-agent SHA256 b8460f45...c0b5 does not match this box build
+  (builds are not bit-reproducible).
+
+e2472de98fc6ea68d8c4ce32eba01cf6b07ad17017ceab56875f6ddc905e36db  lunduke-about_1.1.0-2_amd64.deb

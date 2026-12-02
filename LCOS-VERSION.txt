@@ -118,6 +118,15 @@ Next bake filename: lcos-live-110-03.iso (test bake; not published until approve
     lcos.lunduke.com to a closed port during the bake. See SEED-system-1.1.0-5-beta1.txt.
     lcosrepo1 lcos-beta suite staged locally only (not pushed, not signed). Not baked.
     No apt publish.
+  2026-12-02: About, Terminal, and Paint 1.1.0-2. Box-built from annotated
+    tags v1.1.0-2: LCOS-AboutThisComputer ebd69289 (PR #66, smooth logo
+    icons from #65), Lunduke-Term 4d046868 (PR #19, work since v1.1.0-1
+    including the libghostty-vt engine from #16 and review PRs #17/#18),
+    lunduke-paint 0f5fd8c2 (PR #44, editor's picks and review fixes since
+    v1.1.0-1). Replaces 1.1.0-1 (moved to superseded/, not committed).
+    Depends unchanged. See SEED-lunduke-about-1.1.0-2.txt,
+    SEED-lunduke-terminal-1.1.0-2.txt, SEED-lunduke-paint-1.1.0-2.txt.
+    Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

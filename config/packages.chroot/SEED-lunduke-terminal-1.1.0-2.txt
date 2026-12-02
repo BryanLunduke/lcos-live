@@ -1,0 +1,23 @@
+SEED LCOS lunduke-terminal 1.1.0-2 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-terminal 1.1.0-1 (moved to config/packages.chroot/superseded/,
+not committed; git history has it).
+
+lunduke-terminal 1.1.0-2 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  (dpkg-buildpackage -us -uc -b, full test suite, no nocheck) from
+  BryanLunduke/Lunduke-Term master
+  4d04686805138e8b92c7a619c712364a65f735ef (squash-merge of PR #19,
+  "Release 1.1.0-2.").
+  Annotated tag v1.1.0-2 points at that commit.
+  Includes the libghostty-vt engine (PR #16) and review PRs #17 and #18.
+  Meson tests: 26/26 OK. debian/rules uses xvfb-run; tests ran on a
+  pre-started Xvfb :305 (recorded PID, then killed).
+  Depends unchanged from 1.1.0-1 (still fonts-dejavu-core | fonts-dejavu-mono).
+  lintian -I --pedantic: the 1.1.0-1 warning initial-upload-closes-no-bugs
+  is gone (this is no longer the first changelog entry). Remaining:
+  I: capitalization-error-in-description XFCE Xfce. No new tags.
+  Cloud-agent SHA256 6963d24e...b8a3 does not match this box build
+  (builds are not bit-reproducible).
+
+13c457e148acdc7546bb3050e4fa477cc5aee9d7b28b88a18bed3e93a4393c01  lunduke-terminal_1.1.0-2_amd64.deb

@@ -1,0 +1,22 @@
+SEED LCOS lunduke-paint 1.1.0-2 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-paint 1.1.0-1 (moved to config/packages.chroot/superseded/,
+not committed; git history has it).
+
+lunduke-paint 1.1.0-2 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/lunduke-paint master
+  0f5fd8c2cb390774295eaf5b4eb9453bc3d61573 (squash-merge of PR #44,
+  "lunduke-paint 1.1.0-2: package revision for work since v1.1.0-1").
+  Annotated tag v1.1.0-2 points at that commit.
+  Includes editor's picks and two review-fix rounds since v1.1.0-1.
+  Meson tests: 41/41 OK. GUI tests used Xvfb :304 (recorded PID, then killed).
+  Depends unchanged from 1.1.0-1.
+  lintian -I --pedantic: same errors/warnings as the 1.1.0-1 seed
+  (E: no-changelog, E: no-copyright-file, W: no-manual-page). Two 1.1.0-1
+  warnings are gone: non-standard-dir-perm 0775 on
+  usr/share/icons/hicolor/scalable{/actions,}. No new tags.
+  Cloud-agent SHA256 7af6ccf3...d9fa does not match this box build
+  (builds are not bit-reproducible).
+
+c6089a7597826fbdc767bdf62e5b792ccc74c8178a322abaa9cadc3a5ccab716  lunduke-paint_1.1.0-2_amd64.deb
