@@ -1,0 +1,28 @@
+SEED LLK 7.3.7-lcos35 2026-12-03 CT (LCOS 1.1, testing only)
+GitHub BryanLunduke/lunduke-linux-kernel PR #32 (head 1c3b776a), squash-merged as master b65f20df.
+Editor ordered 2026-12-03 CT: merge, rebuild and seed; hold off on tests. No kernel tag (lcos34 had none).
+Debs built on the box from b65f20df and its committed config (Debian GCC 14.2.0-19, binutils 2.44,
+pahole 1.30, rustc 1.85.1; scripts/build-lunduke-kernel.sh, JOBS=5), not the cloud VM's Ubuntu build.
+Upstream Linux 7.3.7 (tarball sha256 c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d,
+matches sha256sums.asc). No source patches. No Forced Rust. 1194 modules (lcos34 had 1153).
+/boot/config-7.3.7-lunduke equals the committed config except toolchain probe lines (CC_VERSION_TEXT,
+AS/LD_VERSION, RUSTC_VERSION, RUSTC_LLVM_VERSION, PAHOLE_VERSION) and OPENSSL_SUPPORTS_ML_DSA=y
+(probe; present in lcos34, the cloud builder's older OpenSSL lacked it). No feature symbol differs.
+vmlinuz banner: 7.3.7-lunduke ... #lcos35.
+Why: 7.3.7 reverts the 7.3.6 nouveau GM108/GP108 (GeForce MX110-MX250) boot hang and the CS4208
+audio quirk, and carries the legacy VGA text and pre-Kepler NVIDIA fixes. Added on top of lcos34:
+F2FS_FS=m (+XATTR/ACL/SECURITY/COMPRESSION, #162), SPI_MEM=y + SPI_AMD=m + SERIAL_MULTI_INSTANTIATE=m
+(AMD laptop CS35L41 SPI amps), HID_UCLOGIC (Huion/XP-Pen), ChromeOS EC set (CROS_EC_LPC,
+CROS_KBD_LED_BACKLIGHT, CHARGER_CROS_CONTROL, SENSORS_CROS_EC, CHROMEOS_ACPI/TBMC and more),
+SND_HDA_CODEC_SENARYTECH, NVIDIA_WMI_EC_BACKLIGHT, TOUCHSCREEN_SILEAD, CAN (RAW/BCM/GW/VCAN/SLCAN,
+GS_USB, PEAK_USB, KVASER_USB, 8DEV_USB, MCP251X). Nothing from lcos34 turned off.
+New kernel release 7.3.7-lunduke (was 7.3.6-lunduke): new package names; kernel-lunduke.list.chroot
+  and KVER in config/hooks/live/0095-lunduke-initramfs.hook.chroot updated to match.
+f2fs-tools added to config/package-lists/desktop.list.chroot (beside exfatprogs) for the F2FS userspace.
+Seeded image + headers + meta (same set as lcos34); linux-libc-dev intentionally NOT seeded.
+Image/headers debs have no Depends (bindeb-pkg); header tools need only libc6, libelf1, libxxhash0.
+Replaced LLK 7.3.6-lcos34 (git rm; the lcos34 SEED note stays for history).
+NOT tested: no QEMU boot, no lcos34 to lcos35 upgrade test, no ISO bake, no apt publish (editor held tests).
+127fde7f1a0e16884b9378118a4be75aa4ef2109e14211d7b311afc13ce4764a  linux-image-7.3.7-lunduke_7.3.7-lcos35_amd64.deb
+c911be750445382155caf91796a2166b8860e72b624e6820b88b31b9e7714917  linux-headers-7.3.7-lunduke_7.3.7-lcos35_amd64.deb
+93c9ad0b01ca10fcb2141e46363e6f521c2293107ee528c9af55c0fe80852e04  lunduke-linux-kernel_7.3.7-lcos35_all.deb

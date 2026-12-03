@@ -101,6 +101,8 @@ libmtp-runtime
 udisks2
 # #131 (0.9.3): exFAT tools (mkfs/fsck.exfat); kernel exfat.ko from LLK lcos20.
 exfatprogs
+# LLK lcos35 (7.3.7): F2FS_FS=m (#162); mkfs.f2fs/fsck.f2fs/resize.f2fs userspace.
+f2fs-tools
 thunar-volman
 
 # #135 (0.9.3): XDG desktop portal so Chromium/Brave file pickers open (Drive
