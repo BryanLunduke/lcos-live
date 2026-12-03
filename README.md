@@ -3,7 +3,7 @@
 > **1.1.0 track (opened 2026-11-12):** this repo's `master` is the LCOS 1.1.0
 > recipe, in development. Official 1.0.1 (`lcos-live-101-07`) is frozen on branch
 > **`lcos-1.0.1`** (hotfixes only; tag `lcos-1.0.1-release` on `b4d7bae`). Next
-> test bake: **`lcos-live-110-03.iso`**. Identity is **LCOS 1.1 Beta 1** from
+> test bake: **`lcos-live-110-05.iso`**. Identity is **LCOS 1.1 Beta 1** from
 > `packaging/lcos-release.conf` (lcos-base 1.1.0-5; Beta channel keyring
 > lcos-archive-keyring 1.1.0-1 -> lcos-beta suite; `SEED-system-1.1.0-5-beta1.txt`).
 > lcos-base 1.1.0-4 kept the 1.1.0-3

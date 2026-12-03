@@ -1,0 +1,23 @@
+SEED LCOS lunduke-terminal 1.1.0-3 2026-12-02
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-terminal 1.1.0-2.
+
+lunduke-terminal 1.1.0-3 amd64
+  Built on the box (Debian trixie) with packaging/build-deb.sh
+  (dpkg-buildpackage -us -uc -b, full test suite, no nocheck) from
+  BryanLunduke/Lunduke-Term PR #20 head
+  185dbd10b28bafa332958e5dbfceeed62895e93c. The merge commit on master,
+  8506e9cbfda66ba699fa6f355080824b3e89fe45 (merge of PR #20, "Lunduke
+  Terminal 1.1.0-3: CRT Monitor icon and missing-icon fix"), has an
+  identical tree, so this same box build is the 1.1.0-3 seed.
+  Lightweight tag v1.1.0-3 points at the merge commit (same style as
+  v1.1.0-2).
+  CRT Monitor icon (concept B): scalable SVG plus hicolor PNGs at 16,
+  24, 32, 48, 64, 128 and 256. The old amber SVG had its root <svg at
+  byte 271, past shared-mime-info's 256-byte window, so gdk-pixbuf
+  treated it as application/xml and could not draw it.
+  Meson tests: 27/27 OK (Phil's box build of the PR head).
+  Cloud-agent SHA256 e388c7d0944df9a40f9da7f3e668bc60d2edea5db58d17d4fe0b9c9a0fb62c3b
+  does not match this box build (builds are not bit-reproducible).
+
+6baa027b0ea5f098b000c9377f7c69aec70354a16cfd1a037b2a96b58f6bdf45  lunduke-terminal_1.1.0-3_amd64.deb
