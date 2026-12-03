@@ -1,0 +1,47 @@
+SEED XLibre 25.2.4~rc1-1+lcos1 2026-12-02 (America/Chicago). Editor's order 2026-12-02 8:00 PM CT:
+test the newest 25.2.4 release candidate in LCOS 1.1 before 25.2.4 final (expected Sat 12/5).
+PRE-RELEASE TEST BUILD. Rebuild from the 25.2.4 final tag before 1.1 ships.
+Unsigned (dpkg-deb). No ISO bake / no apt publish / no GitHub release / no tag.
+Source: X11Libre/xserver tag xlibre-xserver-25.2.4-rc1 = 83f8573e02f74f9b6f0786e9e40df5e5a43e8720
+(lightweight tag, "meson.build: fix version parsing with -rc*", 2026-11-20). Newest 25.2.4 RC on
+upstream at build time; release/25.2 head was da11999ffdee11a632da9e8e3fba8f1df263c1fb (not used).
+Shallow clone of the tag. No LCOS patches applied:
+  dropped 0001 SingleDriver server flag (54a4b5f67) and 0002 man page (7d7a6c513), both upstream in
+  25.2.4-rc1 (xf86Bus.c/xf86Config.c/xf86Init.c code identical, singleDriver moved to
+  include/xf86Privstr.h, 0002 reverse-applies cleanly). The +lcos3 #4080 gap is gone too: Xorg no
+  longer links GLX (NEEDED has no libGL.so.1; libglx.so module still needs it).
+Recipe: packaging/XLIBRE.md (+lcos2 meson command, unchanged). Fresh Excalibur chroot
+(debootstrap minbase, https://ftp.fau.de/devuan/merged): libc6 2.41-12+deb13u5, gcc 14.2.0,
+meson 1.7.0, ninja 1.12.1. xmlto/xsltproc/docbook-xml/docbook-xsl added for -Ddocs=true.
+meson test: 11/11 OK. Xorg -version: XLibre X Server 1.25.2.4. strings: SingleDriver present.
+Packaging: packaging/xlibre/package-25.2.4-rc.sh (25.1.11-1+lcos3 debs as templates, payload
+swapped, man pages gzip -9n, stripped, new changelog stanza in core/common).
+Version: 25.2.4~rc1-1+lcos1. dpkg: 2:25.2.4~rc1-1+lcos1 > 2:25.1.11-1+lcos3, and
+2:25.2.4-1+lcos1 (final) > rc1 and rc2 > rc1. Epochs unchanged (core/common 2:, rest 1:).
+core Depends: libdrm2 floor raised to >= 2.4.116 (dpkg-shlibdeps); otherwise unchanged.
+ABI unchanged: input 26.0, video 28.0, extension 11.0, module dir /usr/lib/xorg/modules/xlibre-25.
+Unchanged drivers (not rebuilt): libinput 25.0.1-1, amdgpu 25.1.2-1, ati 1:25.0.1-1,
+  fbdev/vesa 1:25.0.0-1, nouveau 1:25.0.1-1, vmware 1:25.0.0-2 (all +lcos1).
+  Symbol check (same logic as the server's abi/check-symbols.sh): 0 unresolved for all 8 modules
+  (amdgpu, ati, radeon, nouveau, vmware, fbdev, vesa, libinput). SDK header diff 25.1.11 -> 25.2.4-rc1:
+  no layout change in ScreenRec, WindowRec, ClientRec, ScrnInfoRec, GCRec, PictureRec
+  (DDXPointRec -> xPoint is the same layout); DamageRec matches 25.1.9 (the drivers' build SDK)
+  in its public part.
+Box smoke test (TCG only, q35, 4 vCPU, 3 GB, -vga std, BIOS): lcos-live-110-03 squashfs with
+  these 7 debs dpkg -i'd over +lcos3 (dpkg -C clean), booted to the XFCE desktop. Xorg.0.log:
+  XLibre X Server 1.25.2.4, "Allowing only one driver to add non-GPU screens" (SingleDriver via
+  lcos-base 05-lcos-singledriver.conf), modesetting Virtual-1 1280x800, fbdev/vesa/libinput loaded,
+  0 undefined/unresolved symbols. The only (EE) is "glamor: X acceleration failed" after
+  "Refusing to try glamor on llvmpipe", same as 25.1.11 in VMs. Not tested: real AMD/Intel/NVIDIA
+  hardware, glamor on a real GPU, upstream issue #3527 (AMD modesetting probe fallback).
+lcos-base 05-lcos-singledriver.conf comment still names 2:25.1.11-1+lcos3; the option works unchanged.
+Replaces the seeded 25.1.11-1+lcos3 server and metapackages; rollback copies in
+packaging/debs/xlibre-25.1.11-1+lcos3-rollback/.
+
+afaedb287bc879be4ac8e565562a13a6ee836d15e5e76b3e96e9f8bf4f09adcd  xlibre-x11-common_25.2.4~rc1-1+lcos1_all.deb
+f16f6a67f951f4d49abf59891164fa4e205ad099a6381ee0d29f0790670d6e28  xlibre_25.2.4~rc1-1+lcos1_amd64.deb
+5e66acb032aa9138a68a3dfbfd683a764a3a5df0561db293d4ee841d34123354  xserver-xlibre-common_25.2.4~rc1-1+lcos1_all.deb
+ef5434bec99ed951ae152255415aac1c911c463f05b49e2a468eb958a0629703  xserver-xlibre-core_25.2.4~rc1-1+lcos1_amd64.deb
+909234041205b288a01107e309799ca0872b9574e0c6b8c71ab0239d03a31ab8  xserver-xlibre-input-all_25.2.4~rc1-1+lcos1_amd64.deb
+6e533b071dad7799c7c08ae0994de9beb8873c7fd7a1b0b16b2dee5e5ee5bc2d  xserver-xlibre-video-all_25.2.4~rc1-1+lcos1_amd64.deb
+904f6e359ca42dd13a7de263fc76bc2574c8b2f8f4b47526ff1f9a6f4479f7ff  xserver-xlibre_25.2.4~rc1-1+lcos1_amd64.deb
