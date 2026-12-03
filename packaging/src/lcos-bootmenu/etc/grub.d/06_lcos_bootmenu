@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-# /etc/grub.d/06_lcos_bootmenu (lcos-bootmenu 1.1.0-1)
+# /etc/grub.d/06_lcos_bootmenu (lcos-bootmenu 1.1.0-2)
 # Runs after 00_header has set the timeout. Opens the menu when the
 # rEFInd "Boot options" entry exported lcos_show_menu=1, or when Shift
 # is already held. Does nothing otherwise, so a BIOS install (timeout 5,

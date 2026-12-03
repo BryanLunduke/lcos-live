@@ -1,0 +1,28 @@
+SEED LCOS lcos-bootmenu 1.1.0-2 (built by packaging/build-110-system-debs.sh --seed --only lcos-bootmenu)
+Replaces 1.1.0-1 (moved to config/packages.chroot/superseded/, not committed).
+Architecture is now amd64 (the package ships an x86-64 EFI binary).
+Unsigned; editor signs the archive. No ISO bake / no apt publish.
+
+1.1.0-1 is what lcos-beta currently publishes. This revision is the next one.
+Public index checked 2026-12-03: pool-beta still has 1.1.0-1
+(c3da8c92ec215304889f0f8d4a8e4b46b74ac75882682d1601eb6b22d35756d3).
+
+Pre-Depends: lcos-base (>= 1.1.0-6).
+Depends: grub-common, grub-efi-amd64-bin, refind (>= 0.14.2), refind (<< 0.14.3).
+Recommends: efibootmgr, grub-efi-ia32-bin.
+
+preinst preseeds refind/install_to_esp=false before refind's postinst.
+install exits 0 on failure (set -E ERR trap). The hidden-GRUB drop-in is
+written only after rEFInd, the Boot options image, and a verified
+"LCOS Boot Menu" NVRAM entry all exist. prerm remove / postrm purge undo
+the ESP and the drop-in. postinst refresh runs when the marker exists,
+including from a /usr/lib/grub trigger.
+
+BIOS install records grub-pc/install_devices when it is empty (#212).
+"LCOS (safe graphics)" is a grub.d snippet (nomodeset). A GRUB keymap is
+written for prompts that happen in grub.cfg. Encrypted /boot still uses
+the US layout. USB loaders are not hidden by filename.
+
+lintian: no tags.
+
+be9d26d01356adc9d19b49b6aa53969dba2ee430f70a897afd57e03b576f167a  lcos-bootmenu_1.1.0-2_amd64.deb

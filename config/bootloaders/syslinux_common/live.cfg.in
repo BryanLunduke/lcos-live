@@ -1,12 +1,19 @@
 label live-@FLAVOUR@
-	menu label ^LCOS live (@FLAVOUR@)
+	menu label ^LCOS Live
 	menu default
 	linux @LINUX@
 	initrd @INITRD@
 	append @APPEND_LIVE@
 
+label live-@FLAVOUR@-safe
+	menu label LCOS Live (^safe graphics)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ nomodeset
+
 label live-@FLAVOUR@-failsafe
-	menu label LCOS live (@FLAVOUR@ fail-safe mode)
+	# nomodeset and nosplash only. SMP and ACPI stay on.
+	menu label LCOS Live (failsafe)
 	linux @LINUX@
 	initrd @INITRD@
 	append @APPEND_LIVE_FAILSAFE@

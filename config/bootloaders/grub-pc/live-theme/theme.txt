@@ -22,18 +22,30 @@ terminal-font: "DejaVu Sans Regular 16"
         file = "lcos-logo.png"
 }
 
++ label {
+        top = 46%
+        left = 0
+        width = 100%
+        height = 22
+        text = "LCOS 1.1 Beta 1"
+        align = "center"
+        color = "#d6deea"
+        font = "DejaVu Sans Regular 16"
+}
+
 + boot_menu {
         left = 18%
         width = 64%
         top = 56%
         height = 34%
         item_font = "DejaVu Sans Regular 16"
-        item_color = "#c5cdd8"
+        item_color = "#8b97a8"
         selected_item_font = "DejaVu Sans Regular 16"
         selected_item_color = "#ffffff"
-        item_height = 32
-        item_padding = 2
-        item_spacing = 4
+        selected_item_pixmap_style = "select_*.png"
+        item_height = 36
+        item_padding = 4
+        item_spacing = 6
         icon_width = 28
         icon_height = 28
         item_icon_space = 12

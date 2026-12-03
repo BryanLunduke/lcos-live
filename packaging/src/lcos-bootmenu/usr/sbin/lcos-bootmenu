@@ -17,8 +17,9 @@
 # GRUB theme shipped in this package.
 #
 #   lcos-bootmenu install
-#   lcos-bootmenu refresh     same as install
+#   lcos-bootmenu refresh     same as install, when the marker is present
 #   lcos-bootmenu remove      drop rEFInd and show GRUB's menu again
+#   lcos-bootmenu status      print firmware, ESP, marker and NVRAM state
 #
 # Optional environment (rescue and image tests; a normal install leaves
 # them unset):
@@ -27,14 +28,18 @@
 #   LCOS_BOOTMENU_GRUB_D       grub.d directory (default /etc/default/grub.d)
 #   LCOS_BOOTMENU_REFIND_DIR   rEFInd data dir (default the Devuan layout)
 #   LCOS_BOOTMENU_ESP_SOURCE   ESP block device, if findmnt cannot see it
+#   LCOS_BOOTMENU_PLATFORM     bios or uefi; default is the firmware
 #   LCOS_BOOTMENU_FORCE=1      run the UEFI steps even if /sys/firmware/efi
 #                              is absent (image build). Does not touch NVRAM
 #                              unless efibootmgr is actually invoked.
 #   LCOS_BOOTMENU_SKIP_EFIVARS=1
-#                              do not call efibootmgr (the plan is still printed)
+#                              do not call efibootmgr (the plan is still printed).
+#                              The hidden-GRUB drop-in is not written.
 #   LCOS_BOOTMENU_SKIP_GRUB_MKCONFIG=1
 #                              do not run update-grub
-set -eu
+#   LCOS_BOOTMENU_SKIP_KEYMAP=1
+#                              do not write /boot/grub/lcos.gkb
+set -euE
 
 SHARE=${LCOS_BOOTMENU_SHARE:-/usr/share/lcos-bootmenu}
 THEME_SRC="$SHARE/refind-theme"
@@ -46,7 +51,7 @@ MARKER_NAME=".lcos-bootmenu"
 OURS_DIR="lcos-bootmenu"
 
 usage() {
-	echo "usage: lcos-bootmenu install|refresh|remove" >&2
+	echo "usage: lcos-bootmenu install|refresh|remove|status" >&2
 	exit 2
 }
 
@@ -54,11 +59,97 @@ warn() {
 	echo "lcos-bootmenu: $*" >&2
 }
 
-# install/refresh must not abort Calamares. An unexpected error leaves
-# the system GRUB in place and returns success.
+# install/refresh must not abort Calamares. set -E (errtrace) is required:
+# without it bash does not run this trap inside a function, and almost all
+# of the work is in functions. An unexpected error leaves the system GRUB
+# in place and returns success.
 if [ "${1:-}" = install ] || [ "${1:-}" = refresh ]; then
 	trap 'warn "install stopped near line $LINENO; the system GRUB was left in place"; exit 0' ERR
 fi
+
+# BIOS installs ship grub-pc. Its postinst refuses a non-interactive
+# upgrade when install_devices is empty (#212). Record the disk that
+# holds /boot/grub, and only when the answer is still empty.
+record_grub_pc_install_devices() {
+	core="$BOOT/grub/i386-pc/core.img"
+	[ -f "$core" ] || return 0
+	command -v grub-probe >/dev/null 2>&1 || return 0
+	command -v debconf-set-selections >/dev/null 2>&1 || return 0
+	disk=$(grub-probe --target=disk "$BOOT/grub" 2>/dev/null || true)
+	case "$disk" in
+		/dev/*) ;;
+		*) return 0 ;;
+	esac
+	current=""
+	if command -v debconf-communicate >/dev/null 2>&1; then
+		current=$(printf 'GET grub-pc/install_devices\n' | debconf-communicate grub-pc 2>/dev/null | sed -n 's/^0 //p' || true)
+	fi
+	current=$(printf '%s' "$current" | tr -d '[:space:]')
+	if [ -n "$current" ]; then
+		return 0
+	fi
+	if printf 'grub-pc grub-pc/install_devices multiselect %s\n' "$disk" | debconf-set-selections; then
+		echo "lcos-bootmenu: recorded grub-pc/install_devices=$disk"
+	else
+		warn "could not record grub-pc/install_devices"
+	fi
+	return 0
+}
+
+# GRUB's passphrase prompt uses the firmware keymap (US) unless a layout
+# is loaded before cryptomount. This writes the layout from
+# /etc/default/keyboard. It runs from grub.cfg (see 00_00_lcos_keymap),
+# which is early enough when the prompt is in grub.cfg (encrypted root,
+# plain /boot). A prompt baked into the GRUB EFI image (encrypted /boot)
+# is earlier than any file on /boot; this package does not rebuild that
+# image, so that prompt stays on the US layout.
+write_grub_keymap() {
+	[ "${LCOS_BOOTMENU_SKIP_KEYMAP:-}" = 1 ] && return 0
+	[ "$BOOT" = /boot ] || return 0
+	[ -f /etc/default/keyboard ] || return 0
+	command -v grub-kbdcomp >/dev/null 2>&1 || return 0
+	# shellcheck disable=SC1091
+	. /etc/default/keyboard
+	layout=${XKBLAYOUT%%,*}
+	[ -n "$layout" ] || return 0
+	variant=${XKBVARIANT%%,*}
+	model=${XKBMODEL:-pc105}
+	dest="$BOOT/grub/lcos.gkb"
+	mkdir -p "$BOOT/grub" || return 0
+	# Do not use set -- here: a function shares the script's positional
+	# parameters, and install/refresh still needs $1.
+	if [ -n "${XKBOPTIONS:-}" ] && [ -n "$variant" ]; then
+		keymap_rc=0
+		grub-kbdcomp -o "$dest" -model "$model" -option "$XKBOPTIONS" "$layout" "$variant" || keymap_rc=$?
+	elif [ -n "${XKBOPTIONS:-}" ]; then
+		keymap_rc=0
+		grub-kbdcomp -o "$dest" -model "$model" -option "$XKBOPTIONS" "$layout" || keymap_rc=$?
+	elif [ -n "$variant" ]; then
+		keymap_rc=0
+		grub-kbdcomp -o "$dest" -model "$model" "$layout" "$variant" || keymap_rc=$?
+	else
+		keymap_rc=0
+		grub-kbdcomp -o "$dest" -model "$model" "$layout" || keymap_rc=$?
+	fi
+	if [ "$keymap_rc" -eq 0 ]; then
+		echo "lcos-bootmenu: wrote $dest ($layout)"
+	else
+		warn "could not build a GRUB keymap; the passphrase prompt stays on the US layout"
+		rm -f "$dest"
+	fi
+	return 0
+}
+
+want_uefi() {
+	case "${LCOS_BOOTMENU_PLATFORM:-auto}" in
+		bios|BIOS) return 1 ;;
+		uefi|UEFI) return 0 ;;
+	esac
+	if [ "${LCOS_BOOTMENU_FORCE:-}" = 1 ]; then
+		return 0
+	fi
+	[ -d /sys/firmware/efi ]
+}
 
 refind_share() {
 	if [ -n "${LCOS_BOOTMENU_REFIND_DIR:-}" ]; then
@@ -321,21 +412,32 @@ copy_refind_tree() {
 	rm -rf "$dest/themes/lcos"
 	mkdir -p "$dest/themes/lcos"
 	cp -a "$THEME_SRC/." "$dest/themes/lcos/"
-	: > "$dest/$MARKER_NAME"
+	# Manifest of fallback files we add under EFI/BOOT. remove deletes
+	# only these paths. A 1.1.0-1 marker is empty; remove still cleans
+	# the known leftovers when it restored a .lcos-saved loader.
+	printf '%s\n' "lcos-bootmenu-manifest 1" > "$dest/$MARKER_NAME"
 }
 
 write_refind_conf() {
 	grub_rel=$1     # EFI/lcos/grubx64.efi, the real system GRUB
 	partuuid=$2
 	boot_options=$3 # yes or no
+	hide_fallback=$4 # yes: this ESP's EFI/BOOT is our rEFInd copy
 	conf="$ESP/EFI/refind/refind.conf"
 	# Hide this install's GRUB directories so they are not a second tile
 	# next to the manual LCOS entry. Scope the hide to this ESP when we
 	# know its PARTUUID, so another disk's EFI/debian is still scanned.
+	# Do not hide EFI/BOOT by filename: bootx64.efi is also how a USB
+	# installer shows up. Hide only this ESP's EFI/BOOT, and only after
+	# we replaced it with rEFInd, so that copy is not a second picker.
+	scan_dirs="EFI/refind EFI/$OURS_DIR"
 	if [ -n "$partuuid" ]; then
-		scan_dirs="EFI/refind EFI/$OURS_DIR $partuuid:EFI/lcos $partuuid:EFI/debian $partuuid:EFI/devuan"
+		scan_dirs="$scan_dirs $partuuid:EFI/lcos $partuuid:EFI/debian $partuuid:EFI/devuan"
+		if [ "$hide_fallback" = yes ]; then
+			scan_dirs="$scan_dirs $partuuid:EFI/BOOT $partuuid:EFI/boot"
+		fi
 	else
-		scan_dirs="EFI/refind EFI/$OURS_DIR EFI/lcos EFI/debian EFI/devuan"
+		scan_dirs="$scan_dirs EFI/lcos EFI/debian EFI/devuan"
 	fi
 	submenu=""
 	if [ "$boot_options" = yes ]; then
@@ -348,6 +450,11 @@ write_refind_conf() {
 # Generated by lcos-bootmenu. Re-run \`lcos-bootmenu refresh\` after editing
 # by hand if you want the stock LCOS behaviour back; refresh rewrites this
 # file.
+# This disk's EFI/lcos, EFI/debian and EFI/devuan are hidden so they are
+# not a second copy of the LCOS tile. Other disks stay visible when the
+# ESP PARTUUID is known. USB loaders are scanned. If a USB stick does not
+# appear, use the firmware boot menu (the firmware tool, or the machine's
+# one-time boot key).
 timeout 5
 use_nvram false
 enable_mouse
@@ -359,7 +466,10 @@ scan_all_linux_kernels false
 # are not boot options. GRUB (via the LCOS entry) is what loads them.
 also_scan_dirs lcos-do-not-scan-kernels
 dont_scan_dirs + $scan_dirs
-dont_scan_files + bootx64.efi bootia32.efi refind_x64.efi refind_ia32.efi
+# bootx64.efi is not listed: a USB installer uses that name. refind_*.efi
+# stays hidden so this picker's own binary is not a tile. rEFInd 0.14.2
+# has no enable_hidpi token; icons are 128 and 64 (themes/lcos/theme.conf).
+dont_scan_files + refind_x64.efi refind_ia32.efi
 showtools shutdown,reboot,firmware
 hideui hints,badges,singleuser,safemode,hwtest,arrows
 include themes/lcos/theme.conf
@@ -403,6 +513,37 @@ install_fallback_tree() {
 	if [ -d "$ESP/EFI/refind/drivers_ia32" ]; then
 		cp -a "$ESP/EFI/refind/drivers_ia32" "$fb/drivers_ia32"
 	fi
+	marker="$ESP/EFI/refind/$MARKER_NAME"
+	rel=${fb#"$ESP"/}
+	rel=${rel#/}
+	{
+		echo "fallback $rel/refind.conf"
+		echo "fallback $rel/icons"
+		echo "fallback $rel/themes"
+		if [ -d "$fb/drivers_x64" ]; then
+			echo "fallback $rel/drivers_x64"
+		fi
+		if [ -d "$fb/drivers_ia32" ]; then
+			echo "fallback $rel/drivers_ia32"
+		fi
+	} >> "$marker"
+}
+
+# True when maybe_replace_fallback will take over this removable loader.
+fallback_will_replace() {
+	grub_efi=$1
+	fallback=$2
+	[ -f "$grub_efi" ] || return 1
+	[ -n "$fallback" ] || return 1
+	[ -f "$fallback" ] || return 1
+	saved="$(dirname "$fallback")/$(basename "$fallback").lcos-saved"
+	if cmp -s "$fallback" "$grub_efi"; then
+		return 0
+	fi
+	if [ -f "$saved" ]; then
+		return 0
+	fi
+	return 1
 }
 
 maybe_replace_fallback() {
@@ -449,15 +590,15 @@ set_boot_order() {
 	else
 		echo "lcos-bootmenu: efibootmgr plan: efibootmgr -c -d <esp-disk> -p <part> -L \"LCOS Boot Menu\" -l '\\EFI\\refind\\refind_x64.efi'"
 		echo "lcos-bootmenu: ESP block device is not visible; boot order unchanged"
-		return 0
+		return 1
 	fi
 	if [ "${LCOS_BOOTMENU_SKIP_EFIVARS:-}" = 1 ]; then
 		echo "lcos-bootmenu: not changing EFI boot variables"
-		return 0
+		return 1
 	fi
 	command -v efibootmgr >/dev/null 2>&1 || {
 		warn "efibootmgr is not installed; boot order unchanged"
-		return 0
+		return 1
 	}
 	# Drop our previous entries so refresh does not stack them.
 	list=$(efibootmgr 2>/dev/null || true)
@@ -470,12 +611,23 @@ set_boot_order() {
 		-L "LCOS Boot Menu" -l '\EFI\refind\refind_x64.efi'; then
 		warn "efibootmgr could not add the boot entry"
 		warn "GRUB is still installed; re-run lcos-bootmenu install on the machine"
+		return 1
+	fi
+	if efibootmgr -v 2>/dev/null | grep -qi 'LCOS Boot Menu'; then
 		return 0
 	fi
+	warn "efibootmgr did not list \"LCOS Boot Menu\" after adding it"
+	return 1
 }
 
 install_menu() {
-	if [ "${LCOS_BOOTMENU_FORCE:-}" != 1 ] && [ ! -d /sys/firmware/efi ]; then
+	record_grub_pc_install_devices
+	write_grub_keymap || true
+	if ! want_uefi; then
+		# BIOS: the theme and the safe-graphics snippet are already on
+		# disk. Regenerate grub.cfg so they apply on the first boot.
+		# Nothing here writes a boot sector.
+		run_grub_mkconfig || warn "update-grub failed; GRUB's previous config is still there"
 		echo "lcos-bootmenu: not a UEFI boot. The GRUB theme is already installed; rEFInd was not."
 		exit 0
 	fi
@@ -520,9 +672,18 @@ install_menu() {
 	else
 		pu=$(partuuid_of "$(esp_source)")
 	fi
-	write_refind_conf "EFI/$grub_dir/grubx64.efi" "$pu" "$boot_options"
 	fb=$(fallback_dir)
 	fx=$(find_named_efi "$fb" bootx64 || true)
+	hide_fb=no
+	if fallback_will_replace "$grub_x64" "$fx"; then
+		hide_fb=yes
+	elif [ -f "$ESP/EFI/$grub_dir/grubia32.efi" ]; then
+		fi32=$(find_named_efi "$fb" bootia32 || true)
+		if fallback_will_replace "$ESP/EFI/$grub_dir/grubia32.efi" "$fi32"; then
+			hide_fb=yes
+		fi
+	fi
+	write_refind_conf "EFI/$grub_dir/grubx64.efi" "$pu" "$boot_options" "$hide_fb"
 	maybe_replace_fallback "$grub_x64" "$ESP/EFI/refind/refind_x64.efi" "$fx"
 	if [ -f "$ESP/EFI/$grub_dir/grubia32.efi" ] && [ -f "$ESP/EFI/refind/refind_ia32.efi" ]; then
 		fi32=$(find_named_efi "$fb" bootia32 || true)
@@ -541,10 +702,27 @@ install_menu() {
 			exit 0
 		fi
 	fi
-	write_uefi_dropin
-	run_grub_mkconfig || warn "update-grub failed; rEFInd is installed and GRUB's previous config is still there"
-	set_boot_order
-	echo "lcos-bootmenu: rEFInd installed; LCOS chainloads $grub_dir GRUB"
+	nvram_ok=no
+	if set_boot_order; then
+		nvram_ok=yes
+	fi
+	# Hide GRUB only when the picker, the Boot options image, and a
+	# verified NVRAM entry are all present. Otherwise the timeout stays
+	# at GRUB's normal value, so the menu is still reachable.
+	if [ -f "$ESP/EFI/refind/refind_x64.efi" ] \
+		&& [ -f "$ESP/EFI/$OURS_DIR/grubx64.efi" ] \
+		&& [ "$nvram_ok" = yes ]; then
+		write_uefi_dropin
+		run_grub_mkconfig || warn "update-grub failed; rEFInd is installed and GRUB's previous config is still there"
+		echo "lcos-bootmenu: rEFInd installed; LCOS chainloads $grub_dir GRUB"
+	else
+		if [ -f "$UEFI_DROPIN" ]; then
+			rm -f "$UEFI_DROPIN"
+			run_grub_mkconfig || warn "update-grub failed while restoring the GRUB timeout"
+		fi
+		warn "picker not verified (need rEFInd, the Boot options image, and an NVRAM entry named \"LCOS Boot Menu\"); GRUB timeout left unchanged"
+		echo "lcos-bootmenu: GRUB remains the visible menu"
+	fi
 }
 
 restore_saved_fallback() {
@@ -555,15 +733,45 @@ restore_saved_fallback() {
 		[ -f "$saved" ] || continue
 		orig=${saved%.lcos-saved}
 		mv -f "$saved" "$orig"
+		restored_fallback=1
 	done
 }
 
+# Delete one manifest path. Only files we recorded under EFI/, and no "..".
+remove_recorded_path() {
+	path=$1
+	case "$path" in
+		*..*|""|/*) return 0 ;;
+		EFI/*|efi/*) ;;
+		*) return 0 ;;
+	esac
+	target="$ESP/$path"
+	# Never remove the system GRUB directories or the restored loader.
+	case "$path" in
+		EFI/lcos|EFI/lcos/*|efi/lcos|efi/lcos/*) return 0 ;;
+		EFI/debian|EFI/debian/*|efi/debian|efi/debian/*) return 0 ;;
+		EFI/devuan|EFI/devuan/*|efi/devuan|efi/devuan/*) return 0 ;;
+		EFI/refind|EFI/refind/*|efi/refind|efi/refind/*) return 0 ;;
+		*/bootx64.efi|*/BOOTX64.EFI|*/bootia32.efi|*/BOOTIA32.EFI) return 0 ;;
+	esac
+	rm -rf "$target"
+}
+
 remove_menu() {
-	if [ "${LCOS_BOOTMENU_FORCE:-}" != 1 ] && [ ! -d /sys/firmware/efi ] && [ ! -d "$ESP/EFI/refind" ]; then
+	restored_fallback=0
+	if [ "${LCOS_BOOTMENU_PLATFORM:-auto}" = bios ] && [ ! -d "$ESP/EFI/refind" ]; then
 		echo "lcos-bootmenu: nothing to remove"
 		exit 0
 	fi
+	if [ "${LCOS_BOOTMENU_FORCE:-}" != 1 ] && ! want_uefi && [ ! -d "$ESP/EFI/refind" ]; then
+		echo "lcos-bootmenu: nothing to remove"
+		exit 0
+	fi
+	owned=0
+	manifest=$(mktemp)
 	if [ -f "$ESP/EFI/refind/$MARKER_NAME" ]; then
+		owned=1
+		cat "$ESP/EFI/refind/$MARKER_NAME" > "$manifest"
 		# EFI/lcos, EFI/debian and EFI/devuan are the system GRUB. Leave them.
 		rm -rf "$ESP/EFI/refind" "$ESP/EFI/$OURS_DIR"
 	elif [ -d "$ESP/EFI/refind" ]; then
@@ -572,6 +780,21 @@ remove_menu() {
 	fb=$(fallback_dir)
 	restore_saved_fallback "$fb" bootx64
 	restore_saved_fallback "$fb" bootia32
+	recorded=0
+	if [ "$owned" = 1 ]; then
+		while read -r kind path; do
+			[ "$kind" = fallback ] || continue
+			remove_recorded_path "$path"
+			recorded=1
+		done < "$manifest"
+		# 1.1.0-1 wrote an empty marker and left refind.conf, icons,
+		# themes and drivers_* behind in EFI/BOOT.
+		if [ "$recorded" = 0 ] && [ "$restored_fallback" = 1 ]; then
+			rm -rf "$fb/refind.conf" "$fb/icons" "$fb/themes" \
+				"$fb/drivers_x64" "$fb/drivers_ia32"
+		fi
+	fi
+	rm -f "$manifest"
 	rm -f "$UEFI_DROPIN"
 	run_grub_mkconfig || true
 	if [ "${LCOS_BOOTMENU_SKIP_EFIVARS:-}" != 1 ] && command -v efibootmgr >/dev/null 2>&1; then
@@ -585,9 +808,61 @@ remove_menu() {
 	echo "lcos-bootmenu: rEFInd removed; GRUB timeout restored on the next boot menu rebuild"
 }
 
+status_menu() {
+	if want_uefi; then
+		fw=uefi
+	else
+		fw=bios
+	fi
+	if [ -f "$ESP/EFI/refind/$MARKER_NAME" ]; then
+		marker=yes
+		refind=installed
+	elif [ -d "$ESP/EFI/refind" ]; then
+		marker=no
+		refind=foreign
+	else
+		marker=no
+		refind=absent
+	fi
+	if [ -f "$ESP/EFI/$OURS_DIR/grubx64.efi" ]; then
+		options=yes
+	else
+		options=no
+	fi
+	if [ -f "$UEFI_DROPIN" ]; then
+		hidden=yes
+	else
+		hidden=no
+	fi
+	nvram=skipped
+	if [ "${LCOS_BOOTMENU_SKIP_EFIVARS:-}" != 1 ] && command -v efibootmgr >/dev/null 2>&1; then
+		if efibootmgr -v 2>/dev/null | grep -qi 'LCOS Boot Menu'; then
+			nvram=present
+		else
+			nvram=absent
+		fi
+	elif [ "${LCOS_BOOTMENU_SKIP_EFIVARS:-}" != 1 ]; then
+		nvram=absent
+	fi
+	grub_dir=none
+	if grub_found=$(find_grub_efi x64 2>/dev/null); then
+		grub_dir=$(basename "$(dirname "$grub_found")")
+	fi
+	echo "firmware: $fw"
+	echo "esp: $ESP"
+	echo "refind: $refind"
+	echo "marker: $marker"
+	echo "boot-options: $options"
+	echo "nvram: $nvram"
+	echo "hidden-grub: $hidden"
+	echo "grub-directory: $grub_dir"
+	echo "bootloader-id: lcos (FAT shows this directory as EFI/lcos or EFI/LCOS; they are the same folder)"
+}
+
 [ $# -eq 1 ] || usage
 case "$1" in
 	install|refresh) install_menu ;;
 	remove) remove_menu ;;
+	status) status_menu ;;
 	*) usage ;;
 esac

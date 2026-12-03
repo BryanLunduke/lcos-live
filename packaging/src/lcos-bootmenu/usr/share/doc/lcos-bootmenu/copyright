@@ -9,6 +9,26 @@ License: LCOS-overlay
  the archive. Boot-menu icons and the splash are drawn for LCOS.
  The badge is a render of LCOS-Branding logo/lcos-logo-black.svg.
 
+Files: usr/lib/lcos-bootmenu/refind_x64.efi
+       usr/share/doc/lcos-bootmenu/lcos-menu.patch
+       usr/share/lcos-bootmenu/refind-theme/icons/*
+       usr/share/lcos-bootmenu/refind-theme/selection_*.png
+Copyright: 2012-2024 Roderick W. Smith
+           2026 Lunduke / LCOS (lcos-menu.patch and the rebuilt binary)
+License: GPL-3+
+ The EFI binary is rEFInd 0.14.2 rebuilt with
+ /usr/share/doc/lcos-bootmenu/lcos-menu.patch (short OS names, one tool
+ row). Upstream source, the GPL, and the BSD licences for the portions
+ rEFInd carries (libeg and related files) are in the orig tarball:
+ http://deb.debian.org/debian/pool/main/r/refind/refind_0.14.2.orig.tar.gz
+ Rebuild steps are in /usr/share/doc/lcos-bootmenu/refind-README.
+ Corresponding source for this binary is that tarball plus the patch
+ shipped in this package. The HFS driver and the stock rEFInd icon set
+ used at install time come from Devuan's refind package (0.14.2, and
+ not 0.14.3 or newer), which is a dependency and not shipped here.
+ On Debian and Devuan systems the full GPL text is
+ /usr/share/common-licenses/GPL-3.
+
 Files: usr/share/grub/themes/lcos/dejavu-*.pf2
        usr/share/lcos-bootmenu/refind-theme/dejavu-mono-16.png
 Copyright: 2003 Bitstream, Inc.

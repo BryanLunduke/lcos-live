@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+# Sorted before 00_header so the layout is loaded before GRUB's own
+# cryptomount when that prompt is in grub.cfg (encrypted root, plain
+# /boot). A prompt embedded in the GRUB EFI image, which is what an
+# encrypted /boot uses, runs before this file. This package does not
+# rebuild that image, so that prompt stays on the US layout.
+# lcos-bootmenu install writes $prefix/lcos.gkb from /etc/default/keyboard.
+cat << 'EOF'
+if [ -f $prefix/lcos.gkb ]; then
+    insmod keylayouts
+    keymap $prefix/lcos.gkb
+fi
+EOF

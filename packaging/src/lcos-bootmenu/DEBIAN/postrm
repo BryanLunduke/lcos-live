@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+# prerm remove already ran `lcos-bootmenu remove`. Purge drops the
+# generated drop-in and keymap (they are not conffiles) and regenerates
+# grub.cfg so a removed conffile is gone from the menu. LCOS_BOOTMENU_SKIP_GRUB_MKCONFIG
+# is for image tests; a normal purge leaves it unset.
+case "$1" in
+	purge)
+		rm -f /etc/default/grub.d/zz-lcos-bootmenu-uefi.cfg \
+			/boot/grub/lcos.gkb
+		if [ "${LCOS_BOOTMENU_SKIP_GRUB_MKCONFIG:-}" != 1 ] \
+			&& [ -z "${DPKG_ROOT:-}" ] \
+			&& ! { command -v ischroot >/dev/null 2>&1 && ischroot; } \
+			&& [ -f /boot/grub/grub.cfg ] \
+			&& command -v update-grub >/dev/null 2>&1; then
+			update-grub >/dev/null 2>&1 || true
+		fi
+		;;
+esac
+exit 0

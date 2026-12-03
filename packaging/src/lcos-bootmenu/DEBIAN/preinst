@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+# refind's postinst runs after this preinst (refind is a Depends: it is
+# configured before our postinst, and this preinst runs at unpack, before
+# that configure). Seed the debconf answer here so refind-install does not
+# write the EFI system partition. lcos-base (>= 1.1.0-6) is a Pre-Depends,
+# so its copy of the same answer and the apt Pre-Invoke snippet are already
+# in place. A 1.0.x machine that has not opted into lcos-beta never
+# installs this package.
+case "$1" in
+	install|upgrade)
+		if command -v debconf-set-selections >/dev/null 2>&1; then
+			printf '%s\n' 'refind refind/install_to_esp boolean false' | debconf-set-selections || true
+		fi
+		;;
+esac
+exit 0

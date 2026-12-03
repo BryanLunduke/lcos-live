@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-5 is identity LCOS 1.1 Beta 1 from packaging/lcos-release.conf (2026-12-02); lcos-archive-keyring 1.1.0-1 is the lcos-beta channel (list and n=lcos-beta 700 pin; lcos-beta suite only, never excalibur). lcos-base 1.1.0-4 (1.1.0-3 plus the SingleDriver snippet naming XLibre 25.1.11-1+lcos3; 1.1.0-3 added firmware-mediatek to the backports pin, 2026-11-27; 1.1.0-2 was the dirty writeback cap, LCOS #201, and the SingleDriver snippet plus Depends libegl1, #202). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-4 (Lunduke Video replaces VLC as the video MIME default and is a Depends, 2026-11-28; 1.1.0-3 was NoDisplay for Print Settings, Advanced Network Configuration, Bluetooth Manager, Bluetooth Adapters, Panel, and Volume Control, 2026-11-27; 1.1.0-2 was Lunduke Terminal, Command Center, and the hot-plug display divert). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
+# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-6 is identity LCOS 1.1 Beta 1 from packaging/lcos-release.conf, plus the refind ESP preseed and the BIOS grub-pc/install_devices record (2026-12-03; 1.1.0-5 was the Beta 1 identity, 2026-12-02). lcos-archive-keyring 1.1.0-1 is the lcos-beta channel (list and n=lcos-beta 700 pin; lcos-beta suite only, never excalibur). lcos-base 1.1.0-4 (1.1.0-3 plus the SingleDriver snippet naming XLibre 25.1.11-1+lcos3; 1.1.0-3 added firmware-mediatek to the backports pin, 2026-11-27; 1.1.0-2 was the dirty writeback cap, LCOS #201, and the SingleDriver snippet plus Depends libegl1, #202). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-4 (Lunduke Video replaces VLC as the video MIME default and is a Depends, 2026-11-28; 1.1.0-3 was NoDisplay for Print Settings, Advanced Network Configuration, Bluetooth Manager, Bluetooth Adapters, Panel, and Volume Control, 2026-11-27; 1.1.0-2 was Lunduke Terminal, Command Center, and the hot-plug display divert). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
 # (lcos-base Depends and pin as 1.0.1-5, incl. less, plus libegl1; lcos-desktop-config 1.1.0-4 is the Lunduke Video MIME default):
 # lcos-base (identity 1.1.0; Depends eject, cifs-utils, keyutils,
 # gvfs-backends, dialog as 0.9.2-5; ships the lcos-amd-backports.pref apt pin
@@ -8,8 +8,8 @@
 # lcos-desktop, lcos-theme-clearlooks, lcos-zork.
 # Copied from build-101-system-debs.sh. Usage:
 #   packaging/build-110-system-debs.sh [--seed] [--only pkg[,pkg...]]
-# lcos-bootmenu 1.1.0-1 is the UEFI rEFInd picker and the GRUB theme.
-# It is not a version bump of any other package.
+# lcos-bootmenu 1.1.0-2 (amd64) is the UEFI rEFInd picker and the GRUB theme.
+# 1.1.0-1 was the first build. It is not a version bump of any other package.
 # --seed copies the debs into config/packages.chroot, moves older versions
 # of the same packages there to packages.chroot/superseded/ (gitignored), and rewrites SHA256SUMS for every top-level deb.
 # Builds straight from packaging/src/<pkg>. Editor signs later.
@@ -35,22 +35,25 @@ build() {
 	done
 	find "$root" -path "$root/DEBIAN" -prune -o -type d -exec chmod 0755 {} +
 	# executables we ship
-	for x in usr/local/sbin/lcos-write-os-release usr/lib/lcos/lcos-display-fix usr/lib/lcos/plymouth-quit-greeter usr/bin/lcos-appimage-thumbnailer usr/lib/lcos/lcos-reboot-required etc/grub.d/05_lcos_quirks etc/grub.d/06_lcos_bootmenu usr/sbin/lcos-bootmenu usr/libexec/system-sleep/lcos-sleep; do
+	for x in usr/local/sbin/lcos-write-os-release usr/lib/lcos/lcos-display-fix usr/lib/lcos/plymouth-quit-greeter usr/bin/lcos-appimage-thumbnailer usr/lib/lcos/lcos-reboot-required etc/grub.d/05_lcos_quirks etc/grub.d/00_00_lcos_keymap etc/grub.d/06_lcos_bootmenu etc/grub.d/15_lcos_safe_graphics usr/sbin/lcos-bootmenu usr/libexec/system-sleep/lcos-sleep; do
 		[ -f "$root/$x" ] && chmod 0755 "$root/$x"
 	done
-	local out="$DEBDIR/${name}_${ver}_all.deb"
+	local arch
+	arch=$(awk '/^Architecture:/{print $2; exit}' "$root/DEBIAN/control")
+	[ -n "$arch" ] || arch=all
+	local out="$DEBDIR/${name}_${ver}_${arch}.deb"
 	rm -f "$out"
 	fakeroot dpkg-deb --root-owner-group -Zxz --build "$root" "$out" >/dev/null
 	echo "BUILT $out $(sha256sum "$out" | cut -d' ' -f1)"
 }
 
 VER=0.9.4-1
-BASEVER=1.1.0-5
+BASEVER=1.1.0-6
 KEYVER=1.1.0-1
 DCVER=1.1.0-4
 BRVER=1.1.0-1
 ZORKVER=1.1.0-1
-BOOTVER=1.1.0-1
+BOOTVER=1.1.0-2
 ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-archive-keyring) echo "$KEYVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
 PKGS="lcos-branding lcos-base lcos-desktop-config lcos-appimage-thumbnailer lcos-archive-keyring lcos-desktop lcos-theme-clearlooks lcos-zork lcos-bootmenu"
 SEED=
@@ -70,11 +73,18 @@ if [ -n "$SEED" ]; then
 	PC="$ROOT/config/packages.chroot"
 	for p in $PKGS; do
 		PV=$(ver_of "$p")
-		for old in "$PC/${p}"_*_all.deb; do
-			[ -e "$old" ] && [ "$(basename "$old")" != "${p}_${PV}_all.deb" ] && { echo "SUPERSEDED $(basename "$old")"; mkdir -p "$PC/superseded"; mv -n "$old" "$PC/superseded/"; }
+		arch=$(awk '/^Architecture:/{print $2; exit}' "$SRC/$p/DEBIAN/control")
+		[ -n "$arch" ] || arch=all
+		dest="${p}_${PV}_${arch}.deb"
+		for old in "$PC/${p}"_*.deb; do
+			[ -e "$old" ] && [ "$(basename "$old")" != "$dest" ] && { echo "SUPERSEDED $(basename "$old")"; mkdir -p "$PC/superseded"; mv -n "$old" "$PC/superseded/"; }
 		done
-		cp -f "$DEBDIR/${p}_${PV}_all.deb" "$PC/"
-		echo "SEEDED ${p}_${PV}_all.deb"
+		cp -f "$DEBDIR/$dest" "$PC/"
+		echo "SEEDED $dest"
+		# Fail if lcos-beta already published this version with different bytes.
+		# A missing index is a warning (offline bake). tools/stage-lcos-beta.sh
+		# lives in lcosrepo1 and should call the same helper before restaging.
+		"$ROOT/packaging/check-beta-deb-reuse.sh" "$PC/$dest"
 	done
 	( cd "$PC" && sha256sum -- *.deb > SHA256SUMS && sha256sum -c --quiet SHA256SUMS && echo "SHA256SUMS: $(wc -l < SHA256SUMS) debs OK" )
 fi

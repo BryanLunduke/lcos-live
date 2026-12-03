@@ -1,22 +1,32 @@
 #!/bin/sh
 set -e
+# live-build runs this with cwd = binary/. Paths are relative to the ISO
+# root. The menu title is the build identity so a screenshot names the
+# image. Do not shorten it back to "LCOS".
+
 for f in \
-	binary/isolinux/menu.cfg \
-	binary/isolinux/isolinux.cfg \
-	binary/syslinux/menu.cfg \
-	binary/syslinux/syslinux.cfg
+	isolinux/menu.cfg \
+	isolinux/isolinux.cfg \
+	syslinux/menu.cfg \
+	syslinux/syslinux.cfg
 do
 	if [ -f "${f}" ]; then
-		sed -i 's/menu title .*/menu title LCOS/' "${f}" || true
-		sed -i 's/DEVUAN/LCOS/g; s/Devuan/LCOS/g' "${f}" || true
+		sed -i 's/menu title .*/menu title LCOS 1.1 Beta 1/' "${f}"
+		sed -i 's/DEVUAN/LCOS/g; s/Devuan/LCOS/g' "${f}"
 	fi
 done
-if [ -f binary/boot/grub/live-theme/theme.txt ]; then
-	# Keep seal visible: do not paint "LCOS" over the upper-center logo.
-	sed -i 's/^title-text:.*/title-text: ""/' binary/boot/grub/live-theme/theme.txt || true
+if [ -f boot/grub/live-theme/theme.txt ]; then
+	# Keep the seal visible: do not paint a title over the logo.
+	# The version is a separate label in the theme.
+	sed -i 's/^title-text:.*/title-text: ""/' boot/grub/live-theme/theme.txt
 fi
-for f in binary/boot/grub/*.cfg; do
+for f in boot/grub/*.cfg; do
 	if [ -f "${f}" ]; then
-		sed -i 's/DEVUAN/LCOS/g; s/Devuan/LCOS/g' "${f}" || true
+		sed -i 's/DEVUAN/LCOS/g; s/Devuan/LCOS/g' "${f}"
 	fi
 done
+if [ ! -f isolinux/isolinux.cfg ] && [ ! -f boot/grub/grub.cfg ]; then
+	echo "E: LCOS 5000: neither isolinux nor GRUB menu found (cwd must be the ISO root)" >&2
+	exit 1
+fi
+echo "I: LCOS 5000: boot menu title set"

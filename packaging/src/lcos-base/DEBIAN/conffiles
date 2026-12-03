@@ -2,5 +2,6 @@
 /etc/insserv/overrides/lightdm
 /etc/insserv/overrides/plymouth
 /etc/apt/apt.conf.d/02lcos-neverautoremove
+/etc/apt/apt.conf.d/90lcos-refind-no-esp
 /etc/grub.d/05_lcos_quirks
 /etc/elogind/sleep.conf.d/50-lcos-mem-sleep.conf
