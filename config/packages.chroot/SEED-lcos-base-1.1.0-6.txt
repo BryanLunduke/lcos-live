@@ -1,0 +1,22 @@
+SEED LCOS lcos-base 1.1.0-6 (built by packaging/build-110-system-debs.sh --seed --only lcos-base)
+Replaces 1.1.0-5 (moved to config/packages.chroot/superseded/, not committed).
+Unsigned; editor signs the archive. No ISO bake / no apt publish.
+lcos-beta only. Not for the excalibur suite. Identity stays LCOS 1.1 Beta 1.
+
+Public index checked 2026-12-03: pool-beta still has 1.1.0-5
+(48aa066e7ef9b05bcfdb3a8ffecdb3b086d497c1ba17bfcb2410fde6e5a9801a).
+
+Ships /etc/apt/apt.conf.d/90lcos-refind-no-esp (same bytes as the ISO
+copy under includes.chroot_before_packages) and, on configure, preseeds
+refind/install_to_esp=false. lcos-bootmenu 1.1.0-2 Pre-Depends on this
+version so the answer is set before refind's postinst.
+
+On a real BIOS machine (not a chroot), if /boot/grub/i386-pc/core.img
+exists and grub-pc/install_devices is empty, postinst records the disk
+from grub-probe (#212). The lcos-updates GUI workaround stays in that
+repository.
+
+lintian tags match 1.1.0-5 (pre-existing: changelog.gz name, /usr/local,
+unmarked conffiles, init scripts). No new tags.
+
+722d1193109aa36ee27bc4c5f262cad6a4b7dbecbcf5823ab9212acabd2d1d2b  lcos-base_1.1.0-6_all.deb

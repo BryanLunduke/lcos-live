@@ -1,14 +1,32 @@
 #!/bin/sh
 set -e
-# Do not install rEFInd, do not call efibootmgr, and do not run
-# update-grub. A 1.0.x machine that later installs this package must
-# not have its EFI system partition rewritten as a side effect.
-# New UEFI installs are handled by Calamares, which runs
-# `lcos-bootmenu install` after the bootloader module.
-# The GRUB theme drop-in is a conffile. It takes effect the next time
-# grub-mkconfig runs; that rewrites grub.cfg on the root filesystem,
-# not the EFI boot variables.
+# Do not install rEFInd on unpack. preinst only preseeds
+# refind/install_to_esp=false. The ESP is written by `lcos-bootmenu install`
+# (Calamares, after GRUB) or by an admin. configure refreshes an ESP that
+# already has our marker, including after a GRUB package update (trigger
+# on /usr/lib/grub), so the Boot options image is not left on old modules.
+# A chroot (the ISO build, and Calamares' package step before GRUB exists)
+# does not refresh and does not run update-grub.
+
+in_chroot() {
+	command -v ischroot >/dev/null 2>&1 && ischroot
+}
+
+preseed_refind() {
+	if command -v debconf-set-selections >/dev/null 2>&1; then
+		printf '%s\n' 'refind refind/install_to_esp boolean false' | debconf-set-selections || true
+	fi
+}
+
 case "$1" in
-	configure) ;;
+	configure|triggered)
+		preseed_refind
+		if [ -n "${DPKG_ROOT:-}" ] || in_chroot; then
+			exit 0
+		fi
+		if [ -f /boot/efi/EFI/refind/.lcos-bootmenu ]; then
+			lcos-bootmenu refresh || true
+		fi
+		;;
 esac
 exit 0

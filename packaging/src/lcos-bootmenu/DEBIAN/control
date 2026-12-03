@@ -1,12 +1,13 @@
 Package: lcos-bootmenu
-Version: 1.1.0-1
+Version: 1.1.0-2
 Section: admin
 Priority: optional
-Architecture: all
-Installed-Size: 916
+Architecture: amd64
+Installed-Size: 984
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Depends: grub-common, grub-efi-amd64-bin, refind (>= 0.14.2)
+Pre-Depends: lcos-base (>= 1.1.0-6)
+Depends: grub-common, grub-efi-amd64-bin, refind (>= 0.14.2), refind (<< 0.14.3)
 Recommends: efibootmgr, grub-efi-ia32-bin
 Description: LCOS 1.1 boot menu (rEFInd picker, GRUB theme)
  Mac-style boot menu for LCOS 1.1. On a new UEFI install, Calamares runs
@@ -18,9 +19,23 @@ Description: LCOS 1.1 boot menu (rEFInd picker, GRUB theme)
  GRUB's menu, including older kernels.
  .
  BIOS installs and the live ISO use the same navy GRUB theme (DejaVu,
- logo, OS icons). The package does not install rEFInd from its
- maintainer scripts, so an upgrade from 1.0.x does not change the boot
- partition until lcos-bootmenu install is run.
+ logo, OS icons) plus an "LCOS (safe graphics)" entry (nomodeset).
+ The package does not install rEFInd from its maintainer scripts.
+ preinst preseeds refind/install_to_esp=false, and lcos-base ships the
+ same preseed plus an apt snippet, so installing this package does not
+ write the EFI system partition. Only `lcos-bootmenu install` does.
+ `remove` and prerm undo that. `status` prints the current state.
+ .
+ The rEFInd binary is the patched 0.14.2 build. Devuan's refind package
+ still supplies the HFS driver and icons, so Depends is bounded below
+ 0.14.3. Architecture is amd64 because the package ships an x86-64 EFI
+ binary.
  .
  Secure Boot is not supported. The Lunduke kernel is unsigned, and this
- package does not install shim or a Machine Owner Key.
+ package does not install shim or a Machine Owner Key. With Secure Boot
+ on, the live menu says so and points at the LCOS download page.
+ .
+ On a BIOS install, `lcos-bootmenu install` records grub-pc/install_devices
+ when that answer is empty (#212). The GRUB passphrase prompt loads
+ /boot/grub/lcos.gkb when the prompt is in grub.cfg. An encrypted /boot
+ asks in the GRUB image itself and still uses the US layout.

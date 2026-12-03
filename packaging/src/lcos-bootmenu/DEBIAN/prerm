@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+# remove (not upgrade) takes the picker back off the ESP and restores
+# GRUB's timeout. Upgrade keeps the installed menu; postinst configure
+# refreshes it when the marker is present.
+case "$1" in
+	remove)
+		if command -v lcos-bootmenu >/dev/null 2>&1; then
+			lcos-bootmenu remove || true
+		fi
+		;;
+esac
+exit 0

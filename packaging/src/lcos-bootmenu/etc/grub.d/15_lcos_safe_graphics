@@ -1,0 +1,79 @@
+#!/bin/sh
+set -e
+# One "LCOS (safe graphics)" entry for the newest kernel: the normal
+# cmdline plus nomodeset. 10_linux's recovery entry is unchanged.
+# stdout is grub.cfg. Warnings go to stderr.
+
+if [ -r /usr/share/grub/grub-mkconfig_lib ]; then
+	. /usr/share/grub/grub-mkconfig_lib
+else
+	exit 0
+fi
+
+if [ -z "${GRUB_DEVICE:-}" ] && command -v grub-probe >/dev/null 2>&1; then
+	GRUB_DEVICE=$(grub-probe --target=device / 2>/dev/null || true)
+	GRUB_DEVICE_UUID=$(grub-probe --target=fs_uuid / 2>/dev/null || true)
+	GRUB_DEVICE_BOOT=$(grub-probe --target=device /boot 2>/dev/null || true)
+fi
+
+list=
+for i in /boot/vmlinuz-*; do
+	[ -e "$i" ] || continue
+	if grub_file_is_not_garbage "$i"; then
+		list="$list $i"
+	fi
+done
+[ -n "$list" ] || exit 0
+latest=$(version_find_latest $list)
+basename=$(basename "$latest")
+version=$(printf '%s' "$basename" | sed -e 's,^[^0-9]*-,,g')
+dirname=$(dirname "$latest")
+initrd=
+for c in "$dirname/initrd.img-$version" "$dirname/initrd-$version"; do
+	if [ -f "$c" ]; then
+		initrd=$c
+		break
+	fi
+done
+[ -n "$initrd" ] || exit 0
+
+rel_linux=$(make_system_path_relative_to_its_root "$latest")
+rel_initrd=$(make_system_path_relative_to_its_root "$initrd")
+initrd_early=
+for i in ${GRUB_EARLY_INITRD_LINUX_STOCK:-} ${GRUB_EARLY_INITRD_LINUX_CUSTOM:-}; do
+	if [ -e "$dirname/$i" ]; then
+		initrd_early="$initrd_early $(make_system_path_relative_to_its_root "$dirname/$i")"
+	fi
+done
+
+if [ "$dirname" = / ]; then
+	access_dev=${GRUB_DEVICE:-}
+else
+	access_dev=${GRUB_DEVICE_BOOT:-${GRUB_DEVICE:-}}
+fi
+
+if [ -n "${GRUB_DEVICE_UUID:-}" ] && [ "${GRUB_DISABLE_LINUX_UUID:-}" != true ] \
+	&& [ -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" ]; then
+	linux_root="UUID=${GRUB_DEVICE_UUID}"
+elif [ -n "${GRUB_DEVICE:-}" ]; then
+	linux_root=${GRUB_DEVICE}
+else
+	exit 0
+fi
+
+args="${GRUB_CMDLINE_LINUX_DEFAULT:-} nomodeset ${GRUB_CMDLINE_LINUX:-}"
+title=$(printf '%s' 'LCOS (safe graphics)' | grub_quote)
+
+cat << EOF
+menuentry '$title' --class lcos --class gnu-linux --class gnu --class os \$menuentry_id_option 'gnulinux-safe-graphics-$version' {
+EOF
+if [ -n "$access_dev" ]; then
+	prepare_grub_to_access_device "$access_dev" | sed 's/^/	/' || true
+fi
+cat << EOF
+	echo	'Loading Linux $version (safe graphics) ...'
+	linux	$rel_linux root=$linux_root ro $args
+	echo	'Loading initial ramdisk ...'
+	initrd	$initrd_early $rel_initrd
+}
+EOF

@@ -17,10 +17,17 @@ grub-efi-ia32-bin
 
 # LCOS 1.1 UEFI picker. lcos-bootmenu (seeded) depends on refind and
 # calls efibootmgr. Listed here so the ISO has them even before the
-# seeded deb is unpacked. The apt snippet 90lcos-refind-no-esp keeps
-# refind's postinst from installing itself onto the ESP.
+# seeded deb is unpacked. refind/install_to_esp is forced false by
+# 90lcos-refind-no-esp (this image, and lcos-base 1.1.0-6) and by the
+# lcos-bootmenu preinst. Only `lcos-bootmenu install` writes the ESP.
 refind
 efibootmgr
+
+# Memory test on the live menu (UEFI and BIOS) and, via the package's
+# grub.d script, on the installed system. memtest86+ 7.20-1 is in
+# Devuan Excalibur. live-build copies the x64 .bin and .efi when
+# --memtest memtest86+ is set.
+memtest86+
 
 # LUKS encryption support (GitHub #80)
 cryptsetup

@@ -3,57 +3,104 @@ LCOS 1.1 boot menu
 
 UEFI
 ----
-rEFInd (the Devuan refind package, 0.14.2) is the picker. The LCOS tile
-chainloads the GRUB already installed on the EFI system partition.
-Calamares uses bootloader-id lcos, so that file is EFI/lcos/grubx64.efi.
-A 1.0.x disk may instead have EFI/debian or EFI/devuan. Unsigned
-grub-install does not write a grub.cfg next to that binary; the prefix
-is embedded in the EFI image. This package never replaces that image
-and never writes a stub over one that is already there. "Boot options"
-is a second GRUB image in EFI/lcos-bootmenu, which sets lcos_show_menu=1
-and then loads the same /boot/grub/grub.cfg. GRUB still asks for the
-disk passphrase when the install is encrypted, still sets $lcos_quirks
-from SMBIOS (Dell XPS 13 SKU 0E53), and still picks up kernels from
-update-grub. If install cannot do this, it logs a warning and exits 0
-so Calamares leaves the plain GRUB boot working.
+rEFInd (the Devuan refind package, 0.14.2, and not 0.14.3 or newer) is
+the picker. The LCOS tile chainloads the GRUB already installed on the
+EFI system partition. Calamares uses bootloader-id lcos, so grub-install
+writes EFI/lcos/grubx64.efi. On the FAT system partition that is the
+same directory as EFI/LCOS; firmware and file managers may show either
+spelling. A 1.0.x disk may instead have EFI/debian or EFI/devuan.
+Unsigned grub-install does not write a grub.cfg next to that binary; the
+prefix is embedded in the EFI image. This package never replaces that
+image and never writes a stub over one that is already there.
 
-The GRUB menu is hidden (timeout 0) so there are not two menus. To open
-it: highlight LCOS, press Insert, F2 or +, and choose "Boot options".
-Holding Shift as GRUB starts does the same. That menu has older kernels
-and anything os-prober found.
+"Boot options" is a second GRUB image in EFI/lcos-bootmenu, which sets
+lcos_show_menu=1 and then loads the same /boot/grub/grub.cfg. GRUB still
+asks for the disk passphrase when the install is encrypted, still sets
+$lcos_quirks from SMBIOS (Dell XPS 13 SKU 0E53), and still picks up
+kernels from update-grub. `lcos-bootmenu status` prints whether the
+picker, the Boot options image, the NVRAM entry and the hidden-GRUB
+drop-in are present.
 
+The GRUB menu is hidden (timeout 0) only after three things are true:
+rEFInd was copied, the Boot options image exists, and `efibootmgr -v`
+lists an entry named "LCOS Boot Menu". If any of those is missing, GRUB
+keeps its normal timeout so the menu is still reachable. To open the
+hidden menu: highlight LCOS, press Insert, F2 or +, and choose
+"Boot options". Holding Shift as GRUB starts does the same. That menu
+has older kernels, "LCOS (safe graphics)" (nomodeset), and anything
+os-prober found.
+
+What the picker shows
+---------------------
 rEFInd scans Windows (EFI/Microsoft/Boot/bootmgfw.efi), Haiku
-(EFI/Haiku/haiku_loader.efi), other Linux GRUB directories, and macOS
-(System/Library/CoreServices/boot.efi on HFS+). Labels under the icons
-are short names (LCOS, Windows, Haiku, Linux, macOS). That text, and a
-tool row that is only shutdown, reboot, and firmware setup, come from
-/usr/share/doc/lcos-bootmenu/lcos-menu.patch against rEFInd 0.14.2. The built binary is
-/usr/lib/lcos-bootmenu/refind_x64.efi. Devuan's refind package still
-supplies the HFS driver and the stock icon set.
+(EFI/Haiku/haiku_loader.efi), other Linux GRUB directories, macOS
+(System/Library/CoreServices/boot.efi on HFS+), and external disks.
+USB installers are scanned. bootx64.efi is not in dont_scan_files, so a
+stick that boots from EFI/BOOT/bootx64.efi can appear. This disk's own
+EFI/BOOT is hidden only when lcos-bootmenu replaced it with rEFInd, and
+only when the ESP PARTUUID is known, so that copy is not a second picker.
+
+This disk's EFI/lcos, EFI/debian and EFI/devuan are hidden so they are
+not a second copy of the LCOS tile. When the ESP PARTUUID is known, the
+hide is limited to this disk: another disk's EFI/debian or EFI/devuan
+still shows. When the PARTUUID cannot be read, those three directory
+names are hidden on every disk. If a USB stick does not appear, use the
+firmware boot menu (the firmware tool on the picker, or the machine's
+one-time boot key). That is the reliable way to boot removable media.
+
+Labels under the icons are short names (LCOS, Windows, Haiku, Linux,
+macOS). That text, and a tool row that is only shutdown, reboot, and
+firmware setup, come from /usr/share/doc/lcos-bootmenu/lcos-menu.patch
+against rEFInd 0.14.2. The built binary is
+/usr/lib/lcos-bootmenu/refind_x64.efi. Devuan's refind package, kept
+below 0.14.3, supplies the HFS driver and the stock icon set.
 
 It does not scan /boot for vmlinuz, and the ext4/btrfs drivers are not
-installed, so a kernel file is not a tile and cannot skip GRUB. Another
-Linux is listed when it has its own EFI loader.
+installed, so a kernel file is not a tile and cannot skip GRUB.
 
 Last choice is stored in EFI/refind/refind-vars (use_nvram false), not
 in firmware NVRAM. Timeout is 5 seconds. Mouse is on. The second row is
-shutdown, reboot, and firmware setup.
+shutdown, reboot, and firmware setup. rEFInd 0.14.2 has no enable_hidpi
+setting. Icons are 128 and 64 pixels and rEFInd scales them. The GRUB
+theme caps gfxmode at 1920x1080.
 
 If EFI/BOOT/bootx64.efi is a byte-for-byte copy of this install's GRUB,
 install replaces it with rEFInd plus the theme, so a firmware that
-ignores NVRAM still opens the picker. Any other bootx64.efi is left
-alone.
+ignores NVRAM still opens the picker. The original is saved as
+bootx64.efi.lcos-saved, and the files added beside it are listed in
+EFI/refind/.lcos-bootmenu. `remove` deletes only those recorded files
+and restores the saved loader. Any other bootx64.efi is left alone.
 
 Secure Boot is unsupported. Do not enroll a MOK; the kernel is unsigned.
-The refind package's debconf question "install to the ESP" is forced off
-by /etc/apt/apt.conf.d/90lcos-refind-no-esp so installing or upgrading
-refind does not write the boot partition by itself.
+The live ISO menu says so when shim reports Secure Boot, and points at
+the LCOS download page. The refind package's debconf question "install
+to the ESP" is forced off by this package's preinst and by
+/etc/apt/apt.conf.d/90lcos-refind-no-esp from lcos-base, so installing
+or upgrading refind does not write the boot partition by itself.
+
+Passphrase and keyboard
+-----------------------
+When the GRUB passphrase prompt comes from grub.cfg (encrypted root,
+unencrypted /boot), /etc/grub.d/00_00_lcos_keymap loads
+/boot/grub/lcos.gkb. `lcos-bootmenu install` builds that file from
+/etc/default/keyboard. When /boot itself is encrypted, the prompt is
+inside the GRUB EFI image, before grub.cfg is read. This package does
+not rebuild that image, so that prompt uses the US layout: type the
+passphrase with US key positions.
 
 BIOS
 ----
 There is no rEFInd. GRUB uses /usr/share/grub/themes/lcos (navy field,
-the smooth badge, DejaVu, icons for Linux, Windows, macOS and Haiku).
-Timeout stays at 5 seconds and os-prober still lists other systems.
+the smooth badge, DejaVu, a selection bar, icons for Linux, Windows,
+macOS and Haiku, and the text "LCOS 1.1 Beta 1"). Timeout stays at 5
+seconds and os-prober still lists other systems. "LCOS (safe graphics)"
+is the newest kernel plus nomodeset.
+`lcos-bootmenu install` records grub-pc/install_devices when that
+debconf answer is empty and /boot/grub/i386-pc/core.img exists, so a
+later non-interactive grub-pc upgrade does not stop apt (LCOS #212).
+lcos-base 1.1.0-6 does the same on an already-installed BIOS machine.
+The Updates tool change for #212 lives in lcos-updates, not in this
+repository.
 
 Upgrades from 1.0.x
 -------------------
@@ -69,7 +116,11 @@ package wrote:
 
     sudo lcos-bootmenu remove
 
-`refresh` is the same as `install`.
+`apt remove lcos-bootmenu` runs that. `apt purge` also drops the
+generated drop-in and keymap and runs update-grub. `refresh` is the
+same as `install`. After a GRUB update, postinst runs refresh when
+EFI/refind/.lcos-bootmenu exists, so the Boot options image is rebuilt
+from the new modules.
 
 What rEFInd cannot do
 ---------------------
