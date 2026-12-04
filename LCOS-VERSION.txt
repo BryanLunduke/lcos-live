@@ -165,6 +165,14 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     + meta seeded (no linux-libc-dev). f2fs-tools added to desktop.list.chroot. Box-built (Debian GCC
     14.2.0-19), not the cloud VM build. See SEED-llk-7.3.7-lcos35.txt. No boot or upgrade test yet (editor
     held tests). Not baked. No apt publish.
+  2026-12-04 (editor 8:17 AM CT): XLibre 25.2.4~rc2-1+lcos1, a PRE-RELEASE test build from
+    upstream tag xlibre-xserver-25.2.4-rc2 (28232edb), announced in X11Libre discussion #576.
+    Replaces 25.2.4~rc1-1+lcos1. Must be rebuilt from the 25.2.4 final tag before 1.1 ships.
+    No LCOS patches (SingleDriver already upstream). ABI unchanged (input 26.0, video 28.0,
+    ext 11.0), so drivers stay +lcos1 (0 unresolved symbols). meson test 11/11. Xorg -version
+    now prints "XLibre X Server 25.2.4-rc2" (rc1 dropped the suffix). No QEMU test in this
+    seed. Image name stays lcos-live-110-05. See SEED-xlibre-25.2.4~rc2-1+lcos1.txt.
+    Chloe to bake a test ISO. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

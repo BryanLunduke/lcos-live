@@ -1,13 +1,13 @@
 #!/bin/bash
-# Repackage XLibre 25.2.4-rc1 into the LCOS deb layout, using the 25.1.11-1+lcos3 debs as templates.
+# Repackage XLibre 25.2.4-rc2 into the LCOS deb layout, using the 25.1.11-1+lcos3 debs as templates.
 set -euo pipefail
 W=/workspace/xlibre-2524-rc
 C=/tmp/excalibur-xlibre-2524
 D=$C/dest
 OLDV=25.1.11-1+lcos3
-NEWV=25.2.4~rc1-1+lcos1
-TAG=xlibre-xserver-25.2.4-rc1
-COMMIT=83f8573e02f74f9b6f0786e9e40df5e5a43e8720
+NEWV=25.2.4~rc2-1+lcos1
+TAG=xlibre-xserver-25.2.4-rc2
+COMMIT=28232edb71bdb3a0ab814d57a3be3b0f8f9b1a51
 OUT=$W/debs; NEW=$W/new
 rm -rf "$NEW" "$OUT"; mkdir -p "$NEW" "$OUT"
 export SOURCE_DATE_EPOCH=$(git -C /tmp/xlibre-2524-src log -1 --format=%ct)
@@ -47,7 +47,7 @@ for pkgdir in $core $common; do
   pkg=$(sed -n 's/^Package: //p' $pkgdir/DEBIAN/control); cl=$pkgdir/usr/share/doc/$pkg/changelog.gz
   { printf '%s (2:%s) unstable; urgency=medium\n\n' xlibre-server "$NEWV"
     printf '  * LCOS 1.1 test build of XLibre %s (%s).\n' "$TAG" "$COMMIT"
-    printf '  * Drop the SingleDriver cherry-picks 54a4b5f67 and 7d7a6c513: both are\n    upstream in 25.2.4-rc1.\n'
+    printf '  * Drop the SingleDriver cherry-picks 54a4b5f67 and 7d7a6c513: both are\n    upstream in 25.2.4-rc2.\n'
     printf '  * Pre-release. To be rebuilt from the 25.2.4 final tag.\n\n'
     printf ' -- LCOS <lcos@lunduke.com>  %s\n\n' "$DATE_R"
     zcat $cl; } | gzip -9n > $cl.new; mv $cl.new $cl

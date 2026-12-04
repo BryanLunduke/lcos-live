@@ -372,3 +372,64 @@ That includes AMD and upstream issue #3527 (modesetting probe fallback).
 | xserver-xlibre-input-all | 1:25.2.4~rc1-1+lcos1 | 909234041205b288a01107e309799ca0872b9574e0c6b8c71ab0239d03a31ab8 |
 | xserver-xlibre-video-all | 1:25.2.4~rc1-1+lcos1 | 6e533b071dad7799c7c08ae0994de9beb8873c7fd7a1b0b16b2dee5e5ee5bc2d |
 | xserver-xlibre | 1:25.2.4~rc1-1+lcos1 | 904f6e359ca42dd13a7de263fc76bc2574c8b2f8f4b47526ff1f9a6f4479f7ff |
+
+## Update: 25.2.4~rc2-1+lcos1 (2026-12-04, America/Chicago), PRE-RELEASE TEST BUILD
+
+Editor's order 2026-12-04 8:17 AM CT: build XLibre 25.2.4-rc2, seed it into lcos-live, and
+have Chloe bake a test ISO. This seed does not include the bake. These debs must be rebuilt
+from the 25.2.4 final tag before 1.1 ships.
+
+Source: **xlibre-xserver-25.2.4-rc2** (`28232edb71bdb3a0ab814d57a3be3b0f8f9b1a51`,
+lightweight tag, "release 25.2.4-rc2", committed 2026-12-03 10:21 PM CT). Announced in
+[X11Libre discussion #576](https://github.com/orgs/X11Libre/discussions/576)
+(2026-12-04 6:37 AM CT). `release/25.2` is identical to this tag and was not used as a
+moving tip. 42 commits / 58 files since rc1.
+
+### Patches
+
+None. Same as rc1: both `packaging/xlibre/hotfix-202/` patches stay dropped because they
+are upstream.
+
+### Build
+
+The meson command is the +lcos2 one above, unchanged. It ran in the existing Excalibur
+chroot at `/tmp/excalibur-xlibre-2524` (the rc1 chroot, kept): libc6 2.41-12+deb13u5,
+gcc 14.2.0, meson 1.7.0, ninja 1.12.1, libdrm 2.4.124. `meson test` passed 11/11.
+`Xorg -version` prints `XLibre X Server 25.2.4-rc2`. Upstream now keeps the pre-release
+suffix in the banner; rc1 printed `XLibre X Server 1.25.2.4` and dropped `-rc1`.
+Packaging used `packaging/xlibre/package-25.2.4-rc.sh`, same template method as rc1.
+`libdrm2` floor stays `>= 2.4.116`. File lists match the rc1 debs. Depends match rc1
+aside from the version bump.
+
+### Version
+
+`25.2.4~rc2-1+lcos1`. `dpkg` sorts `2:25.2.4~rc2-1+lcos1` above `2:25.2.4~rc1-1+lcos1`
+and below `2:25.2.4` (final).
+
+### Drivers
+
+ABI is unchanged: input 26.0, video 28.0 (`legacy_nvidia_padding=false`), extension 11.0,
+and the module dir is still `xlibre-25`. Provides are still `xorg-input-abi-26` and
+`xorg-video-abi-28`. The drivers were not rebuilt. A symbol check found 0 unresolved
+symbols for amdgpu, ati, radeon, nouveau, vmware, fbdev, vesa and libinput.
+
+### Notable rc2 changes (not in the seeded rc1)
+
+CVE-2026-93536 (Xi `WindowGone` gesture sprite traces), CVE-2026-50264 (DRI2
+`do_get_buffers` off-by-one heap overflow), modesetting records the real probed DRM node
+before claiming an fb slot, modesetting is tried after hardware-specific drivers (#4239),
+GPU hot-plug / multi-GPU slot fixes, Present `abort_vblank` routed to the CRTC's screen
+(Reverse PRIME), and a software cursor forced on VM GPUs (`virtio_gpu`, `qxl`, `vmwgfx`,
+and similar). Upstream #3527 (AMD modesetting probe fallback) is still open; the probe and
+driver-order changes may help but are unconfirmed. No QEMU or real-hardware test in this
+seed. Image name stays `lcos-live-110-05`.
+
+| Package | Version | SHA256 |
+|---|---|---|
+| xlibre-x11-common | 1:25.2.4~rc2-1+lcos1 | f804a2a84a389dd8f7be7b44fad607e1ea81b91e0d92d8fa9c087a7d9fcf99e2 |
+| xlibre | 1:25.2.4~rc2-1+lcos1 | 0b8bf6a9696173cbbbc31e4106bdda20d2dcfe30b71f49dec40ecb2455e6b368 |
+| xserver-xlibre-common | 2:25.2.4~rc2-1+lcos1 | 5d54b76884b3face606cdb62d05a5a77ba07d5f786a5f986b36d5185a59ea956 |
+| xserver-xlibre-core | 2:25.2.4~rc2-1+lcos1 | e941c7029efbb476b4267e688170cf337276a62f0b355f5301d3d5a2a239dd79 |
+| xserver-xlibre-input-all | 1:25.2.4~rc2-1+lcos1 | 758e5a77d0bed18ca6db19d8413cd9bcaa849a58a10bb5c6bf2a76a2e65fd68b |
+| xserver-xlibre-video-all | 1:25.2.4~rc2-1+lcos1 | ea504b0fc60a09d5f978e82c3efebafb68302ecac5743203e96ef117cd8c6891 |
+| xserver-xlibre | 1:25.2.4~rc2-1+lcos1 | f3930941553b03304c92d3a35afe21d294077ac5a693647f3053cb5e909c48a9 |

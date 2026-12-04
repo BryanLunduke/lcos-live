@@ -1,0 +1,45 @@
+SEED XLibre 25.2.4~rc2-1+lcos1 2026-12-04 (America/Chicago). Editor's order 2026-12-04 8:17 AM CT:
+build 25.2.4-rc2, seed it into lcos-live, and have Chloe bake a test ISO. This commit is the
+build and seed only; the ISO bake is Chloe's. PRE-RELEASE TEST BUILD. Rebuild from the 25.2.4
+final tag before 1.1 ships.
+Unsigned (dpkg-deb). No ISO bake in this seed / no apt publish / no GitHub release / no tag.
+Source: X11Libre/xserver tag xlibre-xserver-25.2.4-rc2 = 28232edb71bdb3a0ab814d57a3be3b0f8f9b1a51
+(lightweight tag, "release 25.2.4-rc2", committed 2026-12-03 10:21 PM CT / 2026-12-04 00:21:11 -0400;
+GitHub release published 2026-12-03 11:09 PM CT). Announced in X11Libre discussion #576
+(2026-12-04 6:37 AM CT). release/25.2 is identical to this tag and was not used as a moving tip.
+Shallow clone of the tag. No LCOS patches applied (SingleDriver was already upstream in rc1).
+Recipe: packaging/XLIBRE.md (same +lcos2 meson command as rc1). Reused the Excalibur chroot at
+/tmp/excalibur-xlibre-2524: libc6 2.41-12+deb13u5, gcc 14.2.0, meson 1.7.0, ninja 1.12.1,
+libdrm 2.4.124. meson test: 11/11 OK.
+Xorg -version: "XLibre X Server 25.2.4-rc2". Upstream now keeps the pre-release suffix in the
+banner (rc1 printed "XLibre X Server 1.25.2.4" and dropped -rc1). strings: SingleDriver present.
+Xorg NEEDED has libnettle.so.8 and libunwind.so.8, and no libGL.so.1 (GLX stays in libglx.so).
+Packaging: packaging/xlibre/package-25.2.4-rc.sh (25.1.11-1+lcos3 debs as templates, payload
+swapped, man pages gzip -9n, stripped, new changelog stanza in core/common).
+Version: 25.2.4~rc2-1+lcos1. dpkg: 2:25.2.4~rc2-1+lcos1 > 2:25.2.4~rc1-1+lcos1 >
+2:25.1.11-1+lcos3, and 2:25.2.4 (final) > rc2. Epochs unchanged (core/common 2:, rest 1:).
+core Depends: same as rc1, including libdrm2 >= 2.4.116. File lists identical to the rc1 debs.
+ABI unchanged: input 26.0, video 28.0 (legacy_nvidia_padding=false), extension 11.0, module dir
+/usr/lib/xorg/modules/xlibre-25. Provides still xorg-input-abi-26 and xorg-video-abi-28.
+Unchanged drivers (not rebuilt): libinput 25.0.1-1, amdgpu 25.1.2-1, ati 1:25.0.1-1,
+  fbdev/vesa 1:25.0.0-1, nouveau 1:25.0.1-1, vmware 1:25.0.0-2 (all +lcos1).
+  Symbol check (same logic as the server's abi/check-symbols.sh): 0 unresolved for all 8 modules
+  (amdgpu, ati, radeon, nouveau, vmware, fbdev, vesa, libinput).
+Notable rc2 fixes not in the seeded rc1: CVE-2026-93536 (Xi WindowGone gesture sprite traces),
+CVE-2026-50264 (DRI2 do_get_buffers off-by-one heap overflow), modesetting records the real
+probed DRM node before claiming an fb slot, modesetting is tried after hardware-specific
+drivers (#4239), GPU hot-plug / multi-GPU slot fixes, Present abort_vblank routed to the
+CRTC's screen (Reverse PRIME), software cursor forced on VM GPUs (virtio_gpu, qxl, vmwgfx,
+and similar). Upstream #3527 (AMD modesetting probe fallback) is still open; these probe
+and driver-order changes may help but are unconfirmed. No QEMU or real-hardware test in
+this seed (held). Image name stays lcos-live-110-05.
+Replaces the seeded 25.2.4~rc1-1+lcos1 server and metapackages. The rc1 SEED note remains
+for history. +lcos3 rollback copies stay in packaging/debs/xlibre-25.1.11-1+lcos3-rollback/.
+
+f804a2a84a389dd8f7be7b44fad607e1ea81b91e0d92d8fa9c087a7d9fcf99e2  xlibre-x11-common_25.2.4~rc2-1+lcos1_all.deb
+0b8bf6a9696173cbbbc31e4106bdda20d2dcfe30b71f49dec40ecb2455e6b368  xlibre_25.2.4~rc2-1+lcos1_amd64.deb
+5d54b76884b3face606cdb62d05a5a77ba07d5f786a5f986b36d5185a59ea956  xserver-xlibre-common_25.2.4~rc2-1+lcos1_all.deb
+e941c7029efbb476b4267e688170cf337276a62f0b355f5301d3d5a2a239dd79  xserver-xlibre-core_25.2.4~rc2-1+lcos1_amd64.deb
+758e5a77d0bed18ca6db19d8413cd9bcaa849a58a10bb5c6bf2a76a2e65fd68b  xserver-xlibre-input-all_25.2.4~rc2-1+lcos1_amd64.deb
+ea504b0fc60a09d5f978e82c3efebafb68302ecac5743203e96ef117cd8c6891  xserver-xlibre-video-all_25.2.4~rc2-1+lcos1_amd64.deb
+f3930941553b03304c92d3a35afe21d294077ac5a693647f3053cb5e909c48a9  xserver-xlibre_25.2.4~rc2-1+lcos1_amd64.deb
