@@ -7,40 +7,32 @@
     <DefaultAppDirs/>
     <DefaultDirectoryDirs/>
 
+    <!-- LCOS 1.1 (lcos-desktop-config 1.1.0-5): no Settings submenu.
+         LCOS Command Center sits at the top level of the Software menu,
+         right under Run Program. -->
     <Include>
         <Category>X-Xfce-Toplevel</Category>
+        <Filename>org.lunduke.LcosSettings.desktop</Filename>
     </Include>
 
     <Layout>
         <Filename>xfce4-run.desktop</Filename>
         <Separator/>
-        <Menuname>Settings</Menuname>
+        <Filename>org.lunduke.LcosSettings.desktop</Filename>
+        <Separator/>
         <Merge type="all"/>
         <Separator/>
         <Filename>xfce4-about.desktop</Filename>
         <Filename>xfce4-session-logout.desktop</Filename>
     </Layout>
 
+    <!-- Settings (and its Screensavers submenu) are deleted. Settings
+         programs are hidden by NoDisplay overrides in
+         /usr/local/share/applications or reached through Command Center. -->
     <Menu>
         <Name>Settings</Name>
         <Directory>xfce-settings.directory</Directory>
-        <Include>
-            <Category>Settings</Category>
-        </Include>
-
-        <Layout>
-            <Filename>org.lunduke.LcosSettings.desktop</Filename>
-            <Separator/>
-            <Merge type="all"/>
-        </Layout>
-
-        <Menu>
-            <Name>Screensavers</Name>
-            <Directory>xfce-screensavers.directory</Directory>
-            <Include>
-                <Category>Screensaver</Category>
-            </Include>
-        </Menu>
+        <Deleted/>
     </Menu>
 
     <Menu>
@@ -157,6 +149,18 @@
         <Include>
             <All/>
         </Include>
+        <!-- Without the Settings submenu, an entry whose only categories
+             are settings ones would land here. Keep them out: settings
+             belong in Command Center. -->
+        <Exclude>
+            <Or>
+                <Category>Settings</Category>
+                <Category>X-XFCE-SettingsDialog</Category>
+                <Category>DesktopSettings</Category>
+                <Category>HardwareSettings</Category>
+                <Category>Screensaver</Category>
+            </Or>
+        </Exclude>
     </Menu>
     <DefaultMergeDirs/>
 

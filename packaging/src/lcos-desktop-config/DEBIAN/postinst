@@ -28,6 +28,51 @@ install_display_divert() {
 	fi
 }
 
+# LCOS 1.1.0-5: the Settings menu is gone, and the programs below open
+# Command Center instead of an old settings dialog when something runs them
+# by name (tray plugins, the desktop right-click menu, nm-applet's "Edit
+# Connections...", xfce4-settings-manager). Each one is diverted to
+# /usr/bin/<prog>.lcos (the real program) and /usr/bin/<prog> links to
+# /usr/libexec/lcos-desktop-config/cc-redirect, which picks the page.
+# A program is diverted only while its package is installed. The file
+# triggers in DEBIAN/triggers re-run this when one of those packages is
+# installed, upgraded or removed later. --package (not --local) records the
+# diversion as ours; a diversion someone else added is left alone.
+LCOS_REDIRECT_WRAPPER=/usr/libexec/lcos-desktop-config/cc-redirect
+LCOS_REDIRECTS="xfce4-settings-manager xfce4-appearance-settings xfce4-keyboard-settings xfce4-mouse-settings xfce4-accessibility-settings xfce4-mime-settings xfce4-session-settings xfwm4-settings xfwm4-tweaks-settings xfdesktop-settings xfce4-power-manager-settings xfce4-screensaver-preferences xfce4-notifyd-config thunar-volman-settings nm-connection-editor system-config-printer"
+
+install_redirects() {
+	[ -x "$LCOS_REDIRECT_WRAPPER" ] || return 0
+	for prog in $LCOS_REDIRECTS; do
+		target=/usr/bin/$prog
+		diverted=/usr/bin/$prog.lcos
+		existing=$(dpkg-divert --list "$target" 2>/dev/null || true)
+		if [ -z "$existing" ]; then
+			# Not installed (or only our stale link): nothing to divert.
+			if [ -L "$target" ] && [ "$(readlink "$target")" = "$LCOS_REDIRECT_WRAPPER" ]; then
+				rm -f "$target"
+			fi
+			[ -e "$target" ] || continue
+			dpkg-divert --package lcos-desktop-config --rename \
+				--divert "$diverted" --add "$target"
+		elif ! printf '%s\n' "$existing" | grep -q 'by lcos-desktop-config$'; then
+			echo "lcos-desktop-config: $target is diverted by another package; leaving it" >&2
+			continue
+		elif [ ! -e "$diverted" ]; then
+			# The owning package was removed: drop our link and diversion.
+			if [ -L "$target" ] && [ "$(readlink "$target")" = "$LCOS_REDIRECT_WRAPPER" ]; then
+				rm -f "$target"
+			fi
+			dpkg-divert --package lcos-desktop-config --rename \
+				--divert "$diverted" --remove "$target"
+			continue
+		fi
+		if [ -L "$target" ] || [ ! -e "$target" ]; then
+			ln -sfn "$LCOS_REDIRECT_WRAPPER" "$target"
+		fi
+	done
+}
+
 # One helpers.rc line. Any other TerminalEmulator= value is a user choice
 # and is left alone, including a file that does not mention cool-retro-term.
 switch_helpers() {
@@ -102,8 +147,14 @@ pin_terminal() {
 	fi
 }
 
+if [ "$1" = triggered ]; then
+	install_redirects
+	exit 0
+fi
+
 if [ "$1" = configure ]; then
 	install_display_divert
+	install_redirects
 	# Conffiles under /etc/xdg and /etc/skel are updated by dpkg when the
 	# admin has not edited them. Homes are not conffiles.
 	if [ -z "${DPKG_ROOT:-}" ] && getent passwd >/dev/null 2>&1; then

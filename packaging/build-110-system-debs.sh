@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-5 is identity LCOS 1.1 Beta 1 from packaging/lcos-release.conf (2026-12-02); lcos-archive-keyring 1.1.0-1 is the lcos-beta channel (list and n=lcos-beta 700 pin; lcos-beta suite only, never excalibur). lcos-base 1.1.0-4 (1.1.0-3 plus the SingleDriver snippet naming XLibre 25.1.11-1+lcos3; 1.1.0-3 added firmware-mediatek to the backports pin, 2026-11-27; 1.1.0-2 was the dirty writeback cap, LCOS #201, and the SingleDriver snippet plus Depends libegl1, #202). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-4 (Lunduke Video replaces VLC as the video MIME default and is a Depends, 2026-11-28; 1.1.0-3 was NoDisplay for Print Settings, Advanced Network Configuration, Bluetooth Manager, Bluetooth Adapters, Panel, and Volume Control, 2026-11-27; 1.1.0-2 was Lunduke Terminal, Command Center, and the hot-plug display divert). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
+# Build the LCOS 1.1.0 system overlay debs (unsigned). lcos-base 1.1.0-5 is identity LCOS 1.1 Beta 1 from packaging/lcos-release.conf (2026-12-02); lcos-archive-keyring 1.1.0-1 is the lcos-beta channel (list and n=lcos-beta 700 pin; lcos-beta suite only, never excalibur). lcos-base 1.1.0-4 (1.1.0-3 plus the SingleDriver snippet naming XLibre 25.1.11-1+lcos3; 1.1.0-3 added firmware-mediatek to the backports pin, 2026-11-27; 1.1.0-2 was the dirty writeback cap, LCOS #201, and the SingleDriver snippet plus Depends libegl1, #202). lcos-branding 1.1.0-1. lcos-desktop-config 1.1.0-5 (no XFCE Settings menu: Command Center at the top of the Software menu, settings dialogs hidden, Command Center redirect diversions, volume plugin mixer opens Command Center Sound, blueman applet not autostarted; editor 2026-12-04). lcos-desktop 1.1.0-1 (drops pavucontrol; beta only). lcos-desktop-config 1.1.0-4 was (Lunduke Video replaces VLC as the video MIME default and is a Depends, 2026-11-28; 1.1.0-3 was NoDisplay for Print Settings, Advanced Network Configuration, Bluetooth Manager, Bluetooth Adapters, Panel, and Volume Control, 2026-11-27; 1.1.0-2 was Lunduke Terminal, Command Center, and the hot-plug display divert). lcos-zork 1.1.0-1 (launchers use lunduke-terminal). Other metapackages stay 0.9.4-1.
 # (lcos-base Depends and pin as 1.0.1-5, incl. less, plus libegl1; lcos-desktop-config 1.1.0-4 is the Lunduke Video MIME default):
 # lcos-base (identity 1.1.0; Depends eject, cifs-utils, keyutils,
 # gvfs-backends, dialog as 0.9.2-5; ships the lcos-amd-backports.pref apt pin
@@ -35,7 +35,7 @@ build() {
 	done
 	find "$root" -path "$root/DEBIAN" -prune -o -type d -exec chmod 0755 {} +
 	# executables we ship
-	for x in usr/local/sbin/lcos-write-os-release usr/lib/lcos/lcos-display-fix usr/lib/lcos/plymouth-quit-greeter usr/bin/lcos-appimage-thumbnailer usr/lib/lcos/lcos-reboot-required etc/grub.d/05_lcos_quirks etc/grub.d/06_lcos_bootmenu usr/sbin/lcos-bootmenu usr/libexec/system-sleep/lcos-sleep; do
+	for x in usr/libexec/lcos-desktop-config/cc-redirect usr/local/sbin/lcos-write-os-release usr/lib/lcos/lcos-display-fix usr/lib/lcos/plymouth-quit-greeter usr/bin/lcos-appimage-thumbnailer usr/lib/lcos/lcos-reboot-required etc/grub.d/05_lcos_quirks etc/grub.d/06_lcos_bootmenu usr/sbin/lcos-bootmenu usr/libexec/system-sleep/lcos-sleep; do
 		[ -f "$root/$x" ] && chmod 0755 "$root/$x"
 	done
 	local out="$DEBDIR/${name}_${ver}_all.deb"
@@ -47,11 +47,12 @@ build() {
 VER=0.9.4-1
 BASEVER=1.1.0-5
 KEYVER=1.1.0-1
-DCVER=1.1.0-4
+DCVER=1.1.0-5
+DESKVER=1.1.0-1
 BRVER=1.1.0-1
 ZORKVER=1.1.0-1
 BOOTVER=1.1.0-1
-ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-archive-keyring) echo "$KEYVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
+ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-archive-keyring) echo "$KEYVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-desktop) echo "$DESKVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
 PKGS="lcos-branding lcos-base lcos-desktop-config lcos-appimage-thumbnailer lcos-archive-keyring lcos-desktop lcos-theme-clearlooks lcos-zork lcos-bootmenu"
 SEED=
 while [ $# -gt 0 ]; do

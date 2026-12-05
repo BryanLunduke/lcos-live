@@ -27,3 +27,4 @@
 /etc/xdg/lcos/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
 /etc/X11/Xsession.d/54lcos-xdg-config-dirs
 /etc/X11/xorg.conf.d/50-lcos-touchpad.conf
+/etc/xdg/lcos/autostart/blueman.desktop

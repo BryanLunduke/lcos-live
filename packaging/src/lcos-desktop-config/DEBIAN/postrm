@@ -23,4 +23,21 @@ if [ "$1" = remove ] || [ "$1" = purge ]; then
 			--divert "$diverted" --remove "$target"
 	fi
 fi
+
+# LCOS 1.1.0-5: undo the Command Center redirects on remove and on purge.
+# Only diversions this package added are removed; our link goes first so
+# --rename can move <prog>.lcos back.
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+	for prog in xfce4-settings-manager xfce4-appearance-settings xfce4-keyboard-settings xfce4-mouse-settings xfce4-accessibility-settings xfce4-mime-settings xfce4-session-settings xfwm4-settings xfwm4-tweaks-settings xfdesktop-settings xfce4-power-manager-settings xfce4-screensaver-preferences xfce4-notifyd-config thunar-volman-settings nm-connection-editor system-config-printer; do
+		target=/usr/bin/$prog
+		diverted=/usr/bin/$prog.lcos
+		existing=$(dpkg-divert --list "$target" 2>/dev/null || true)
+		printf '%s\n' "$existing" | grep -q 'by lcos-desktop-config$' || continue
+		if [ -L "$target" ] && [ "$(readlink "$target")" = /usr/libexec/lcos-desktop-config/cc-redirect ]; then
+			rm -f "$target"
+		fi
+		dpkg-divert --package lcos-desktop-config --rename \
+			--divert "$diverted" --remove "$target"
+	done
+fi
 exit 0

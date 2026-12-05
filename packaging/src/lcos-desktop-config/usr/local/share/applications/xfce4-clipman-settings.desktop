@@ -1,0 +1,12 @@
+# LCOS 1.1.0-5: the Settings menu is gone (editor 2026-12-04). NoDisplay
+# hides this entry from every menu category. Clipman is no longer on the ISO; upgraded systems keep the package. This file is in
+# /usr/local/share/applications so it wins over the package .desktop and
+# survives package upgrades. Launching this id still runs the program.
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Clipboard Manager Settings
+Exec=xfce4-clipman-settings
+Icon=xfce4-clipman-plugin
+Terminal=false
+NoDisplay=true

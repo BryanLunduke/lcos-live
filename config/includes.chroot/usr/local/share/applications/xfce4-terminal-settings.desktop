@@ -1,0 +1,12 @@
+# LCOS 1.1.0-5: the Settings menu is gone (editor 2026-12-04). NoDisplay
+# hides this entry from every menu category. Xfce Terminal is no longer on the ISO (Lunduke Terminal is the terminal); upgraded systems keep the package. This file is in
+# /usr/local/share/applications so it wins over the package .desktop and
+# survives package upgrades. Launching this id still runs the program.
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Xfce Terminal Settings
+Exec=xfce4-terminal --preferences
+Icon=org.xfce.terminal-settings
+Terminal=false
+NoDisplay=true
