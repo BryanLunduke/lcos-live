@@ -1,0 +1,15 @@
+# LCOS 1.1.0-5: Command Center's Power page (System) covers the screen
+# saver: on/off, style, cycle delay, idle delay and lock delay. The package
+# stays installed (it is the lock screen). NoDisplay hides the entry from
+# every menu category. Launching this id opens the matching Command Center
+# page. This file is in /usr/local/share/applications so it wins over the
+# package .desktop and survives package upgrades.
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Screensaver
+Comment=Open LCOS Command Center
+Exec=lcos-settings --page=power/system
+Icon=org.lunduke.LcosSettings
+NoDisplay=true
+OnlyShowIn=XFCE;

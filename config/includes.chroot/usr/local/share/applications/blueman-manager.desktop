@@ -1,16 +1,17 @@
 # LCOS 1.1.0-3: Command Center covers this. The owning package stays
-# installed (Command Center launches the program directly). NoDisplay
+# installed. NoDisplay
 # hides the entry from Settings and every other menu category. This
 # file is in /usr/local/share/applications so it wins over the package
-# .desktop and survives package upgrades. Launching this id still runs
-# the tool.
+# .desktop and survives package upgrades.
+# LCOS 1.1.0-5: launching this id opens Command Center's Bluetooth page
+# instead of blueman-manager. NoDisplay still hides it from every menu.
 [Desktop Entry]
 Version=1.0
 Type=Application
 Name=Bluetooth Manager
 Comment=Blueman Bluetooth Manager
-Exec=blueman-manager
-Icon=blueman
+Exec=lcos-settings --page=bluetooth
+Icon=org.lunduke.LcosSettings
 Terminal=false
 StartupNotify=true
 NoDisplay=true
