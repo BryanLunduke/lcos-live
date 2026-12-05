@@ -4,8 +4,9 @@
 
 # Bluetooth
 bluez
-blueman
-# blueman Depends (would resolve anyway; listed for clarity)
+# LCOS 1.1 (editor 2026-12-04): blueman dropped. Command Center's Bluetooth
+# page pairs with its own BlueZ agent and sends/receives files over OBEX.
+# bluez-obexd stays for that.
 bluez-obexd
 # BT audio with existing PulseAudio (blueman Recommends)
 pulseaudio-module-bluetooth

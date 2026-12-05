@@ -1,12 +1,12 @@
 Package: lcos-desktop
-Version: 0.9.4-1
+Version: 1.1.0-1
 Section: metapackages
 Priority: optional
 Architecture: all
 Installed-Size: 28
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Depends: lcos-base (>= 0.7), lcos-desktop-config (>= 0.7), lcos-theme-clearlooks (>= 0.7), plymouth, libplymouth5, pulseaudio, pulseaudio-utils, pavucontrol, xfce4-pulseaudio-plugin, alsa-utils, xfce4-power-manager, xfce4-power-manager-plugins, upower, lcos-appimage-thumbnailer (>= 0.7), tumbler
+Depends: lcos-base (>= 0.7), lcos-desktop-config (>= 1.1.0-5), lcos-theme-clearlooks (>= 0.7), plymouth, libplymouth5, pulseaudio, pulseaudio-utils, xfce4-pulseaudio-plugin, alsa-utils, xfce4-power-manager, xfce4-power-manager-plugins, upower, lcos-appimage-thumbnailer (>= 0.7), tumbler
 Recommends: xfce4, lightdm, lightdm-gtk-greeter, elementary-xfce-icon-theme, gtk2-engines, lcos-zork, micropolis, lunduke-paint
 Description: LCOS XFCE desktop edition metapackage
  Pulls LCOS identity, XFCE look, and Clearlooks. Depends on
@@ -14,3 +14,9 @@ Description: LCOS XFCE desktop edition metapackage
  thumbnailer/tumbler so upgrades get boot splash and media bits. Recommends
  the XFCE/LightDM stack plus Zork, Micropolis, and Lunduke Paint. Does not
  depend on Calamares or live-config installer bits.
+ .
+ 1.1.0-1 (LCOS 1.1 beta only): no longer depends on pavucontrol.
+ Command Center's Sound page covers it, and the panel volume plugin's
+ mixer button opens that page (lcos-desktop-config 1.1.0-5, which this
+ version requires). An upgraded system keeps an installed pavucontrol.
+ Editor 2026-12-04.
