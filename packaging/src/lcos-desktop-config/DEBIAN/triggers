@@ -1,0 +1,36 @@
+# LCOS 1.1.0-5: re-run the Command Center redirects when a package that
+# ships one of these programs is installed, upgraded or removed. Once a
+# program is diverted, dpkg names the file by its diverted path
+# (/usr/bin/<prog>.lcos), so both names are listed.
+interest-noawait /usr/bin/xfce4-settings-manager
+interest-noawait /usr/bin/xfce4-settings-manager.lcos
+interest-noawait /usr/bin/xfce4-appearance-settings
+interest-noawait /usr/bin/xfce4-appearance-settings.lcos
+interest-noawait /usr/bin/xfce4-keyboard-settings
+interest-noawait /usr/bin/xfce4-keyboard-settings.lcos
+interest-noawait /usr/bin/xfce4-mouse-settings
+interest-noawait /usr/bin/xfce4-mouse-settings.lcos
+interest-noawait /usr/bin/xfce4-accessibility-settings
+interest-noawait /usr/bin/xfce4-accessibility-settings.lcos
+interest-noawait /usr/bin/xfce4-mime-settings
+interest-noawait /usr/bin/xfce4-mime-settings.lcos
+interest-noawait /usr/bin/xfce4-session-settings
+interest-noawait /usr/bin/xfce4-session-settings.lcos
+interest-noawait /usr/bin/xfwm4-settings
+interest-noawait /usr/bin/xfwm4-settings.lcos
+interest-noawait /usr/bin/xfwm4-tweaks-settings
+interest-noawait /usr/bin/xfwm4-tweaks-settings.lcos
+interest-noawait /usr/bin/xfdesktop-settings
+interest-noawait /usr/bin/xfdesktop-settings.lcos
+interest-noawait /usr/bin/xfce4-power-manager-settings
+interest-noawait /usr/bin/xfce4-power-manager-settings.lcos
+interest-noawait /usr/bin/xfce4-screensaver-preferences
+interest-noawait /usr/bin/xfce4-screensaver-preferences.lcos
+interest-noawait /usr/bin/xfce4-notifyd-config
+interest-noawait /usr/bin/xfce4-notifyd-config.lcos
+interest-noawait /usr/bin/thunar-volman-settings
+interest-noawait /usr/bin/thunar-volman-settings.lcos
+interest-noawait /usr/bin/nm-connection-editor
+interest-noawait /usr/bin/nm-connection-editor.lcos
+interest-noawait /usr/bin/system-config-printer
+interest-noawait /usr/bin/system-config-printer.lcos
