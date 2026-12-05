@@ -173,6 +173,17 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     now prints "XLibre X Server 25.2.4-rc2" (rc1 dropped the suffix). No QEMU test in this
     seed. Image name stays lcos-live-110-05. See SEED-xlibre-25.2.4~rc2-1+lcos1.txt.
     Chloe to bake a test ISO. No apt publish.
+  2026-12-05 (editor 8:05 AM CT): Settings menu removal seeded. lcos-settings
+    1.1.0-4 from lcos-settings master 941f1ad7 (squash-merge of PR #20, head
+    ea5c0a31; identical tree), replaces 1.1.0-3. lcos-desktop-config 1.1.0-5
+    and lcos-desktop 1.1.0-1 from lcos-live master bb81b0f0 (squash-merge of
+    PR #26, head 2684a6b9; identical tree), replace lcos-desktop-config 1.1.0-4
+    and lcos-desktop 0.9.4-1 in packages.chroot. The Software menu has no
+    Settings submenu; Command Center is at the top. Settings side doors open
+    Command Center. ISO lists drop pavucontrol, blueman, xfce4-terminal,
+    clipman and unused panel plugins. Image name stays lcos-live-110-05.
+    See SEED-lcos-settings-1.1.0-4.txt, SEED-lcos-desktop-config-1.1.0-5.txt
+    and SEED-lcos-desktop-1.1.0-1.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

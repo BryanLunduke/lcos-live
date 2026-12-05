@@ -1,0 +1,16 @@
+SEED LCOS lcos-desktop 1.1.0-1 2026-12-05
+Reused Phil's box build of PR head 2684a6b9b8a24d1c3fc74757de9babd7e7ab7ae6.
+That tree is identical to BryanLunduke/lcos-live master
+bb81b0f0447a4e5e86937d8c82f9021cb2b4227b (squash-merge of PR #26).
+Copied in by hand; SHA256SUMS line replaced in place to keep its order.
+Also copied to packaging/debs/ (0.9.4-1 stays there).
+Testing only. No ISO bake, no apt publish.
+Replaces: lcos-desktop 0.9.4-1 (removed from this directory;
+git history has it; packaging/debs keeps it).
+
+LCOS 1.1 beta only: no longer depends on pavucontrol. Depends on
+lcos-desktop-config (>= 1.1.0-5), which is seeded in this same commit.
+ISO package lists (from PR #26) also drop blueman, xfce4-terminal,
+clipman and unused panel plugins. Editor 2026-12-04 / 2026-12-05.
+
+3fdeaeaec141b57d4d39c663753434cabac73ebbf6a130d4ee9acc417ed87d4f  lcos-desktop_1.1.0-1_all.deb

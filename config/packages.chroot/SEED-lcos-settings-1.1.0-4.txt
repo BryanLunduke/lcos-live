@@ -1,0 +1,19 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-4 2026-12-05
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-3 (removed from this directory; git history has it).
+
+lcos-settings 1.1.0-4 amd64
+  Reused Phil's box build of PR head
+  ea5c0a31ef4f4180b893c76d8580518d51b79344. That tree is identical to
+  BryanLunduke/lcos-settings master
+  941f1ad7f60f87025b83e09b3aac49512527e8d7 (squash-merge of PR #20,
+  "Command Center 1.1.0-4: replace the XFCE Settings menu"). No
+  v1.1.0-4 tag (v1.1.0-3 and v1.1.0-1 exist; v1.1.0-2 was not tagged).
+  Adds Network (libnm), Printers (native CUPS add/options), Bluetooth
+  (including --bt-agent), Power screensaver options, and Sound recording
+  streams and balance. Recommends drop system-config-printer,
+  network-manager-gnome and blueman, and add bluez, bluez-obexd and
+  cups-client.
+  Size: see SHA256SUMS.
+
+16736bb5760ddabb17265dc4b5f76cf160b104115d4155180d41df258e4b5122  lcos-settings_1.1.0-4_amd64.deb
