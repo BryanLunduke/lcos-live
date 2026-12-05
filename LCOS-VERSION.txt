@@ -184,6 +184,12 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     clipman and unused panel plugins. Image name stays lcos-live-110-05.
     See SEED-lcos-settings-1.1.0-4.txt, SEED-lcos-desktop-config-1.1.0-5.txt
     and SEED-lcos-desktop-1.1.0-1.txt. Not baked. No apt publish.
+  2026-12-05 (editor 9:48 AM CT): Command Center UI polish seeded.
+    lcos-settings 1.1.0-5 from lcos-settings master 13b05cc7 (squash-merge
+    of PR #21, head f59ae94d; identical tree), replaces 1.1.0-4. UI only:
+    per-row actions, status pills, plainer copy, disclosures, softer
+    frames, Close footer on live pages. Image name stays lcos-live-110-05.
+    See SEED-lcos-settings-1.1.0-5.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

@@ -13,7 +13,7 @@
 > (LCOS #201; `SEED-system-1.1.0-2.txt`).
 > Current versions and seeds: `LCOS-VERSION.txt`, `config/packages.chroot/SHA256SUMS`
 > and the `config/packages.chroot/SEED-*.txt` notes (apps 1.1.0-1, system 1.1.0-1,
-> lcos-base 1.1.0-5, Command Center 1.1.0-4, lcos-desktop-config 1.1.0-5, lcos-desktop 1.1.0-1, XLibre 25.2.4~rc2-1+lcos1, LLK 7.3.7-lcos35).
+> lcos-base 1.1.0-5, Command Center 1.1.0-5, lcos-desktop-config 1.1.0-5, lcos-desktop 1.1.0-1, XLibre 25.2.4~rc2-1+lcos1, LLK 7.3.7-lcos35).
 > The 1.0.1, 1.0.0, 0.9.x and 0.8 notes below are kept for history.
 
 Lunduke Computer Operating System. Devuan Excalibur live ISO with XLibre,
