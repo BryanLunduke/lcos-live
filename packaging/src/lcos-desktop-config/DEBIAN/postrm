@@ -28,7 +28,7 @@ fi
 # Only diversions this package added are removed; our link goes first so
 # --rename can move <prog>.lcos back.
 if [ "$1" = remove ] || [ "$1" = purge ]; then
-	for prog in xfce4-settings-manager xfce4-appearance-settings xfce4-keyboard-settings xfce4-mouse-settings xfce4-accessibility-settings xfce4-mime-settings xfce4-session-settings xfwm4-settings xfwm4-tweaks-settings xfdesktop-settings xfce4-power-manager-settings xfce4-screensaver-preferences xfce4-notifyd-config thunar-volman-settings nm-connection-editor system-config-printer; do
+	for prog in xfce4-settings-manager xfce4-appearance-settings xfce4-keyboard-settings xfce4-mouse-settings xfce4-accessibility-settings xfce4-mime-settings xfce4-session-settings xfwm4-settings xfwm4-tweaks-settings xfdesktop-settings xfce4-power-manager-settings xfce4-screensaver-preferences xfce4-notifyd-config thunar-volman-settings nm-connection-editor system-config-printer pavucontrol blueman-manager blueman-adapters; do
 		target=/usr/bin/$prog
 		diverted=/usr/bin/$prog.lcos
 		existing=$(dpkg-divert --list "$target" 2>/dev/null || true)
