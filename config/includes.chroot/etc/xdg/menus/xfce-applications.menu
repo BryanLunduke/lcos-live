@@ -35,12 +35,12 @@
         <Deleted/>
     </Menu>
 
-    <!-- Other settings: a home for tools whose only categories are
-         settings ones (qt5ct, ibus-setup, gufw, vendor utilities, and
-         the Advanced Network / Print Settings entries). LCOS-hidden
+    <!-- Other settings: a home for third-party tools whose only
+         categories are settings ones (qt5ct, ibus-setup, gufw, vendor
+         utilities). Nothing LCOS ships populates this menu, so on a
+         stock install it stays empty and garcon hides it. LCOS-hidden
          XFCE dialogs, Command Center, and items that belong in System
-         or at the top level are excluded. Empty when nothing qualifies;
-         garcon hides an empty submenu. -->
+         or at the top level are excluded. -->
     <Menu>
         <Name>OtherSettings</Name>
         <Directory>lcos-other-settings.directory</Directory>

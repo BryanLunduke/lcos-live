@@ -7,7 +7,8 @@ top). PATH should hold stubs for ROOT's programs so TryExec resolves as on
 the ISO (run.sh makes them). Exit 0 when every check passes.
 
 Checks (libgarcon, the panel's own menu library, via garcon_menu.py):
-  1. no Settings, Screensavers or Other menu is shown on the stock tree
+  1. no Settings, Screensavers, Other, or Other settings menu is shown
+     on the stock tree (Other settings is defined but empty; garcon hides it)
   2. LCOS Command Center is at the top level, right after Run Program and
      a separator, and appears exactly once in the whole menu
   3. Check for updates, Synaptic and Install LCOS are in System only
@@ -18,7 +19,7 @@ Checks (libgarcon, the panel's own menu library, via garcon_menu.py):
 Static check (no libgarcon, independent of TryExec on this host):
   7. every displayable desktop entry is claimed by a shown category menu
      or kept out of Other by its settings categories
-  8. the Advanced Network / Print Settings entries call cc-redirect --real
+  8. the Advanced Network / Print Settings desktop files are not shipped
 """
 import configparser
 import os
@@ -34,10 +35,14 @@ ABOUT_DUP = "org.lunduke.AboutThisComputer.desktop"
 INSTALLER = "lcos-installer.desktop"
 CALAMARES = "calamares.desktop"
 SYSTEM_ONLY = ["org.lunduke.LcosUpdates.desktop", "synaptic.desktop", INSTALLER]
-ADVANCED = {
-    "lcos-advanced-network.desktop": "nm-connection-editor",
-    "lcos-advanced-printers.desktop": "system-config-printer",
-}
+ADVANCED = (
+    "lcos-advanced-network.desktop",
+    "lcos-advanced-printers.desktop",
+)
+ADVANCED_NAMES = (
+    "Advanced Network Configuration",
+    "Advanced Print Settings",
+)
 HIDDEN = [
     "thunar-settings.desktop", "xfce4-clipman-settings.desktop",
     "xfce4-screensaver-preferences.desktop", "xfce4-settings-editor.desktop",
@@ -144,8 +149,8 @@ def main(root):
     check("Settings" not in names, "no Settings submenu")
     check("Screensavers" not in names, "no Screensavers submenu")
     check("Other" not in names, "no Other menu (nothing unallocated)")
-    # Other settings is empty on the stock ISO (Advanced TryExec is the
-    # diverted .lcos path, which is not on this host), so garcon hides it.
+    check("Other settings" not in names,
+          "no Other settings submenu on the stock tree (nothing LCOS ships populates it)")
 
     top = [el for el in tree]
     first = [el.get("id") or el["type"] for el in top[:3]]
@@ -182,21 +187,15 @@ def main(root):
     lost = static_unallocated(root)
     check(not lost, f"static: no displayable entry would fall into Other (found {lost})")
 
-    for did, prog in ADVANCED.items():
+    for did in ADVANCED:
         path = find_desktop(root, did)
-        check(path is not None, f"{did} is shipped")
-        if path is None:
-            continue
-        e = read_desktop(path)
-        check(e.get("NoDisplay", "false").lower() != "true", f"{did} is not NoDisplay")
-        exec_line = e.get("Exec", "")
-        check(exec_line.startswith("/usr/libexec/lcos-desktop-config/cc-redirect --real ")
-              and exec_line.endswith(prog),
-              f"{did} Exec is cc-redirect --real {prog} (got {exec_line!r})")
-        check(e.get("TryExec") == f"/usr/bin/{prog}.lcos",
-              f"{did} TryExec is /usr/bin/{prog}.lcos")
-        cats = {x for x in e.get("Categories", "").split(";") if x}
-        check("Settings" in cats, f"{did} has a Settings category")
+        check(path is None, f"{did} is not shipped (found at {path})")
+        where = [p for p, it in items(tree) if it["id"] == did]
+        check(not where, f"{did} not shown (found in {where})")
+    adv_names = [(p, it["id"], it["name"]) for p, it in items(tree)
+                 if it["name"] in ADVANCED_NAMES]
+    check(not adv_names,
+          f"no Advanced Network/Print Settings entries shown (found {adv_names})")
 
     # Third-party settings-only tool: must land in Other settings only.
     dummy_dir = f"{root}/usr/local/share/applications"

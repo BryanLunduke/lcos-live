@@ -15,9 +15,8 @@
 #     --connection=<uuid> so Command Center can select that connection
 #     (lcos-settings must accept --connection=UUID on the network page)
 #   cc-redirect --real <prog> [args...] runs the diverted real program
-#     at /usr/bin/<prog>.lcos (or .xfce). Used by the Advanced Network
-#     and Advanced Print Settings menu entries so they never loop back
-#     into Command Center.
+#     at /usr/bin/<prog>.lcos (or .xfce). Command Center's Advanced
+#     buttons use this so they never loop back into Command Center.
 set -u
 prog=${0##*/}
 connection=

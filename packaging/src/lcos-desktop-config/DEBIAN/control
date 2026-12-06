@@ -3,7 +3,7 @@ Version: 1.1.0-6
 Section: x11
 Priority: optional
 Architecture: all
-Installed-Size: 608
+Installed-Size: 600
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
 Depends: lcos-branding (>= 0.7), lcos-theme-clearlooks (>= 0.7), lcos-settings (>= 1.1.0-4), lunduke-terminal, lunduke-video
@@ -159,12 +159,13 @@ Description: LCOS XFCE defaults (xdg, skel, wallpaper, menus)
  it warns and continues, so an upgrade cannot leave this package
  unconfigured. Other settings is a submenu for third-party tools
  whose only categories are settings ones; the Settings submenu
- stays deleted. About This Computer is only at the top of the
+ stays deleted. On a stock install Other settings stays empty
+ (and therefore hidden); nothing LCOS ships populates it.
+ About This Computer is only at the top of the
  Software menu, and Install LCOS is only in System (Calamares'
- Install System entry is hidden). Advanced Network Configuration
- and Advanced Print Settings run the real diverted programs
- (cc-redirect --real) for features Command Center does not cover.
- The Hidden=true blueman autostart override is removed, so someone
+ Install System entry is hidden). cc-redirect --real still runs
+ the diverted real program, for Command Center's own Advanced
+ buttons. The Hidden=true blueman autostart override is removed, so someone
  who installs blueman later gets the applet. Editor 2026-12-06.
  .
  Live-only installer bits are not included.
