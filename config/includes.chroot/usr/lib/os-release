@@ -1,7 +1,7 @@
 PRETTY_NAME="LCOS 1.1 Beta 1"
 NAME="LCOS"
 VERSION_ID="1.1.0-beta1"
-VERSION="1.1 Beta 1 (excalibur)"
+VERSION="1.1 Beta 1"
 VERSION_CODENAME=excalibur
 ID=lcos
 ID_LIKE="devuan debian"
