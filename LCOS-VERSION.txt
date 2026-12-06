@@ -190,6 +190,16 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     per-row actions, status pills, plainer copy, disclosures, softer
     frames, Close footer on live pages. Image name stays lcos-live-110-05.
     See SEED-lcos-settings-1.1.0-5.txt. Not baked. No apt publish.
+  2026-12-06 (editor 2:10 PM CT): Command Center review fixes seeded.
+    lcos-settings 1.1.0-6 from lcos-settings master f2b47454 (squash-merge
+    of PR #22, head 7838c507; identical tree), replaces 1.1.0-5.
+    lcos-desktop-config 1.1.0-6 from lcos-live master b9145115 (squash-merge
+    of PR #27, head 07c0bcb8; identical tree), replaces 1.1.0-5 in
+    packages.chroot; also copied to packaging/debs. Network and Printers
+    Advanced buttons open the real tools; no Other settings submenu on a
+    stock ISO; no release codename in Command Center. Image name stays
+    lcos-live-110-05. See SEED-lcos-settings-1.1.0-6.txt and
+    SEED-lcos-desktop-config-1.1.0-6.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
