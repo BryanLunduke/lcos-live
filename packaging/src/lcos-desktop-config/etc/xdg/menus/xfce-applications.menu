@@ -7,9 +7,11 @@
     <DefaultAppDirs/>
     <DefaultDirectoryDirs/>
 
-    <!-- LCOS 1.1 (lcos-desktop-config 1.1.0-5): no Settings submenu.
+    <!-- LCOS 1.1 (lcos-desktop-config 1.1.0-6): no Settings submenu.
          LCOS Command Center sits at the top level of the Software menu,
-         right under Run Program. -->
+         right under Run Program. About This Computer is pinned at the
+         bottom; org.lunduke.AboutThisComputer.desktop is hidden so it
+         does not also appear under System. -->
     <Include>
         <Category>X-Xfce-Toplevel</Category>
         <Filename>org.lunduke.LcosSettings.desktop</Filename>
@@ -26,13 +28,69 @@
         <Filename>xfce4-session-logout.desktop</Filename>
     </Layout>
 
-    <!-- Settings (and its Screensavers submenu) are deleted. Settings
-         programs are hidden by NoDisplay overrides in
-         /usr/local/share/applications or reached through Command Center. -->
+    <!-- The XFCE Settings menu stays deleted (editor 2026-12-04). -->
     <Menu>
         <Name>Settings</Name>
         <Directory>xfce-settings.directory</Directory>
         <Deleted/>
+    </Menu>
+
+    <!-- Other settings: a home for tools whose only categories are
+         settings ones (qt5ct, ibus-setup, gufw, vendor utilities, and
+         the Advanced Network / Print Settings entries). LCOS-hidden
+         XFCE dialogs, Command Center, and items that belong in System
+         or at the top level are excluded. Empty when nothing qualifies;
+         garcon hides an empty submenu. -->
+    <Menu>
+        <Name>OtherSettings</Name>
+        <Directory>lcos-other-settings.directory</Directory>
+        <Include>
+            <Or>
+                <Category>Settings</Category>
+                <Category>X-XFCE-SettingsDialog</Category>
+                <Category>DesktopSettings</Category>
+                <Category>HardwareSettings</Category>
+                <Category>Screensaver</Category>
+            </Or>
+        </Include>
+        <Exclude>
+            <Or>
+                <Filename>org.lunduke.LcosSettings.desktop</Filename>
+                <Filename>org.lunduke.LcosUpdates.desktop</Filename>
+                <Filename>synaptic.desktop</Filename>
+                <Filename>lcos-installer.desktop</Filename>
+                <Filename>calamares.desktop</Filename>
+                <Filename>xfce4-about.desktop</Filename>
+                <Filename>org.lunduke.AboutThisComputer.desktop</Filename>
+                <Filename>xfce4-run.desktop</Filename>
+                <Filename>thunar-settings.desktop</Filename>
+                <Filename>xfce4-clipman-settings.desktop</Filename>
+                <Filename>xfce4-screensaver-preferences.desktop</Filename>
+                <Filename>xfce4-settings-editor.desktop</Filename>
+                <Filename>xfce4-terminal-settings.desktop</Filename>
+                <Filename>panel-preferences.desktop</Filename>
+                <Filename>nm-connection-editor.desktop</Filename>
+                <Filename>system-config-printer.desktop</Filename>
+                <Filename>blueman-manager.desktop</Filename>
+                <Filename>blueman-adapters.desktop</Filename>
+                <Filename>org.pulseaudio.pavucontrol.desktop</Filename>
+                <Filename>xfce-settings-manager.desktop</Filename>
+                <Filename>xfce4-settings-manager.desktop</Filename>
+                <Filename>xfce4-notifyd-config.desktop</Filename>
+                <Filename>xfce4-power-manager-settings.desktop</Filename>
+                <Filename>xfce4-appearance-settings.desktop</Filename>
+                <Filename>xfce4-keyboard-settings.desktop</Filename>
+                <Filename>xfce4-mouse-settings.desktop</Filename>
+                <Filename>xfce4-accessibility-settings.desktop</Filename>
+                <Filename>xfce4-mime-settings.desktop</Filename>
+                <Filename>xfce4-session-settings.desktop</Filename>
+                <Filename>xfwm4-settings.desktop</Filename>
+                <Filename>xfwm4-tweaks-settings.desktop</Filename>
+                <Filename>xfdesktop-settings.desktop</Filename>
+                <Filename>xfce4-display-settings.desktop</Filename>
+                <Filename>thunar-volman-settings.desktop</Filename>
+            </Or>
+        </Exclude>
     </Menu>
 
     <Menu>
@@ -51,6 +109,7 @@
                 <Filename>xfce4-file-manager.desktop</Filename>
                 <Filename>xfce4-terminal-emulator.desktop</Filename>
                 <Filename>xfce4-about.desktop</Filename>
+                <Filename>org.lunduke.AboutThisComputer.desktop</Filename>
                 <Filename>xfce4-run.desktop</Filename>
             </Or>
         </Exclude>
@@ -138,6 +197,9 @@
         <Exclude>
             <Or>
                 <Filename>xfce4-session-logout.desktop</Filename>
+                <Filename>xfce4-about.desktop</Filename>
+                <Filename>org.lunduke.AboutThisComputer.desktop</Filename>
+                <Filename>calamares.desktop</Filename>
             </Or>
         </Exclude>
     </Menu>
@@ -149,9 +211,7 @@
         <Include>
             <All/>
         </Include>
-        <!-- Without the Settings submenu, an entry whose only categories
-             are settings ones would land here. Keep them out: settings
-             belong in Command Center. -->
+        <!-- Settings-only entries go to Other settings, not Other. -->
         <Exclude>
             <Or>
                 <Category>Settings</Category>
