@@ -65,6 +65,7 @@ t "dpkg -i 1.1.0-5 succeeds" dpkg -i /debs/${PKG}_1.1.0-5_all.deb
 t "status ii 1.1.0-5" [ "$(dpkg-query -W -f='${db:Status-Abbrev}${Version}' $PKG)" = "ii 1.1.0-5" ]
 t "1.1.0-5: 16 programs redirected" all_redirected "$PROGS16"
 t "1.1.0-5: pavucontrol not yet diverted" restored pavucontrol
+t "1.1.0-5 still ships the hidden blueman autostart" grep -qx 'Hidden=true' /etc/xdg/lcos/autostart/blueman.desktop
 
 echo "== apt-get -s upgrade 1.1.0-5 -> 1.1.0-6"
 mkdir -p /tmp/aptrepo /tmp/aptstate/lists/partial /tmp/aptcache/archives/partial /tmp/aptsourceparts
@@ -115,7 +116,7 @@ t "status ii 1.1.0-6" [ "$(dpkg-query -W -f='${db:Status-Abbrev}${Version}' $PKG
 t "all 19 programs redirected (incl. leftover and pavucontrol/blueman)" all_redirected
 t "display divert unchanged" display_ok
 t "menu file is the new one (no Settings submenu include)" sh -c '! grep -q "<Menuname>Settings</Menuname>" /etc/xdg/menus/xfce-applications.menu'
-t "blueman autostart hidden copy installed" grep -qx 'Hidden=true' /etc/xdg/lcos/autostart/blueman.desktop
+t "1.1.0-6 removes the hidden blueman autostart (rm_conffile)" sh -c '[ ! -e /etc/xdg/lcos/autostart/blueman.desktop ]'
 t "mixer-command in /etc/xdg panel xfconf" grep -q 'mixer-command" type="string" value="lcos-settings --page=sound"' /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
 
 echo "== wrapper pages"
@@ -154,6 +155,32 @@ check_page sound pavucontrol
 check_page bluetooth blueman-manager
 check_page bluetooth blueman-adapters
 t "real program still runs from .lcos (system-config-printer.lcos is the python launcher)" head -c 2 /usr/bin/system-config-printer.lcos
+
+echo "== #14: cc-redirect --real runs the diverted program"
+save=$(mktemp)
+cp -a /usr/bin/nm-connection-editor.lcos "$save"
+printf '#!/bin/sh\necho "real $*"\n' > /usr/bin/nm-connection-editor.lcos
+chmod 755 /usr/bin/nm-connection-editor.lcos
+got=$(/usr/libexec/lcos-desktop-config/cc-redirect --real nm-connection-editor --edit=abc-uuid 2>&1)
+if [ "$got" = "real --edit=abc-uuid" ]; then
+	ok "cc-redirect --real nm-connection-editor --edit=abc-uuid -> real program"
+else
+	bad "cc-redirect --real -> got '$got', want 'real --edit=abc-uuid'"
+fi
+# Must not go through LCOS_SETTINGS (would loop into Command Center).
+got2=$(LCOS_SETTINGS=/tmp/fake-cc /usr/libexec/lcos-desktop-config/cc-redirect --real nm-connection-editor --create 2>&1)
+if [ "$got2" = "real --create" ]; then
+	ok "cc-redirect --real ignores LCOS_SETTINGS (no loop)"
+else
+	bad "cc-redirect --real with LCOS_SETTINGS -> got '$got2'"
+fi
+cp -a "$save" /usr/bin/nm-connection-editor.lcos
+rm -f "$save"
+if /usr/libexec/lcos-desktop-config/cc-redirect --real 2>/tmp/cc-real-err; then
+	bad "cc-redirect --real without a program should fail"
+else
+	ok "cc-redirect --real without a program fails"
+fi
 
 echo "== #28 further leftover cases on 1.1.0-6 postinst"
 # Different content, not owned by a package.
