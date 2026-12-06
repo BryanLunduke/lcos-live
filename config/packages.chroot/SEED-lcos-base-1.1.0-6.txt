@@ -1,0 +1,16 @@
+SEED LCOS lcos-base 1.1.0-6 2026-12-06
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-base 1.1.0-5 (removed from this directory; git history has it;
+packaging/debs keeps it). Copied from packaging/debs/ after the squash-merge
+of PR #28; SHA256SUMS line replaced in place to keep its order.
+
+lcos-base 1.1.0-6 all
+  Tree is identical to BryanLunduke/lcos-live master
+  f8ac562d50321ee6ca7cf59e3015fa0246d6f342 (squash-merge of PR #28,
+  head 862eec75f139d3d1fed7a87585155922e58efcc1). Deb SHA256 matches
+  the PR build. os-release VERSION is "1.1 Beta 1" and no longer
+  includes the base-distro codename. PRETTY_NAME, issue, and issue.net
+  stay "LCOS 1.1 Beta 1". VERSION_CODENAME is unchanged. Size: 30140
+  bytes; see SHA256SUMS.
+
+67ee2bea5bd4bd5b5b988e9e7f703510ed4d5dd9d81a364f53e2caa49cf1d078  lcos-base_1.1.0-6_all.deb

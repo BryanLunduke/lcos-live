@@ -200,6 +200,14 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     stock ISO; no release codename in Command Center. Image name stays
     lcos-live-110-05. See SEED-lcos-settings-1.1.0-6.txt and
     SEED-lcos-desktop-config-1.1.0-6.txt. Not baked. No apt publish.
+  2026-12-06 (editor 2:21 PM CT): user-facing Excalibur strings removed
+    from os-release VERSION and the ISO .disk/info. lcos-base 1.1.0-6
+    from lcos-live master f8ac562d (squash-merge of PR #28, head
+    862eec75; identical tree), replaces 1.1.0-5 in packages.chroot.
+    VERSION is "1.1 Beta 1"; PRETTY_NAME, issue, and issue.net are
+    unchanged. VERSION_CODENAME is unchanged. Image name stays
+    lcos-live-110-05. See SEED-lcos-base-1.1.0-6.txt. Not baked.
+    No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
