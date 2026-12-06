@@ -21,11 +21,15 @@ slideshow:
     - lcos-05-slide-04.png
     - lcos-05-slide-05.png
     - lcos-05-slide-06.png
+# Calamares 3.3.x style keys are case-sensitive and start with a capital
+# letter. The old 3.2 names (sidebarBackground, sidebarText, sidebarTextSelect,
+# sidebarTextHighlight) are rejected as "Unknown branding style entry", which
+# left the sidebar background and text unset (black panel, invisible steps).
 style:
-    sidebarBackground: "#0a1628"
-    sidebarText: "#f5f5f5"
-    sidebarTextSelect: "#39ff14"
-    sidebarTextHighlight: "#0a1628"
+    SidebarBackground: "#0a1628"
+    SidebarText: "#f5f5f5"
+    SidebarBackgroundCurrent: "#0a1628"
+    SidebarTextCurrent: "#39ff14"
 strings:
     productName: "Lunduke Computer Operating System"
     shortProductName: "LCOS"
