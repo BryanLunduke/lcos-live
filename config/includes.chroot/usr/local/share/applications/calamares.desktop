@@ -1,0 +1,16 @@
+# LCOS 1.1.0-6: the live session already has Install LCOS
+# (lcos-installer.desktop) in System. Calamares' own Install System
+# entry is a second installer in the same menu. Hidden here; the
+# installer itself is unchanged. Harmless on an installed system
+# that no longer has Calamares.
+[Desktop Entry]
+Type=Application
+Name=Install System
+Exec=sh -c "pkexec calamares"
+TryExec=calamares
+Icon=calamares
+Terminal=false
+StartupNotify=true
+Categories=Qt;System;
+NoDisplay=true
+X-AppStream-Ignore=true

@@ -1,9 +1,9 @@
 Package: lcos-desktop-config
-Version: 1.1.0-5
+Version: 1.1.0-6
 Section: x11
 Priority: optional
 Architecture: all
-Installed-Size: 596
+Installed-Size: 600
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
 Depends: lcos-branding (>= 0.7), lcos-theme-clearlooks (>= 0.7), lcos-settings (>= 1.1.0-4), lunduke-terminal, lunduke-video
@@ -147,5 +147,25 @@ Description: LCOS XFCE defaults (xdg, skel, wallpaper, menus)
  systems; Command Center has its own pairing agent. Depends on
  lcos-settings (>= 1.1.0-4) for the Network, Printers, Bluetooth,
  Power and Sound pages these redirects open. Editor 2026-12-04.
+ .
+ 1.1.0-6 (LCOS 1.1 beta only): cc-redirect passes
+ nm-connection-editor --edit=<uuid> through as --connection=<uuid>
+ so Command Center can select that connection. pavucontrol,
+ blueman-manager and blueman-adapters are diverted the same way
+ (an upgraded Beta "Audio mixer…" button, and those binaries if
+ still installed, open Command Center). If /usr/bin/<prog>.lcos
+ already exists with no diversion, postinst removes it when it
+ matches the real program or is not owned by a package; otherwise
+ it warns and continues, so an upgrade cannot leave this package
+ unconfigured. Other settings is a submenu for third-party tools
+ whose only categories are settings ones; the Settings submenu
+ stays deleted. On a stock install Other settings stays empty
+ (and therefore hidden); nothing LCOS ships populates it.
+ About This Computer is only at the top of the
+ Software menu, and Install LCOS is only in System (Calamares'
+ Install System entry is hidden). cc-redirect --real still runs
+ the diverted real program, for Command Center's own Advanced
+ buttons. The Hidden=true blueman autostart override is removed, so someone
+ who installs blueman later gets the applet. Editor 2026-12-06.
  .
  Live-only installer bits are not included.

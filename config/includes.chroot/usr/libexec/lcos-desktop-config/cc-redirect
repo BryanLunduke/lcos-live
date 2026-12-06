@@ -1,5 +1,5 @@
 #!/bin/sh
-# LCOS 1.1 (lcos-desktop-config 1.1.0-5): open LCOS Command Center instead
+# LCOS 1.1 (lcos-desktop-config 1.1.0-6): open LCOS Command Center instead
 # of an old XFCE (or other) settings dialog.
 #
 # lcos-desktop-config diverts each program below with
@@ -9,11 +9,38 @@
 # name lands on the matching Command Center page. The real program stays
 # at /usr/bin/<prog>.lcos.
 #
-# The arguments those callers pass (-d, --dialog, --socket-id, --edit,
-# --create, -c, ...) are ignored, except that xfce4-settings-manager's
-# dialog name is mapped to the matching page.
+# Caller arguments are ignored, except:
+#   xfce4-settings-manager's -d/--dialog name is mapped to the matching page
+#   nm-connection-editor --edit/--show: --edit=<uuid> is passed on as
+#     --connection=<uuid> so Command Center can select that connection
+#     (lcos-settings must accept --connection=UUID on the network page)
+#   cc-redirect --real <prog> [args...] runs the diverted real program
+#     at /usr/bin/<prog>.lcos (or .xfce). Command Center's Advanced
+#     buttons use this so they never loop back into Command Center.
 set -u
 prog=${0##*/}
+connection=
+
+if [ "${1:-}" = --real ]; then
+	if [ $# -lt 2 ]; then
+		echo "lcos-desktop-config: cc-redirect --real needs a program name" >&2
+		exit 2
+	fi
+	shift
+	target=${1##*/}
+	shift
+	for real in "/usr/bin/$target.lcos" "/usr/bin/$target.xfce"; do
+		if [ -x "$real" ]; then
+			resolved=$(readlink -f "$real" 2>/dev/null || echo "$real")
+			case "$resolved" in
+			*/cc-redirect) continue ;;
+			esac
+			exec "$real" "$@"
+		fi
+	done
+	echo "lcos-desktop-config: no diverted program for $target" >&2
+	exit 1
+fi
 
 page_for_dialog() {
 	case "$1" in
@@ -60,10 +87,29 @@ xfwm4-settings) page=window-manager ;;
 xfwm4-tweaks-settings) page=window-tweaks ;;
 thunar-volman-settings) page=removable-media ;;
 pavucontrol) page=sound ;;
-nm-connection-editor) page=network ;;
+nm-connection-editor)
+	page=network
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		--edit=*) connection=${1#--edit=} ;;
+		-e=*) connection=${1#-e=} ;;
+		-e|--edit)
+			if [ $# -gt 1 ]; then
+				connection=$2
+				shift
+			fi
+			;;
+		--show|-s) ;;
+		esac
+		shift
+	done
+	;;
 system-config-printer) page=printers ;;
 blueman-manager|blueman-adapters) page=bluetooth ;;
 *) page=overview ;;
 esac
 
+if [ -n "$connection" ]; then
+	exec "${LCOS_SETTINGS:-/usr/bin/lcos-settings}" --page="$page" --connection="$connection"
+fi
 exec "${LCOS_SETTINGS:-/usr/bin/lcos-settings}" --page="$page"

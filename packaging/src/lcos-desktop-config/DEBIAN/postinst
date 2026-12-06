@@ -4,6 +4,8 @@ dpkg-maintscript-helper rm_conffile \
 	/etc/xdg/xfce4/panel/launcher-4/cool-retro-term.desktop 1.1.0-1 lcos-desktop-config -- "$@"
 dpkg-maintscript-helper rm_conffile \
 	/etc/skel/.config/xfce4/panel/launcher-4/cool-retro-term.desktop 1.1.0-1 lcos-desktop-config -- "$@"
+dpkg-maintscript-helper rm_conffile \
+	/etc/xdg/lcos/autostart/blueman.desktop 1.1.0-6 lcos-desktop-config -- "$@"
 
 # Hot-plug displays. xfsettingsd runs xfce4-display-settings --minimal.
 # Command Center ships /usr/libexec/lcos-xfce4-display-settings for that.
@@ -38,8 +40,14 @@ install_display_divert() {
 # triggers in DEBIAN/triggers re-run this when one of those packages is
 # installed, upgraded or removed later. --package (not --local) records the
 # diversion as ours; a diversion someone else added is left alone.
+# 1.1.0-6 also diverts pavucontrol, blueman-manager and blueman-adapters
+# (so an upgraded Beta panel "Audio mixer…" button, and those binaries
+# if still installed, open Command Center). A leftover <prog>.lcos with
+# no diversion is removed when it matches the real program or is not
+# owned by a package; otherwise the program is skipped and configure
+# continues, so an upgrade cannot leave this package unconfigured.
 LCOS_REDIRECT_WRAPPER=/usr/libexec/lcos-desktop-config/cc-redirect
-LCOS_REDIRECTS="xfce4-settings-manager xfce4-appearance-settings xfce4-keyboard-settings xfce4-mouse-settings xfce4-accessibility-settings xfce4-mime-settings xfce4-session-settings xfwm4-settings xfwm4-tweaks-settings xfdesktop-settings xfce4-power-manager-settings xfce4-screensaver-preferences xfce4-notifyd-config thunar-volman-settings nm-connection-editor system-config-printer"
+LCOS_REDIRECTS="xfce4-settings-manager xfce4-appearance-settings xfce4-keyboard-settings xfce4-mouse-settings xfce4-accessibility-settings xfce4-mime-settings xfce4-session-settings xfwm4-settings xfwm4-tweaks-settings xfdesktop-settings xfce4-power-manager-settings xfce4-screensaver-preferences xfce4-notifyd-config thunar-volman-settings nm-connection-editor system-config-printer pavucontrol blueman-manager blueman-adapters"
 
 install_redirects() {
 	[ -x "$LCOS_REDIRECT_WRAPPER" ] || return 0
@@ -53,6 +61,20 @@ install_redirects() {
 				rm -f "$target"
 			fi
 			[ -e "$target" ] || continue
+			# Leftover <prog>.lcos with no recorded diversion (a manual
+			# fix or an interrupted earlier run). dpkg-divert --rename
+			# --add refuses to overwrite it and, under set -e, would
+			# leave this package unconfigured and abort the upgrade.
+			if [ -e "$diverted" ]; then
+				if [ -f "$target" ] && [ -f "$diverted" ] && cmp -s "$target" "$diverted"; then
+					rm -f "$diverted"
+				elif ! dpkg-query -S "$diverted" >/dev/null 2>&1; then
+					rm -f "$diverted"
+				else
+					echo "lcos-desktop-config: $diverted already exists and is owned by another package; not diverting $target" >&2
+					continue
+				fi
+			fi
 			dpkg-divert --package lcos-desktop-config --rename \
 				--divert "$diverted" --add "$target"
 		elif ! printf '%s\n' "$existing" | grep -q 'by lcos-desktop-config$'; then

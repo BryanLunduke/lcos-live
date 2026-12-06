@@ -34,3 +34,9 @@ interest-noawait /usr/bin/nm-connection-editor
 interest-noawait /usr/bin/nm-connection-editor.lcos
 interest-noawait /usr/bin/system-config-printer
 interest-noawait /usr/bin/system-config-printer.lcos
+interest-noawait /usr/bin/pavucontrol
+interest-noawait /usr/bin/pavucontrol.lcos
+interest-noawait /usr/bin/blueman-manager
+interest-noawait /usr/bin/blueman-manager.lcos
+interest-noawait /usr/bin/blueman-adapters
+interest-noawait /usr/bin/blueman-adapters.lcos
