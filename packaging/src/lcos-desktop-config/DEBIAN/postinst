@@ -4,6 +4,8 @@ dpkg-maintscript-helper rm_conffile \
 	/etc/xdg/xfce4/panel/launcher-4/cool-retro-term.desktop 1.1.0-1 lcos-desktop-config -- "$@"
 dpkg-maintscript-helper rm_conffile \
 	/etc/skel/.config/xfce4/panel/launcher-4/cool-retro-term.desktop 1.1.0-1 lcos-desktop-config -- "$@"
+dpkg-maintscript-helper rm_conffile \
+	/etc/xdg/lcos/autostart/blueman.desktop 1.1.0-6 lcos-desktop-config -- "$@"
 
 # Hot-plug displays. xfsettingsd runs xfce4-display-settings --minimal.
 # Command Center ships /usr/libexec/lcos-xfce4-display-settings for that.

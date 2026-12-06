@@ -5,4 +5,10 @@ dpkg-maintscript-helper rm_conffile \
 	/etc/xdg/xfce4/panel/launcher-4/cool-retro-term.desktop 1.1.0-1 lcos-desktop-config -- "$@"
 dpkg-maintscript-helper rm_conffile \
 	/etc/skel/.config/xfce4/panel/launcher-4/cool-retro-term.desktop 1.1.0-1 lcos-desktop-config -- "$@"
+# 1.1.0-5 hid the blueman tray applet at login. 1.1.0-6 drops that
+# override so someone who installs blueman later gets the applet.
+# Command Center's Bluetooth page documents this, and its agent steps
+# aside when blueman-applet is on the bus.
+dpkg-maintscript-helper rm_conffile \
+	/etc/xdg/lcos/autostart/blueman.desktop 1.1.0-6 lcos-desktop-config -- "$@"
 exit 0
