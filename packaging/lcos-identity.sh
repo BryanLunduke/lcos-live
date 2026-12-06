@@ -27,7 +27,7 @@ os_release() {
 PRETTY_NAME="LCOS ${LCOS_LABEL}"
 NAME="LCOS"
 VERSION_ID="${LCOS_VERSION_ID}"
-VERSION="${LCOS_LABEL} (${LCOS_CODENAME})"
+VERSION="${LCOS_LABEL}"
 VERSION_CODENAME=${LCOS_CODENAME}
 ID=lcos
 ID_LIKE="devuan debian"
@@ -37,6 +37,11 @@ BUG_REPORT_URL="https://lunduke.com"
 OS
 }
 os_release > "$TMP/os-release"
+# Users see VERSION. Keep the apt suite / VERSION_CODENAME out of it.
+if grep -E '^VERSION=' "$TMP/os-release" | grep -qi excalibur; then
+	echo "lcos-identity: VERSION must not contain the base-distro codename" >&2
+	exit 2
+fi
 printf '%s\n' "LCOS ${LCOS_LABEL} \\n \\l" > "$TMP/issue"
 printf '%s\n' "LCOS ${LCOS_LABEL}" > "$TMP/issue.net"
 {
