@@ -14,9 +14,34 @@
 #   nm-connection-editor --edit/--show: --edit=<uuid> is passed on as
 #     --connection=<uuid> so Command Center can select that connection
 #     (lcos-settings must accept --connection=UUID on the network page)
+#   cc-redirect --real <prog> [args...] runs the diverted real program
+#     at /usr/bin/<prog>.lcos (or .xfce). Used by the Advanced Network
+#     and Advanced Print Settings menu entries so they never loop back
+#     into Command Center.
 set -u
 prog=${0##*/}
 connection=
+
+if [ "${1:-}" = --real ]; then
+	if [ $# -lt 2 ]; then
+		echo "lcos-desktop-config: cc-redirect --real needs a program name" >&2
+		exit 2
+	fi
+	shift
+	target=${1##*/}
+	shift
+	for real in "/usr/bin/$target.lcos" "/usr/bin/$target.xfce"; do
+		if [ -x "$real" ]; then
+			resolved=$(readlink -f "$real" 2>/dev/null || echo "$real")
+			case "$resolved" in
+			*/cc-redirect) continue ;;
+			esac
+			exec "$real" "$@"
+		fi
+	done
+	echo "lcos-desktop-config: no diverted program for $target" >&2
+	exit 1
+fi
 
 page_for_dialog() {
 	case "$1" in
