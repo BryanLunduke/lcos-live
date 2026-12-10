@@ -1,6 +1,6 @@
 LCOS 1.1.0 recipe tree (git: BryanLunduke/lcos-live master)
 Opened 2026-11-12 (America/Chicago) from official 1.0.1.
-Working version: 1.1.0 - in development (identity: LCOS 1.1 Beta 1, packaging/lcos-release.conf). Opened as a version bump only (identity and the three system debs). Kernel: LLK 7.3.7-lcos35 (Linux 7.3.7) since 2026-12-03 (7.3.6-lcos34 from 2026-11-27).
+Working version: 1.1.0 - in development (identity: LCOS 1.1 Beta 1, packaging/lcos-release.conf). Opened as a version bump only (identity and the three system debs). Kernel: LLK 7.3.8-lcos36 (Linux 7.3.8) since 2026-12-09 (7.3.7-lcos35 from 2026-12-03; 7.3.6-lcos34 from 2026-11-27).
 1.0.1 freeze point (last release):
   ISO lcos-live-101-07.iso, SHA256 5730641a4ec90ba188df463d0f77261494f333d4005869fc29c97ad33cd53841, 1557233664 bytes.
   The 101-07 bake used a preseeded stock Debian librsvg2-bin_2.60.0+dfsg-1+deb13u1 as a build-env workaround.
@@ -214,6 +214,14 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     change; ABI unchanged, so drivers stay +lcos1 (0 unresolved symbols). meson test 11/11.
     TCG smoke test of 110-06 plus these debs reached the XFCE desktop on modesetting with
     SingleDriver on. See SEED-xlibre-25.2.4-1+lcos1.txt. Not baked. No apt publish.
+  2026-12-09 (editor): kernel LLK 7.3.8-lcos36 (lunduke-linux-kernel #33 squash-merged as master 48d3385c;
+    no tag) replaces 7.3.7-lcos35. Linux 7.3.8 stable update (742 upstream fixes, including memory-safety
+    fixes in KEYS, Bluetooth, ext4, smb, BPF and mm). Config = lcos35 carried forward with olddefconfig,
+    no option changes (PHY_GOOGLE_USB, off, left the x86 tree; toolchain probe lines only); 1194 modules,
+    same set as lcos35. New kernel release 7.3.8-lunduke: package list and 0095 hook KVER updated. Image
+    + headers + meta seeded (no linux-libc-dev). Box-built (Debian GCC 14.2.0-19). TCG-only QEMU boot
+    of the kernel to a busybox initramfs printed 7.3.8-lunduke #lcos36. See SEED-llk-7.3.8-lcos36.txt.
+    Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

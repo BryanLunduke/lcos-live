@@ -1,23 +1,23 @@
 # Lunduke's Linux Kernel
 
-## Current (LCOS 1.1, updated 2026-12-03 America/Chicago)
+## Current (LCOS 1.1, updated 2026-12-09 America/Chicago)
 
 Lunduke's Linux Kernel (LLK) is the default and only ISO kernel (since LCOS 0.7).
 
 | Item | Value |
 |------|-------|
-| Version | `7.3.7-lcos35` (Linux 7.3.7) |
-| Kernel release | `7.3.7-lunduke` |
-| Source | `BryanLunduke/lunduke-linux-kernel` master `b65f20df` (PR #32) |
-| Seeded debs | `linux-image-7.3.7-lunduke`, `linux-headers-7.3.7-lunduke`, `lunduke-linux-kernel` (all `7.3.7-lcos35`) |
-| Seed note | `config/packages.chroot/SEED-llk-7.3.7-lcos35.txt` |
+| Version | `7.3.8-lcos36` (Linux 7.3.8) |
+| Kernel release | `7.3.8-lunduke` |
+| Source | `BryanLunduke/lunduke-linux-kernel` master `48d3385c` (PR #33) |
+| Seeded debs | `linux-image-7.3.8-lunduke`, `linux-headers-7.3.8-lunduke`, `lunduke-linux-kernel` (all `7.3.8-lcos36`) |
+| Seed note | `config/packages.chroot/SEED-llk-7.3.8-lcos36.txt` |
 | Package list | `config/package-lists/kernel-lunduke.list.chroot` |
-| Initramfs hook | `config/hooks/live/0095-lunduke-initramfs.hook.chroot` (`KVER="7.3.7-lunduke"`) |
+| Initramfs hook | `config/hooks/live/0095-lunduke-initramfs.hook.chroot` (`KVER="7.3.8-lunduke"`) |
 | Bake helper | `helpers/binary_linux-image` (see `helpers/README-LLK-BAKE.md`) |
 
 When the kernel release changes, keep the package list, the hook `KVER` and the seeded debs in step.
 LCOS 1.0.x ships `7.2.15-lcos33` (`7.2.15-lunduke`), frozen on branch `lcos-1.0.1`.
-On upgraded systems the 7.3.7-lunduke kernel installs beside the older ones, which stay as GRUB fallbacks.
+On upgraded systems the 7.3.8-lunduke kernel installs beside the older ones, which stay as GRUB fallbacks.
 
 ## History (2026-09-20, LCOS 0.6 era)
 

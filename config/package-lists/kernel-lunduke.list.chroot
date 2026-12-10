@@ -1,9 +1,9 @@
 # Lunduke Linux Kernel: default ISO kernel for 0.9.5.
-# Seeded 7.3.7-lcos35 on 2026-12-03 CT for LCOS 1.1 (lunduke-linux-kernel
-# master b65f20df, PR #32); see config/packages.chroot/SEED-llk-7.3.7-lcos35.txt.
-# Replaced 7.3.6-lcos34 (SEED-llk-7.3.6-lcos34.txt kept for history).
-# lcos35 is a new kernel release (7.3.7-lunduke), so the image/headers
-# package names changed again (lcos34 used 7.3.6-lunduke; lcos30-lcos33 used 7.2.15-lunduke). Keep this list, the KVER in
+# Seeded 7.3.8-lcos36 on 2026-12-09 CT for LCOS 1.1 (lunduke-linux-kernel
+# master 48d3385c, PR #33); see config/packages.chroot/SEED-llk-7.3.8-lcos36.txt.
+# Replaced 7.3.7-lcos35 (SEED-llk-7.3.7-lcos35.txt kept for history).
+# lcos36 is a new kernel release (7.3.8-lunduke), so the image/headers
+# package names changed again (lcos35 used 7.3.7-lunduke; lcos34 used 7.3.6-lunduke; lcos30-lcos33 used 7.2.15-lunduke). Keep this list, the KVER in
 # config/hooks/live/0095-lunduke-initramfs.hook.chroot and the seeded debs in step.
 # (lcos4-lcos28 all used the single 7.2.6-lunduke release.)
 # lcos18: DM_CRYPT=m + XTS (#123), UHID=m (#120), RMI4_F11=y (#121).
@@ -22,6 +22,7 @@
 # lcos33: WireGuard, IPv6 policy routing, OVPN, INET ESP/AH, FQ/CAKE, VLAN/macvlan/ipvlan, rt2x00, ATH5K, ATL1C/E, HID gaming, VMware balloon, Galaxy Book/MSI/Uniwill; 1133 modules.
 # lcos34: Linux 7.3.6 (lcos33 carried forward) + 7.3 picks: RTL8922DE, AW88399, SOF ACP7X, AMD SFH tablet mode, Yoga Book 9 dock, AMD PMF util, MSI Claw, HyperX, SteelSeries, LeapRAID, NXP IW61x, Morse Micro HaLow; 1153 modules.
 # lcos35: Linux 7.3.7 (GeForce MX110-MX250 nouveau boot-hang revert, CS4208 quirk revert, legacy VGA text, Fermi CE fixes) + F2FS (#162), AMD SPI + CS35L41 SPI speaker amps, HID_UCLOGIC (Huion/XP-Pen), ChromeOS EC (Framework/Chromebook), Senary HDA codec, NVIDIA WMI EC backlight, Silead touchscreens, CAN; 1194 modules.
-linux-image-7.3.7-lunduke
-linux-headers-7.3.7-lunduke
+# lcos36: Linux 7.3.8 stable update (742 upstream fixes); lcos35 config carried forward with olddefconfig, no option changes; 1194 modules.
+linux-image-7.3.8-lunduke
+linux-headers-7.3.8-lunduke
 lunduke-linux-kernel
