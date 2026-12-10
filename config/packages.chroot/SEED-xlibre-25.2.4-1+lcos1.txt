@@ -1,0 +1,45 @@
+SEED XLibre 25.2.4-1+lcos1 2026-12-09 (America/Chicago). Editor's order 2026-12-09: build the
+final XLibre 25.2.4 release and move LCOS 1.1 Beta 1 onto it. Replaces the 25.2.4~rc2-1+lcos1
+pre-release test build. Unsigned (dpkg-deb). No ISO bake in this seed / no apt publish /
+no GitHub release / no tag.
+Source: X11Libre/xserver tag xlibre-xserver-25.2.4 = 2c8d442e113324e03f849ed8bc466157fe70aac2
+(lightweight tag, "release 25.2.4", 2026-12-08 18:54:02 -0400; equal to release/25.2 at build).
+rc2 (28232edb) -> final is 3 commits, 3 files:
+  4b5d64e82 xfree86: only leave the VT on termination under libseat (xf86Events.c)
+  2d1917a5a modesetting: don't block on a drained DRM fd in the event handler (vblank.c)
+  2c8d442e1 release 25.2.4 (meson.build version; release_date still reads 2026-11-20)
+No SDK header changed. No LCOS patches applied (SingleDriver upstream since 25.2.x).
+Recipe: packaging/XLIBRE.md (same +lcos2 meson command as rc1/rc2). Fresh build chroot
+(debootstrap minbase, https://ftp.fau.de/devuan/merged): libc6 2.41-12+deb13u5, gcc 14.2.0,
+meson 1.7.0, ninja 1.12.1, libdrm 2.4.124. meson test: 11/11 OK.
+Xorg -version: "XLibre X Server 25.2.4". strings: SingleDriver present.
+Xorg NEEDED has libnettle.so.8 and libunwind.so.8, and no libGL.so.1.
+Packaging: packaging/xlibre/package-25.2.4.sh (25.1.11-1+lcos3 rollback debs as templates,
+payload swapped, man pages gzip -9n, stripped, new changelog stanza in core/common).
+File lists identical to the rc2 debs. core Depends identical to rc2 (libdrm2 >= 2.4.116).
+Version: 25.2.4-1+lcos1. dpkg: 2:25.2.4-1+lcos1 > 2:25.2.4~rc2-1+lcos1 > 2:25.2.4~rc1-1+lcos1
+> 2:25.1.11-1+lcos3. Epochs unchanged (core/common 2:, rest 1:).
+ABI unchanged: input 26.0, video 28.0 (legacy_nvidia_padding=false), extension 11.0, module dir
+/usr/lib/xorg/modules/xlibre-25. Provides still xorg-input-abi-26 and xorg-video-abi-28.
+Unchanged drivers (not rebuilt): libinput 25.0.1-1, amdgpu 25.1.2-1, ati 1:25.0.1-1,
+  fbdev/vesa 1:25.0.0-1, nouveau 1:25.0.1-1, vmware 1:25.0.0-2 (all +lcos1).
+  Symbol check (same logic as the server's abi/check-symbols.sh): 0 unresolved for all 8 modules
+  (amdgpu, ati, radeon, nouveau, vmware, fbdev, vesa, libinput).
+Box smoke test (TCG only, q35, 4 vCPU, 3 GB, -vga std, BIOS): lcos-live-110-06 squashfs with
+  these 7 debs dpkg -i'd over rc2 (dpkg -C clean), booted to the XFCE desktop. Xorg.0.log:
+  XLibre X Server 25.2.4, "Allowing only one driver to add non-GPU screens" (SingleDriver),
+  modesetting Virtual-1 1280x800, software cursor forced on bochs-drm (rc2 VM change),
+  fbdev/vesa/libinput loaded, 0 undefined/unresolved symbols. The only (EE) is glamor refusing
+  llvmpipe, same as 25.1.11 and rc1 in VMs. Not tested: real hardware.
+Upstream #3527 (AMD modesetting probe fallback): real-hardware AMD test still open.
+Replaces the seeded 25.2.4~rc2-1+lcos1 server and metapackages (rc debs remain in git history;
+the rc1/rc2 SEED notes stay for history). +lcos3 rollback copies stay in
+packaging/debs/xlibre-25.1.11-1+lcos3-rollback/.
+
+1c828c0dbfe7e6ac9c0ec7377888ab1edb25aae44fbc6408fe59156a09e037d8  xlibre-x11-common_25.2.4-1+lcos1_all.deb
+c99f1142876f97bebad33b36b65dc03e86813c9b95629803d0e795ec63d19f65  xlibre_25.2.4-1+lcos1_amd64.deb
+4825377723fd6134c146b6e2b05ae8e87dbca1524462ec4e31316076cf1ec963  xserver-xlibre-common_25.2.4-1+lcos1_all.deb
+c45ee79f612e7fcffc76050cb4f9f73d8d291497dc17051d342aaa661d3bab67  xserver-xlibre-core_25.2.4-1+lcos1_amd64.deb
+0f3df57a345a9e1d7052566e0cb79bb4d46c0c0cbebe7f0584004f81d6cfb255  xserver-xlibre-input-all_25.2.4-1+lcos1_amd64.deb
+0b997ee7561933b120180e4e3b071d6c363f76b25a81a4db9dae7b48195f08ec  xserver-xlibre-video-all_25.2.4-1+lcos1_amd64.deb
+b3796ac3b3fd4365bc7622b8e3f61b95045356f35b23780974b0b5c94237d28f  xserver-xlibre_25.2.4-1+lcos1_amd64.deb

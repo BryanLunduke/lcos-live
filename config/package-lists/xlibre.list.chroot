@@ -1,6 +1,6 @@
 # XLibre — not xorg, not a Wayland compositor as the session
-# Seeded versions: config/packages.chroot/SEED-xlibre-25.2.4~rc2-1+lcos1.txt
-# (server and metapackages 25.2.4~rc2-1+lcos1, a pre-release test build; drivers stay +lcos1).
+# Seeded versions: config/packages.chroot/SEED-xlibre-25.2.4-1+lcos1.txt
+# (server and metapackages 25.2.4-1+lcos1, the 25.2.4 final release; drivers stay +lcos1).
 xlibre
 xserver-xlibre
 xserver-xlibre-input-all

@@ -208,6 +208,12 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     unchanged. VERSION_CODENAME is unchanged. Image name stays
     lcos-live-110-05. See SEED-lcos-base-1.1.0-6.txt. Not baked.
     No apt publish.
+  2026-12-09 (editor): XLibre 25.2.4-1+lcos1 from the final upstream tag xlibre-xserver-25.2.4
+    (2c8d442e). Replaces the 25.2.4~rc2-1+lcos1 pre-release build. rc2 -> final is 3 commits
+    (libseat-only VT leave on termination, modesetting drained-fd fix, version). No SDK header
+    change; ABI unchanged, so drivers stay +lcos1 (0 unresolved symbols). meson test 11/11.
+    TCG smoke test of 110-06 plus these debs reached the XFCE desktop on modesetting with
+    SingleDriver on. See SEED-xlibre-25.2.4-1+lcos1.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
