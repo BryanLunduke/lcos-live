@@ -1,0 +1,11 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-7 2026-12-09
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-6 (removed from this directory; git history has it).
+
+lcos-settings 1.1.0-7 amd64
+  Reused the 12/7 box build (dpkg-buildpackage -b, Debian trixie) of the PR #23
+  branch head 290bc9e5e9ae98501607b57767f4c2fc0630a634. That tree is identical
+  to BryanLunduke/lcos-settings master
+  86f4c03df5072691050da04d2e04fa3934aa0f79 (squash-merge of PR #23,
+  "Command Center UI clean-up pass, all 22 pages (1.1.0-7)"). No v1.1.0-7 tag.
+  Layout and styling only; no behaviour changes. Size: 1398892 bytes; see SHA256SUMS.
