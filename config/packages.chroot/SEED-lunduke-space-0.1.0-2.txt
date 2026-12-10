@@ -1,0 +1,25 @@
+SEED LCOS lunduke-space 0.1.0-2 2026-12-09
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-space 0.1.0-1 (removed from this directory; git history has it;
+SEED-lunduke-space-0.1.0-1.txt is kept as the record of that build).
+
+lunduke-space 0.1.0-2 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/LundukeSpace main
+  3947c69 (merge of PR #7, "space-fixes-dec4"), 6 commits past the 0.1.0-1
+  seed (477e154). Includes the Wine exit-hang fix (f79069b, per-worker line
+  scratch instead of thread_local), reused per-frame buffers, CRT pool sized to
+  the CPUs, atomic settings, remembered fullscreen, score-file recovery,
+  59.94 Hz lock, and gameplay fixes. Upstream version stays 0.1.0.
+  The Debian revision is 0.1.0-2: the build used a temporary clone with a
+  0.1.0-2 debian/changelog entry and the script's -1 check bumped to -2.
+  Those two edits are NOT pushed to LundukeSpace main (main still says 0.1.0-1);
+  nothing was tagged.
+  SDL3 is not installed on the box, so libsdl3-0/libsdl3-dev 3.2.10+ds-1 (plus
+  libpipewire-0.3-0t64, libsndio7.0) were unpacked from trixie into a private
+  prefix and a local dpkg admin dir supplied the shlibs info.
+  Meson tests: 22/22 OK (headless smoke and ui_test).
+  Depends: libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgcc-s1 (>= 3.0),
+  libsdl3-0 (>= 3.2.0), libstdc++6 (>= 13.1); identical to 0.1.0-1.
+  libsdl3-0 is in Devuan excalibur (3.2.10+ds-1), same as the 0.1.0-1 seed.
+  Size: 229540 bytes; see SHA256SUMS.
