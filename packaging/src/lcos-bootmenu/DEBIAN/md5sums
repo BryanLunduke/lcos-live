@@ -4,10 +4,10 @@ f25e89d245ab86d57b50ab7e9d7eaa8b  etc/grub.d/06_lcos_bootmenu
 3742fb11e4c51e1dcb92f594cca01a8e  etc/grub.d/15_lcos_safe_graphics
 4caa5ffc282295306e181d895ff7ed89  usr/lib/lcos-bootmenu/refind_x64.efi
 c9a2a3fd73100105daea927c87c7d1c1  usr/sbin/lcos-bootmenu
-a762578048410ed1375f3fc152a0990c  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
+19b9912f05601ae83e2a2a6989e82cfd  usr/share/doc/lcos-bootmenu/README.Debian
+35b85839c3ec6d2fd1384d4e6f3c0ce9  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
 185dc9ad1c10d1e450548cf379009a8f  usr/share/doc/lcos-bootmenu/copyright
 0427da92ec0e8ae0a7181885eeeb66e0  usr/share/doc/lcos-bootmenu/lcos-menu.patch
-bcded390c3af2d2bc578a57fa641ed2a  usr/share/doc/lcos-bootmenu/README.Debian
 586062c84cec3e59215d7ebf2e8ef5f4  usr/share/doc/lcos-bootmenu/refind-README
 35ff8894c9be16ffe9a7596d2e135d0a  usr/share/grub/themes/lcos/background.png
 242164135f76e72fcb20ff29ecf510ec  usr/share/grub/themes/lcos/dejavu-16.pf2
@@ -23,11 +23,11 @@ d5ec65e69b63d40954706b896a5d9464  usr/share/grub/themes/lcos/icons/unknown.png
 d4ef8ab711a2e950e5db57eb28c4ca06  usr/share/grub/themes/lcos/lcos-logo.png
 6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_c.png
 6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_e.png
-6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_ne.png
 6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_n.png
+6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_ne.png
 2e94e72a7db0b72a7ec29c25c8b4bba9  usr/share/grub/themes/lcos/select_nw.png
-6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_se.png
 6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_s.png
+6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_se.png
 2e94e72a7db0b72a7ec29c25c8b4bba9  usr/share/grub/themes/lcos/select_sw.png
 2e94e72a7db0b72a7ec29c25c8b4bba9  usr/share/grub/themes/lcos/select_w.png
 44084b422b90889f52fb0016a69e05d7  usr/share/grub/themes/lcos/theme.txt
@@ -69,8 +69,8 @@ e4afa129f84b105a08bd35f635f50234  usr/share/lcos-bootmenu/refind-theme/icons/os_
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_kaos.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_kubuntu.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_legacy.png
-38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_linuxmint.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_linux.png
+38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_linuxmint.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_lubuntu.png
 88adf7d68f57791afe16d40538e886a7  usr/share/lcos-bootmenu/refind-theme/icons/os_mac.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_mageia.png
@@ -98,8 +98,8 @@ e4afa129f84b105a08bd35f635f50234  usr/share/lcos-bootmenu/refind-theme/icons/os_
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_uefi.png
 94758f3ba1182218fd5df499f14b4251  usr/share/lcos-bootmenu/refind-theme/icons/os_unknown.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_void.png
-08370959a46c816bae2f37f1cedc3cf4  usr/share/lcos-bootmenu/refind-theme/icons/os_win8.png
 08370959a46c816bae2f37f1cedc3cf4  usr/share/lcos-bootmenu/refind-theme/icons/os_win.png
+08370959a46c816bae2f37f1cedc3cf4  usr/share/lcos-bootmenu/refind-theme/icons/os_win8.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_xenial.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_xubuntu.png
 38c95967cc98049759b59c6e717c0f25  usr/share/lcos-bootmenu/refind-theme/icons/os_zesty.png

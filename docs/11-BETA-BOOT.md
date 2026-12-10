@@ -1,7 +1,7 @@
 # LCOS 1.1 Beta 1 — boot menu notes
 
 Beta only. The excalibur suite (LCOS 1.0.x) does not ship `lcos-bootmenu`
-or these `lcos-base` 1.1.0-6 changes. Nothing here changes a 1.0.x boot
+or these `lcos-base` 1.1.0-7 changes. Nothing here changes a 1.0.x boot
 unless someone opts into the `lcos-beta` suite and installs the package.
 
 ## Secure Boot

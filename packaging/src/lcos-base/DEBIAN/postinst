@@ -142,7 +142,7 @@ if [ "$1" = configure ]; then
     sysctl -q -p /usr/lib/sysctl.d/60-lcos-dirty-writeback.conf >/dev/null 2>&1 || true
   fi
 
-  # LCOS 1.1.0-6: refind's postinst reads this before it decides to run
+  # LCOS 1.1.0-7 (first as PR #25 1.1.0-6): refind's postinst reads this before it decides to run
   # refind-install. The apt snippet covers a later install. Seeding the
   # debconf database here does not depend on that snippet running first.
   # Beta only. 1.0.x (excalibur) does not install this version.
@@ -150,7 +150,7 @@ if [ "$1" = configure ]; then
     printf '%s\n' 'refind refind/install_to_esp boolean false' | debconf-set-selections || true
   fi
 
-  # LCOS 1.1.0-6 (#212): a BIOS install can leave grub-pc/install_devices
+  # LCOS 1.1.0-7 (#212): a BIOS install can leave grub-pc/install_devices
   # empty, and grub-pc's postinst then fails a non-interactive upgrade.
   # Record the disk only on a real machine, and only when the answer is
   # still empty. Skip a chroot: during the ISO build grub-probe can see

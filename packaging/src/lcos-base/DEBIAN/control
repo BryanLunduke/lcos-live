@@ -1,5 +1,5 @@
 Package: lcos-base
-Version: 1.1.0-6
+Version: 1.1.0-7
 Section: admin
 Priority: optional
 Architecture: all
@@ -9,7 +9,7 @@ Homepage: https://lunduke.com
 Depends: lcos-archive-keyring (>= 0.7), lcos-branding (>= 0.9-1), eject, cifs-utils, keyutils, gvfs-backends, dialog, xfce4-screensaver, xarchiver, thunar-archive-plugin, exfatprogs, xdg-desktop-portal-gtk, fonts-noto-color-emoji, firmware-iwlwifi, firmware-intel-sound, firmware-intel-graphics, fwupd, thermald, iio-sensor-proxy, switcheroo-control, ipp-usb, sane-airscan, intel-media-va-driver, zstd, console-setup, at-spi2-core, 7zip, x11-utils, libnss-mdns, system-config-printer, cups-pk-helper, fdisk, ntfs-3g, libmtp-runtime, gdebi, usbutils, less, libegl1
 Replaces: base-files
 Description: LCOS identity, GRUB drop-in, X/boot-order system config
- os-release / issue (LCOS 1.1 track, excalibur), lcos-write-os-release,
+ os-release / issue (LCOS 1.1 track), lcos-write-os-release,
  and /etc/default/grub.d/lcos.cfg (BACKGROUND lcos-splash-1024x768.png,
  GFXMODE=1024x768, GFXPAYLOAD keep, CMDLINE_LINUX_DEFAULT quiet splash
  loglevel=2 $lcos_quirks) and /etc/grub.d/05_lcos_quirks.
@@ -195,17 +195,26 @@ Description: LCOS identity, GRUB drop-in, X/boot-order system config
  2:25.1.11-1+lcos3 (XLibre PR #1749; the same binaries as 1.0.2's
  +lcos2). ServerFlags Option "SingleDriver" "on" is unchanged.
  Editor 2026-11-30.
- 1.1.0-5: identity LCOS 1.1 Beta 1 (PRETTY_NAME "LCOS 1.1 Beta 1",
- VERSION "1.1 Beta 1 (excalibur)", VERSION_ID 1.1.0-beta1; issue and
- issue.net). The identity files are generated from lcos-live
- packaging/lcos-release.conf by packaging/lcos-identity.sh. Depends,
- pins and scripts unchanged from 1.1.0-4. Not for the excalibur
- suite: Beta builds are published only to lcos-beta. Editor 2026-12-02.
- 1.1.0-6: ships /etc/apt/apt.conf.d/90lcos-refind-no-esp and, on
- configure, preseeds refind/install_to_esp=false so installing refind
+ 1.1.0-5: identity LCOS 1.1 Beta 1 (PRETTY_NAME, VERSION, and
+ VERSION_ID 1.1.0-beta1; issue and issue.net). The identity files are
+ generated from lcos-live packaging/lcos-release.conf by
+ packaging/lcos-identity.sh. Depends, pins and scripts unchanged from
+ 1.1.0-4. Beta builds are published only to lcos-beta, not the 1.0.x
+ apt suite. Editor 2026-12-02.
+ 1.1.0-6: os-release VERSION is "1.1 Beta 1" and no longer includes
+ the base-distro codename, so tools that display VERSION (rather than
+ PRETTY_NAME) do not show it. PRETTY_NAME, issue, and issue.net are
+ unchanged. VERSION_CODENAME is unchanged (internal apt/bootstrap
+ identifier). Depends, pins and scripts unchanged from 1.1.0-5.
+ Editor 2026-12-06.
+ 1.1.0-7: 1.1.0-6 (no codename in VERSION) plus the boot menu
+ fixes (lcos-live PR #25): ships
+ /etc/apt/apt.conf.d/90lcos-refind-no-esp and, on configure, preseeds
+ refind/install_to_esp=false so installing refind
  (including because lcos-bootmenu depends on it) does not write the
  EFI system partition. On a real BIOS machine, if
  /boot/grub/i386-pc/core.img exists and grub-pc/install_devices is
  empty, postinst records the disk from grub-probe so a later
  non-interactive grub-pc upgrade does not stop apt (#212). The ISO
- chroot is skipped. Not for the excalibur suite. Editor 2026-12-03.
+ chroot is skipped. Not for the 1.0.x apt suite. Editor 2026-12-03;
+ merged with 1.1.0-6 2026-12-09.

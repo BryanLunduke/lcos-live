@@ -1,0 +1,115 @@
+#!/bin/sh
+# LCOS 1.1 (lcos-desktop-config 1.1.0-6): open LCOS Command Center instead
+# of an old XFCE (or other) settings dialog.
+#
+# lcos-desktop-config diverts each program below with
+#   dpkg-divert --package lcos-desktop-config --rename --divert <prog>.lcos
+# and links /usr/bin/<prog> to this script, so tray plugins, the desktop
+# right-click menu, nm-applet and anything else that runs the program by
+# name lands on the matching Command Center page. The real program stays
+# at /usr/bin/<prog>.lcos.
+#
+# Caller arguments are ignored, except:
+#   xfce4-settings-manager's -d/--dialog name is mapped to the matching page
+#   nm-connection-editor --edit/--show: --edit=<uuid> is passed on as
+#     --connection=<uuid> so Command Center can select that connection
+#     (lcos-settings must accept --connection=UUID on the network page)
+#   cc-redirect --real <prog> [args...] runs the diverted real program
+#     at /usr/bin/<prog>.lcos (or .xfce). Command Center's Advanced
+#     buttons use this so they never loop back into Command Center.
+set -u
+prog=${0##*/}
+connection=
+
+if [ "${1:-}" = --real ]; then
+	if [ $# -lt 2 ]; then
+		echo "lcos-desktop-config: cc-redirect --real needs a program name" >&2
+		exit 2
+	fi
+	shift
+	target=${1##*/}
+	shift
+	for real in "/usr/bin/$target.lcos" "/usr/bin/$target.xfce"; do
+		if [ -x "$real" ]; then
+			resolved=$(readlink -f "$real" 2>/dev/null || echo "$real")
+			case "$resolved" in
+			*/cc-redirect) continue ;;
+			esac
+			exec "$real" "$@"
+		fi
+	done
+	echo "lcos-desktop-config: no diverted program for $target" >&2
+	exit 1
+fi
+
+page_for_dialog() {
+	case "$1" in
+	xfce-display-settings|xfce4-display-settings) echo display ;;
+	xfce-ui-settings|xfce4-appearance-settings) echo appearance ;;
+	xfce-backdrop-settings|xfdesktop-settings) echo desktop ;;
+	xfce-keyboard-settings|xfce4-keyboard-settings) echo keyboard ;;
+	xfce-mouse-settings|xfce4-mouse-settings) echo mouse ;;
+	xfce4-accessibility-settings) echo accessibility ;;
+	xfce4-mime-settings) echo default-software ;;
+	xfce-session-settings|xfce4-session-settings) echo startup ;;
+	xfce-wm-settings|xfwm4-settings) echo window-manager ;;
+	xfce-wmtweaks-settings|xfwm4-tweaks-settings) echo window-tweaks ;;
+	xfce4-power-manager-settings) echo power ;;
+	xfce4-notifyd-config) echo notifications ;;
+	thunar-volman-settings) echo removable-media ;;
+	panel-preferences) echo panel ;;
+	*) echo overview ;;
+	esac
+}
+
+case "$prog" in
+xfce4-settings-manager)
+	page=overview
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		-d|--dialog) [ $# -gt 1 ] && { page=$(page_for_dialog "${2%.desktop}"); shift; } ;;
+		--dialog=*) page=$(page_for_dialog "$(basename "${1#--dialog=}" .desktop)") ;;
+		esac
+		shift
+	done
+	;;
+xfce4-power-manager-settings) page=power ;;
+xfce4-screensaver-preferences) page=power/system ;;
+xfce4-notifyd-config) page=notifications ;;
+xfdesktop-settings) page=desktop ;;
+xfce4-appearance-settings) page=appearance ;;
+xfce4-keyboard-settings) page=keyboard ;;
+xfce4-mouse-settings) page=mouse ;;
+xfce4-accessibility-settings) page=accessibility ;;
+xfce4-mime-settings) page=default-software ;;
+xfce4-session-settings) page=startup ;;
+xfwm4-settings) page=window-manager ;;
+xfwm4-tweaks-settings) page=window-tweaks ;;
+thunar-volman-settings) page=removable-media ;;
+pavucontrol) page=sound ;;
+nm-connection-editor)
+	page=network
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		--edit=*) connection=${1#--edit=} ;;
+		-e=*) connection=${1#-e=} ;;
+		-e|--edit)
+			if [ $# -gt 1 ]; then
+				connection=$2
+				shift
+			fi
+			;;
+		--show|-s) ;;
+		esac
+		shift
+	done
+	;;
+system-config-printer) page=printers ;;
+blueman-manager|blueman-adapters) page=bluetooth ;;
+*) page=overview ;;
+esac
+
+if [ -n "$connection" ]; then
+	exec "${LCOS_SETTINGS:-/usr/bin/lcos-settings}" --page="$page" --connection="$connection"
+fi
+exec "${LCOS_SETTINGS:-/usr/bin/lcos-settings}" --page="$page"

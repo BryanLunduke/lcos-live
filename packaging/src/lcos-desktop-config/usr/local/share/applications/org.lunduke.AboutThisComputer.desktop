@@ -1,0 +1,14 @@
+# LCOS 1.1.0-6: the Software menu already pins xfce4-about.desktop
+# (About This Computer) at the top level. The lunduke-about package
+# also ships this id with Categories=System, which put a second copy
+# under System. Hidden here so About appears once, at the top level.
+[Desktop Entry]
+Type=Application
+Name=About This Computer
+Comment=System information and running applications (Mac OS 9 style)
+Exec=lunduke-about
+Icon=org.lunduke.AboutThisComputer
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=true
+NoDisplay=true

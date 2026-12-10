@@ -1,12 +1,12 @@
 Package: lcos-bootmenu
-Version: 1.1.0-2
+Version: 1.1.0-3
 Section: admin
 Priority: optional
 Architecture: amd64
 Installed-Size: 984
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Pre-Depends: lcos-base (>= 1.1.0-6)
+Pre-Depends: lcos-base (>= 1.1.0-7)
 Depends: grub-common, grub-efi-amd64-bin, refind (>= 0.14.2), refind (<< 0.14.3)
 Recommends: efibootmgr, grub-efi-ia32-bin
 Description: LCOS 1.1 boot menu (rEFInd picker, GRUB theme)

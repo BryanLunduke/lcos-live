@@ -51,7 +51,7 @@ lb config noauto \
 	--iso-application "LCOS" \
 	--iso-publisher "The Lunduke Journal" \
 	--iso-volume "${LCOS_ISO_VOLUME}" \
-	--image-name "lcos-live-110-05" \
+	--image-name "lcos-live-110-06" \
 	--linux-packages "none" \
 	--bootappend-live "boot=live components hostname=LCOS username=lcos user-password=live quiet splash loglevel=2" \
 	--bootappend-live-failsafe "boot=live components hostname=LCOS username=lcos user-password=live nomodeset nosplash" \

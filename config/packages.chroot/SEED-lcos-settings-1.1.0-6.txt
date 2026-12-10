@@ -1,0 +1,16 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-6 2026-12-06
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-5 (removed from this directory; git history has it).
+
+lcos-settings 1.1.0-6 amd64
+  Reused Phil's box build of PR head
+  7838c507df456b780065ce47bef244f4c85d9c70. That tree is identical to
+  BryanLunduke/lcos-settings master
+  f2b47454bc3ed613cff334ad506183d762a506aa (squash-merge of PR #22,
+  "Command Center 12/6 review fixes (1.1.0-6)"). No v1.1.0-6 tag.
+  12/6 review fixes, including the NetworkManager use-after-free,
+  Advanced buttons that open the real network and printer tools, and
+  no release codename in Command Center. Size: 1392840 bytes; see
+  SHA256SUMS.
+
+1f3805d5ff650b609bbf908981be0aa0804d74ccb8197c30f2d258cb34d980c4  lcos-settings_1.1.0-6_amd64.deb

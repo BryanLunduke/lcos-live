@@ -1,0 +1,20 @@
+SEED LCOS lcos-desktop-config 1.1.0-5 2026-12-05
+Reused Phil's box build of PR head 2684a6b9b8a24d1c3fc74757de9babd7e7ab7ae6.
+That tree is identical to BryanLunduke/lcos-live master
+bb81b0f0447a4e5e86937d8c82f9021cb2b4227b (squash-merge of PR #26).
+Copied in by hand; SHA256SUMS line replaced in place to keep its order.
+Also copied to packaging/debs/ (1.1.0-4 stays there).
+Testing only. No ISO bake, no apt publish.
+Replaces: lcos-desktop-config 1.1.0-4 (removed from this directory;
+git history has it; packaging/debs keeps it).
+
+The XFCE Settings submenu is gone; Command Center is at the top of
+Software. Updates, Synaptic and Install LCOS are in System only.
+Leftover XFCE settings dialogs are hidden. 16 settings programs are
+diverted to a cc-redirect wrapper that opens the matching Command
+Center page. The panel volume plugin's mixer-command is
+lcos-settings --page=sound in system and skel defaults only.
+blueman tray autostart is hidden. Depends on lcos-settings (>= 1.1.0-4),
+which is seeded in this same commit. Editor 2026-12-04 / 2026-12-05.
+
+fcdbb501c2e16f370237cd031ca85dd69251eed936d5ca693fecb187169f8176  lcos-desktop-config_1.1.0-5_all.deb

@@ -1,0 +1,19 @@
+SEED LCOS lcos-base 1.1.0-7 2026-12-09 (built by packaging/build-110-system-debs.sh --seed --only lcos-base,lcos-bootmenu)
+Testing only. Unsigned; editor signs the archive. No apt publish, no GitHub release.
+lcos-beta only. Not for the 1.0.x (excalibur) suite.
+Replaces lcos-base 1.1.0-6 in this directory (packaging/debs keeps master's 1.1.0-6).
+
+Why: lcos-live PR #25 built its own lcos-base 1.1.0-6 (refind ESP preseed and
+#212 BIOS install_devices record, SHA256 722d1193...) while master shipped a
+different 1.1.0-6 (no codename in os-release VERSION, PR #28, SHA256 67ee2bea...).
+Two builds shared one version. 1.1.0-7 contains both:
+- master 1.1.0-6: os-release VERSION "1.1 Beta 1"; VERSION_CODENAME unchanged.
+- PR #25: /etc/apt/apt.conf.d/90lcos-refind-no-esp, refind/install_to_esp=false
+  preseed on configure, #212 grub-pc/install_devices record on a real BIOS machine.
+Package tree diff against master 1.1.0-6 is only those additions plus
+control/changelog; against PR #25 1.1.0-6 only master's os-release /
+lcos-write-os-release VERSION change and control/changelog.
+
+Size: 31480 bytes.
+
+0494d00341d0dce9c49c393cf572f35eb86ea8b8ea033cd7631d7f1b5e3602db  lcos-base_1.1.0-7_all.deb

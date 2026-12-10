@@ -12,30 +12,23 @@ xarchiver
 # gir1.2-vte-2.91 (~3.5 MB; GTK3/python3-gi/pkexec already in the image).
 gdebi
 thunar-media-tags-plugin
-xfce4-battery-plugin
-xfce4-clipman-plugin
-xfce4-cpufreq-plugin
-xfce4-cpugraph-plugin
-xfce4-diskperf-plugin
-xfce4-fsguard-plugin
-xfce4-genmon-plugin
-xfce4-mailwatch-plugin
-xfce4-netload-plugin
-xfce4-notes-plugin
+# LCOS 1.1 (editor 2026-12-04, Settings menu removal): ship only the panel
+# plugins the default panel uses (applicationsmenu, launcher, tasklist,
+# systray, clock, actions and separator are in xfce4-panel; pulseaudio and
+# power-manager-plugin are below). Dropped: xfce4-battery-plugin,
+# xfce4-cpufreq-plugin, xfce4-cpugraph-plugin, xfce4-diskperf-plugin,
+# xfce4-fsguard-plugin, xfce4-genmon-plugin, xfce4-mailwatch-plugin,
+# xfce4-netload-plugin, xfce4-notes-plugin, xfce4-places-plugin,
+# xfce4-sensors-plugin, xfce4-smartbookmark-plugin, xfce4-systemload-plugin,
+# xfce4-timer-plugin, xfce4-verve-plugin, xfce4-wavelan-plugin,
+# xfce4-weather-plugin (12777 KiB with libxnvctrl0, dpkg status of ISO
+# 110-05), plus xfce4-whiskermenu-plugin and xfce4-xkb-plugin (not on the
+# default panel either; 3243 KiB). Also dropped: xfce4-clipman-plugin (Clipman was not autostarted)
+# and xfce4-terminal (Lunduke Terminal is the terminal). Upgraded systems
+# keep them; lcos-desktop-config hides their menu entries.
 xfce4-notifyd
-xfce4-places-plugin
 xfce4-screenshooter
-xfce4-sensors-plugin
-xfce4-smartbookmark-plugin
-xfce4-systemload-plugin
 xfce4-taskmanager
-xfce4-terminal
-xfce4-timer-plugin
-xfce4-verve-plugin
-xfce4-wavelan-plugin
-xfce4-weather-plugin
-xfce4-whiskermenu-plugin
-xfce4-xkb-plugin
 # #142 (0.9.4): colour emoji font (GTK3/Firefox render emoji instead of boxes)
 fonts-noto-color-emoji
 adwaita-icon-theme
@@ -65,7 +58,8 @@ gir1.2-gdkpixbuf-2.0
 # Sound: PulseAudio + XFCE volume applet (fixes "no sound until packages installed")
 pulseaudio
 pulseaudio-utils
-pavucontrol
+# LCOS 1.1: pavucontrol dropped; Command Center's Sound page covers it and
+# the volume plugin's mixer button opens that page (lcos-desktop 1.1.0-1).
 xfce4-pulseaudio-plugin
 alsa-utils
 
@@ -101,6 +95,8 @@ libmtp-runtime
 udisks2
 # #131 (0.9.3): exFAT tools (mkfs/fsck.exfat); kernel exfat.ko from LLK lcos20.
 exfatprogs
+# LLK lcos35 (7.3.7): F2FS_FS=m (#162); mkfs.f2fs/fsck.f2fs/resize.f2fs userspace.
+f2fs-tools
 thunar-volman
 
 # #135 (0.9.3): XDG desktop portal so Chromium/Brave file pickers open (Drive

@@ -1,0 +1,21 @@
+SEED LCOS lcos-desktop-config 1.1.0-6 2026-12-06
+Reused Phil's box build of PR head 07c0bcb8eaf3d8bf2a230b41bb38d63e15ecfa1d.
+That tree is identical to BryanLunduke/lcos-live master
+b91451154cb0954b80a585bdb07e798dd18b29b4 (squash-merge of PR #27).
+Copied in by hand; SHA256SUMS line replaced in place to keep its order.
+Also copied to packaging/debs/ (1.1.0-5 stays there).
+Testing only. No ISO bake, no apt publish.
+Replaces: lcos-desktop-config 1.1.0-5 (removed from this directory;
+git history has it; packaging/debs keeps it).
+
+cc-redirect --real opens the real diverted nm-connection-editor and
+system-config-printer without looping back into Command Center.
+Command Center's Advanced buttons call those tools. No Advanced menu
+entries, so Other settings stays hidden on a stock ISO. Also: pass
+--edit=<uuid> as --connection=<uuid>, divert pavucontrol and blueman,
+leftover .lcos no longer aborts configure, About This Computer and
+Install LCOS appear only once, and a later blueman install gets its
+applet. Depends on lcos-settings (>= 1.1.0-4), which is seeded as
+1.1.0-6 in this same commit. Editor 2026-12-06.
+
+7abfd19596a89eecaa8f2ffb30661a9ed4a197918d0993ec7262f40db7085ef1  lcos-desktop-config_1.1.0-6_all.deb

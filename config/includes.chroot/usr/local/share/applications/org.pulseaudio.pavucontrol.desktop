@@ -1,17 +1,18 @@
 # LCOS 1.1.0-3: Command Center covers this. The owning package stays
-# installed (Command Center launches the program directly). NoDisplay
+# installed. NoDisplay
 # hides the entry from Settings and every other menu category. This
 # file is in /usr/local/share/applications so it wins over the package
-# .desktop and survives package upgrades. Launching this id still runs
-# the tool.
+# .desktop and survives package upgrades.
 # Trixie pavucontrol 6.1-1 ships this desktop id, not pavucontrol.desktop.
+# LCOS 1.1.0-5: launching this id opens Command Center's Sound page
+# instead of pavucontrol. NoDisplay still hides it from every menu.
 [Desktop Entry]
 Version=1.0
 Type=Application
 Name=Volume Control
 Comment=Adjust the volume level
-Exec=pavucontrol
-Icon=multimedia-volume-control
+Exec=lcos-settings --page=sound
+Icon=org.lunduke.LcosSettings
 Terminal=false
 StartupNotify=true
 NoDisplay=true

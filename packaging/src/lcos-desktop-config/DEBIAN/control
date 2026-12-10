@@ -1,12 +1,12 @@
 Package: lcos-desktop-config
-Version: 1.1.0-4
+Version: 1.1.0-6
 Section: x11
 Priority: optional
 Architecture: all
-Installed-Size: 524
+Installed-Size: 600
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Depends: lcos-branding (>= 0.7), lcos-theme-clearlooks (>= 0.7), lcos-settings (>= 1.1.0-1), lunduke-terminal, lunduke-video
+Depends: lcos-branding (>= 0.7), lcos-theme-clearlooks (>= 0.7), lcos-settings (>= 1.1.0-4), lunduke-terminal, lunduke-video
 Replaces: libgarcon-common, xfce4-panel, xfce4-helpers, xfce4-settings
 Recommends: elementary-xfce-icon-theme, gtk2-engines
 Description: LCOS XFCE defaults (xdg, skel, wallpaper, menus)
@@ -110,5 +110,62 @@ Description: LCOS XFCE defaults (xdg, skel, wallpaper, menus)
  Depends on lunduke-video, so an upgrade installs the player these
  defaults name. VLC is no longer on the ISO; an upgraded system keeps
  an installed VLC. Editor 2026-11-28.
+ .
+ 1.1.0-5 (LCOS 1.1 beta only): the XFCE Settings menu is gone.
+ LCOS Command Center sits at the top level of the Software menu, under
+ Run Program. The Settings and Screensavers submenus are deleted in
+ /etc/xdg/menus/xfce-applications.menu, and the catch-all Other menu
+ excludes settings-only categories so nothing lands there. Thunar
+ Preferences, Clipboard Manager Settings, Xfce Screensaver, Settings
+ Editor and Xfce Terminal Settings are hidden with NoDisplay files in
+ /usr/local/share/applications (Settings Editor stays installed and
+ Command Center's Overview opens it). Check for updates and Synaptic
+ get overrides without the Settings category, so they show in System
+ only. Xfce Terminal, Clipboard Manager and Sensor Viewer are hidden
+ too: those packages are no longer on the ISO, and an upgraded system
+ keeps them but no longer lists them. Programs that open settings
+ dialogs by name are diverted (dpkg-divert --package
+ lcos-desktop-config --rename, real program at /usr/bin/<prog>.lcos)
+ and /usr/bin/<prog> links to /usr/libexec/lcos-desktop-config/
+ cc-redirect, which opens the matching Command Center page:
+ xfce4-settings-manager, xfce4-appearance-settings,
+ xfce4-keyboard-settings, xfce4-mouse-settings,
+ xfce4-accessibility-settings, xfce4-mime-settings,
+ xfce4-session-settings, xfwm4-settings, xfwm4-tweaks-settings,
+ xfdesktop-settings (desktop right-click Desktop Settings),
+ xfce4-power-manager-settings (power plugin), xfce4-screensaver-
+ preferences, xfce4-notifyd-config (notification plugin),
+ thunar-volman-settings, nm-connection-editor (nm-applet Edit
+ Connections) and system-config-printer. A program is diverted only
+ while its package is installed; file triggers keep that true when
+ those packages are installed, upgraded or removed, and remove/purge
+ undo every diversion. The panel volume plugin's mixer-command is
+ lcos-settings --page=sound in /etc/xdg and skel panel defaults; for
+ an existing user whose panel config does not set it, xfconf takes the
+ /etc/xdg value (home files are not edited). /etc/xdg/lcos/autostart/
+ blueman.desktop (Hidden=true) stops the blueman applet on upgraded
+ systems; Command Center has its own pairing agent. Depends on
+ lcos-settings (>= 1.1.0-4) for the Network, Printers, Bluetooth,
+ Power and Sound pages these redirects open. Editor 2026-12-04.
+ .
+ 1.1.0-6 (LCOS 1.1 beta only): cc-redirect passes
+ nm-connection-editor --edit=<uuid> through as --connection=<uuid>
+ so Command Center can select that connection. pavucontrol,
+ blueman-manager and blueman-adapters are diverted the same way
+ (an upgraded Beta "Audio mixer…" button, and those binaries if
+ still installed, open Command Center). If /usr/bin/<prog>.lcos
+ already exists with no diversion, postinst removes it when it
+ matches the real program or is not owned by a package; otherwise
+ it warns and continues, so an upgrade cannot leave this package
+ unconfigured. Other settings is a submenu for third-party tools
+ whose only categories are settings ones; the Settings submenu
+ stays deleted. On a stock install Other settings stays empty
+ (and therefore hidden); nothing LCOS ships populates it.
+ About This Computer is only at the top of the
+ Software menu, and Install LCOS is only in System (Calamares'
+ Install System entry is hidden). cc-redirect --real still runs
+ the diverted real program, for Command Center's own Advanced
+ buttons. The Hidden=true blueman autostart override is removed, so someone
+ who installs blueman later gets the applet. Editor 2026-12-06.
  .
  Live-only installer bits are not included.

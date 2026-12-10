@@ -1,0 +1,13 @@
+SEED LCOS lcos-bootmenu 1.1.0-3 2026-12-09 (built by packaging/build-110-system-debs.sh --seed --only lcos-base,lcos-bootmenu)
+Testing only. Unsigned; editor signs the archive. No apt publish, no GitHub release.
+lcos-beta only. Replaces lcos-bootmenu 1.1.0-2 (PR #25, never published).
+
+Only change from 1.1.0-2: Pre-Depends lcos-base (>= 1.1.0-7), because
+master's lcos-base 1.1.0-6 does not ship the refind ESP guard, so the old
+">= 1.1.0-6" bound no longer guaranteed B1. Scripts are unchanged apart from
+a preinst comment; README.Debian and changelog updated. A new revision
+rather than a rebuilt 1.1.0-2 so no two builds share a version.
+
+Size: 287788 bytes.
+
+bf4c5e4efdad7e6cbff271e013c536c5ca30c6a017978aeed38ddb79c6544433  lcos-bootmenu_1.1.0-3_amd64.deb

@@ -1,0 +1,15 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-5 2026-12-05
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-4 (removed from this directory; git history has it).
+
+lcos-settings 1.1.0-5 amd64
+  Reused Phil's box build of PR head
+  f59ae94da2a84f305a58d7a8c994f45831da96df. That tree is identical to
+  BryanLunduke/lcos-settings master
+  13b05cc71dbed791a90d58c26d4f3b1e2383c8b8 (squash-merge of PR #21,
+  "Command Center UI polish (1.1.0-5)"). No v1.1.0-5 tag.
+  UI polish only (row actions, status pills, plainer copy, disclosures,
+  softer group frames, Close footer on live pages). No new features.
+  Size: 1321620 bytes; see SHA256SUMS.
+
+c3188e82e8713e87c983235c992870279942e8c06237e97b7b806a45b9e90539  lcos-settings_1.1.0-5_amd64.deb

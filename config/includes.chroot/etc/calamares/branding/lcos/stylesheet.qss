@@ -1,0 +1,9 @@
+/*
+ * LCOS Calamares branding stylesheet.
+ * The sidebar is dark navy (see "style:" in branding.desc). The About / Debug
+ * buttons at the bottom of the sidebar use the default dark button text, which
+ * is unreadable on navy, so give them the sidebar text colour.
+ */
+#sidebarApp QPushButton {
+    color: #f5f5f5;
+}

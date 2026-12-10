@@ -98,7 +98,7 @@ is the newest kernel plus nomodeset.
 `lcos-bootmenu install` records grub-pc/install_devices when that
 debconf answer is empty and /boot/grub/i386-pc/core.img exists, so a
 later non-interactive grub-pc upgrade does not stop apt (LCOS #212).
-lcos-base 1.1.0-6 does the same on an already-installed BIOS machine.
+lcos-base 1.1.0-7 does the same on an already-installed BIOS machine.
 The Updates tool change for #212 lives in lcos-updates, not in this
 repository.
 
