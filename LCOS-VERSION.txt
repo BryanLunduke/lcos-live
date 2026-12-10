@@ -49,6 +49,18 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     UEFI install only. refind/install_to_esp is forced false. Secure Boot is
     unchanged (unsigned kernel, no shim/MOK). Seeded for the next bake
     (SEED-lcos-bootmenu-1.1.0-1.txt). Not baked. No apt publish.
+  2026-12-03: lcos-bootmenu 1.1.0-2 (amd64) and lcos-base 1.1.0-6.
+    Boot menu review fixes (ESP preseed, hidden-GRUB only after a verified
+    picker, remove/purge, refresh on GRUB updates, BIOS grub-pc device,
+    live menu labels, memtest86+, safe graphics). Beta only.
+    SEED-lcos-bootmenu-1.1.0-2.txt, SEED-lcos-base-1.1.0-6.txt.
+    Notes: docs/11-BETA-BOOT.md. Not baked. No apt publish.
+  2026-12-09: lcos-base 1.1.0-7 and lcos-bootmenu 1.1.0-3 (PR #25 merged up
+    with master). PR #25 had its own lcos-base 1.1.0-6 that clashed with
+    master's 1.1.0-6 (no codename in os-release VERSION); 1.1.0-7 carries
+    both. lcos-bootmenu 1.1.0-3 only raises Pre-Depends to lcos-base
+    (>= 1.1.0-7). SEED-lcos-base-1.1.0-7.txt, SEED-lcos-bootmenu-1.1.0-3.txt.
+    Not published.
   2026-11-22: lcos-desktop-config stays 1.1.0-2 (not published, so no bump).
     lcos-settings stays 1.1.0-1. NoDisplay overrides, same mechanism as the
     twelve already shipped, in packaging/src and the identical

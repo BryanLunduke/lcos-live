@@ -1,14 +1,26 @@
 #!/bin/sh
 set -e
-# Runs after binary_includes. Relabel every on-ISO boot menu + .disk/info to LCOS.
-# Do not touch kernel cmdline hostname=LCOS.
+# live-build runs binary hooks with cwd = binary/. Paths are relative to
+# the ISO root. A miss fails the bake: no 2>/dev/null and no || true.
+# Menu labels are set in config/bootloaders (LCOS Live, safe graphics,
+# failsafe). This hook still rewrites Debian/Devuan strings and
+# .disk/info, and refuses to ship a menu that still says "Live system"
+# or "Debian GNU/Linux".
 
-if grep -q '@LINUX_LIVE@' binary/boot/grub/grub.cfg 2>/dev/null; then
-	echo "ERROR: @LINUX_LIVE@ still in binary/boot/grub/grub.cfg (includes.binary overwrote the processed GRUB menu)" >&2
+if [ ! -f boot/grub/grub.cfg ]; then
+	echo "E: LCOS 0100: boot/grub/grub.cfg missing (cwd must be the ISO root)" >&2
+	exit 1
+fi
+if [ ! -f .disk/info ]; then
+	echo "E: LCOS 0100: .disk/info missing" >&2
+	exit 1
+fi
+if grep -q '@LINUX_LIVE@' boot/grub/grub.cfg; then
+	echo "E: LCOS 0100: @LINUX_LIVE@ still in boot/grub/grub.cfg" >&2
 	exit 1
 fi
 
-find binary -type f \( -name '*.cfg' -o -name 'theme.txt' -o -name 'info' \) 2>/dev/null | while read -r f
+find . -type f \( -name '*.cfg' -o -name 'theme.txt' -o -name 'info' \) | while read -r f
 do
 	sed -i \
 		-e 's/Debian GNU\/Linux/LCOS/g' \
@@ -17,14 +29,24 @@ do
 		-e 's/DEVUAN/LCOS/g' \
 		-e 's/Devuan/LCOS/g' \
 		-e 's/Debian Live/LCOS/g' \
-		-e 's/Live system/LCOS live/g' \
-		"$f" || true
+		-e 's/Live system/LCOS Live/g' \
+		"$f"
 done
 
-if [ -f binary/.disk/info ]; then
-	sed -i \
-		-e 's/Debian GNU\/Linux/LCOS/g' \
-		-e 's/Devuan GNU\/Linux/LCOS/g' \
-		-e 's/Devuan/LCOS/g' \
-		binary/.disk/info
+if grep -q 'Debian GNU' boot/grub/grub.cfg .disk/info; then
+	echo "E: LCOS 0100: Debian GNU still in grub.cfg or .disk/info" >&2
+	exit 1
 fi
+if grep -q 'Live system' boot/grub/grub.cfg; then
+	echo "E: LCOS 0100: Live system label still in boot/grub/grub.cfg" >&2
+	exit 1
+fi
+if grep -qE '^menuentry ".*\((amd64|i386)' boot/grub/grub.cfg; then
+	echo "E: LCOS 0100: live-build generated live entries in boot/grub/grub.cfg (placeholder in the template?)" >&2
+	exit 1
+fi
+if ! grep -q 'LCOS Live' boot/grub/grub.cfg; then
+	echo "E: LCOS 0100: LCOS Live entry missing from boot/grub/grub.cfg" >&2
+	exit 1
+fi
+echo "I: LCOS 0100: boot menu and .disk/info branded"

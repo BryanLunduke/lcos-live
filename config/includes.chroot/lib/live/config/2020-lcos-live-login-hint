@@ -30,7 +30,7 @@ Config ()
 	if [ -f /etc/issue ] && ! grep -q 'LCOS live session' /etc/issue; then
 		cat >> /etc/issue << EOF2
 LCOS live session: if the desktop did not start, log in as "${_USER}"
-with password "live", or reboot and choose "LCOS (safe graphics)".
+with password "live", or reboot and choose "LCOS Live (safe graphics)".
 
 EOF2
 	fi

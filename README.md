@@ -4,8 +4,10 @@
 > recipe, in development. Official 1.0.1 (`lcos-live-101-07`) is frozen on branch
 > **`lcos-1.0.1`** (hotfixes only; tag `lcos-1.0.1-release` on `b4d7bae`). Next
 > test bake: **`lcos-live-110-05.iso`**. Identity is **LCOS 1.1 Beta 1** from
-> `packaging/lcos-release.conf` (lcos-base 1.1.0-6; Beta channel keyring
-> lcos-archive-keyring 1.1.0-1 -> lcos-beta suite; `SEED-system-1.1.0-5-beta1.txt`).
+> `packaging/lcos-release.conf` (lcos-base 1.1.0-7; lcos-bootmenu 1.1.0-3;
+> Beta channel keyring lcos-archive-keyring 1.1.0-1 -> lcos-beta suite;
+> `SEED-system-1.1.0-5-beta1.txt`, `SEED-lcos-base-1.1.0-7.txt`,
+> `SEED-lcos-bootmenu-1.1.0-3.txt`). Boot menu notes: `docs/11-BETA-BOOT.md`.
 > lcos-base 1.1.0-4 kept the 1.1.0-3
 > firmware-mediatek pin and the libegl1 dependency, and ships the SingleDriver
 > snippet for XLibre 25.1.11-1+lcos3 (`SEED-system-1.1.0-4.txt`,
@@ -13,7 +15,7 @@
 > (LCOS #201; `SEED-system-1.1.0-2.txt`).
 > Current versions and seeds: `LCOS-VERSION.txt`, `config/packages.chroot/SHA256SUMS`
 > and the `config/packages.chroot/SEED-*.txt` notes (apps 1.1.0-1, system 1.1.0-1,
-> lcos-base 1.1.0-6, Command Center 1.1.0-6, lcos-desktop-config 1.1.0-6, lcos-desktop 1.1.0-1, XLibre 25.2.4-1+lcos1, LLK 7.3.8-lcos36).
+> lcos-base 1.1.0-7, lcos-bootmenu 1.1.0-3, Command Center 1.1.0-6, lcos-desktop-config 1.1.0-6, lcos-desktop 1.1.0-1, XLibre 25.2.4-1+lcos1, LLK 7.3.8-lcos36).
 > The 1.0.1, 1.0.0, 0.9.x and 0.8 notes below are kept for history.
 
 Lunduke Computer Operating System. Devuan Excalibur live ISO with XLibre,

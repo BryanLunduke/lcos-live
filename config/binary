@@ -16,7 +16,7 @@ LB_BOOTAPPEND_LIVE="boot=live components hostname=LCOS username=lcos user-passwo
 LB_BOOTAPPEND_INSTALL="file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install/preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg file=/cdrom/install//preseed.cfg"
 
 # Set boot parameters
-LB_BOOTAPPEND_LIVE_FAILSAFE="boot=live components hostname=LCOS username=lcos user-password=live memtest noapic noapm nodma nomce nolapic nomodeset nosmp nosplash vga=normal"
+LB_BOOTAPPEND_LIVE_FAILSAFE="boot=live components hostname=LCOS username=lcos user-password=live nomodeset nosplash"
 
 # Set BIOS bootloader
 LB_BOOTLOADER_BIOS="syslinux"
@@ -86,7 +86,7 @@ LB_ISO_VOLUME="LCOS 1.1 Beta 1"
 LB_JFFS2_ERASEBLOCK=""
 
 # Set memtest
-LB_MEMTEST="none"
+LB_MEMTEST="memtest86+"
 
 # Set loadlin
 LB_LOADLIN="true"
