@@ -41,6 +41,10 @@ if grep -q 'Live system' boot/grub/grub.cfg; then
 	echo "E: LCOS 0100: Live system label still in boot/grub/grub.cfg" >&2
 	exit 1
 fi
+if grep -qE '^menuentry ".*\((amd64|i386)' boot/grub/grub.cfg; then
+	echo "E: LCOS 0100: live-build generated live entries in boot/grub/grub.cfg (placeholder in the template?)" >&2
+	exit 1
+fi
 if ! grep -q 'LCOS Live' boot/grub/grub.cfg; then
 	echo "E: LCOS 0100: LCOS Live entry missing from boot/grub/grub.cfg" >&2
 	exit 1
