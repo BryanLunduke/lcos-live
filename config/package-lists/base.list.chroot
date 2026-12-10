@@ -54,3 +54,8 @@ less
 # drops it and breaks glamor. lcos-base Depends libegl1 as well.
 # Editor 2026-11-19, LCOS 1.1.0 (ported from the 1.0.2 hotfix).
 libegl1
+
+# gdisk (sgdisk) on the live ISO for GPT partitioning rescue work.
+# LCOS issue #213. The Devuan Minimal Live ISO already includes it.
+# Debian/Devuan excalibur gdisk 1.0.10-2.
+gdisk
