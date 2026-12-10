@@ -42,6 +42,8 @@ lunduke-paint
 # Lunduke Video (GTK 3 + libmpv, no Qt) replaces VLC as the video player.
 # lcos-desktop-config 1.1.0-4 makes it the video MIME default. Editor 2026-11-28.
 lunduke-video
+# Lunduke Video Editor (GTK 3 + FFmpeg libav*, no Qt, no libmpv). New in 1.1 Beta 1.
+lunduke-video-editor
 lunduke-edit
 lunduke-about
 lcos-appimage-thumbnailer

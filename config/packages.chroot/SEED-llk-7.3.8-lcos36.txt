@@ -1,0 +1,26 @@
+SEED LLK 7.3.8-lcos36 2026-12-09 CT (LCOS 1.1, testing only)
+GitHub BryanLunduke/lunduke-linux-kernel PR #33 (head 3af8f75c), squash-merged as master 48d3385c (same tree).
+Editor asked 2026-12-09 CT for the Linux 7.3.8 bump and approved the PR. No kernel tag.
+Debs built on the box from the committed config (Debian trixie, GCC 14.2.0-19, binutils 2.44,
+pahole 1.30; scripts/build-lunduke-kernel.sh, JOBS=5, about 16 minutes, exit 0).
+Upstream Linux 7.3.8 (released 2026-12-06; tarball sha256
+92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec, matches sha256sums.asc).
+No source patches. No Forced Rust. 1194 modules (lcos35: 1194; identical module file list).
+/boot/config-7.3.8-lunduke is byte-identical to configs/lunduke-7.3.8-lcos36.config.
+vmlinuz banner: 7.3.8-lunduke ... #lcos36.
+Why: Linux 7.3.8 stable update, 742 upstream fixes, including memory-safety fixes in KEYS (keyctl
+buffer overflows), Bluetooth, ext4 (xattr OOB memmove), smb (bad-signature rejection), ksmbd, BPF and
+mm, plus i915/amdgpu/nouveau and Realtek HDA hardware fixes.
+Config: lcos35 carried forward with make olddefconfig. listnewconfig empty; no =y/=m option changed.
+PHY_GOOGLE_USB (off) left the x86 tree (now depends on ARCH_GOOGLE). Other differences are toolchain
+probe lines only, plus OPENSSL_SUPPORTS_ML_DSA=y (host probe; MODULE_SIG is off).
+New kernel release 7.3.8-lunduke (was 7.3.7-lunduke): new package names; kernel-lunduke.list.chroot
+  and KVER in config/hooks/live/0095-lunduke-initramfs.hook.chroot updated to match.
+Seeded image + headers + meta (same set as lcos35); linux-libc-dev intentionally NOT seeded.
+Replaced LLK 7.3.7-lcos35 (git rm; the lcos35 SEED note stays for history).
+Tested: QEMU q35 TCG only (no KVM) with a busybox initramfs; booted and printed uname -r
+7.3.8-lunduke, #lcos36, then powered off cleanly.
+NOT tested: real hardware, lcos35 to lcos36 upgrade, ISO bake, no apt publish.
+1279c750d8da19e88498e832fd8e77db6ff4fb3b2db8c31005cd1264a69a8c2e  linux-image-7.3.8-lunduke_7.3.8-lcos36_amd64.deb
+19942165fa9600418f3fe6536847f9507efe7672d0cb1e9d99edf05065edbcb3  linux-headers-7.3.8-lunduke_7.3.8-lcos36_amd64.deb
+4f835e09e839532b80b48a1e782f56a86a7c06af2d577b119742543479c2d3cb  lunduke-linux-kernel_7.3.8-lcos36_all.deb

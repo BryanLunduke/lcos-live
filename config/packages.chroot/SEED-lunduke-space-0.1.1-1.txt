@@ -1,0 +1,23 @@
+SEED LCOS lunduke-space 0.1.1-1 2026-12-09
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-space 0.1.0-2 (removed from this directory; git history has it;
+SEED-lunduke-space-0.1.0-1.txt and SEED-lunduke-space-0.1.0-2.txt are kept as
+the record of those builds).
+
+lunduke-space 0.1.1-1 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/LundukeSpace main
+  556b6492bc389281c7857dde9d3dcea9bd63a53d (squash-merge of PR #8,
+  "Release 0.1.1: version from changelog"). Upstream version 0.1.1, package
+  0.1.1-1; the version now comes from debian/changelog, and build-deb.sh
+  checks meson.build and the AppStream metainfo against it.
+  Same game code as the 0.1.0-2 seed (main 3947c69, the December fixes from
+  PR #7, including the Wine exit-hang fix); only the version and packaging
+  changed. 0.1.1-1 sorts above 0.1.0-2 (dpkg --compare-versions).
+  SDL3 is not installed on the box, so libsdl3-dev/libsdl3-0 3.2.10+ds-1 and
+  their deps were unpacked from trixie into a private prefix, and a local
+  dpkg-shlibdeps wrapper supplied the LCOS image's shlibs line for libsdl3-0.
+  Meson tests: 22/22 OK (headless smoke and ui_test).
+  Depends: libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgcc-s1 (>= 3.0),
+  libsdl3-0 (>= 3.2.0), libstdc++6 (>= 13.1); identical to 0.1.0-2.
+  Size: 230016 bytes; see SHA256SUMS.

@@ -433,3 +433,26 @@ seed. Image name stays `lcos-live-110-05`.
 | xserver-xlibre-input-all | 1:25.2.4~rc2-1+lcos1 | 758e5a77d0bed18ca6db19d8413cd9bcaa849a58a10bb5c6bf2a76a2e65fd68b |
 | xserver-xlibre-video-all | 1:25.2.4~rc2-1+lcos1 | ea504b0fc60a09d5f978e82c3efebafb68302ecac5743203e96ef117cd8c6891 |
 | xserver-xlibre | 1:25.2.4~rc2-1+lcos1 | f3930941553b03304c92d3a35afe21d294077ac5a693647f3053cb5e909c48a9 |
+
+## Update: 25.2.4-1+lcos1 (2026-12-09, America/Chicago), final release
+
+Built from **xlibre-xserver-25.2.4** (`2c8d442e113324e03f849ed8bc466157fe70aac2`), the
+25.2.4 final tag. It replaces the 25.2.4~rc2-1+lcos1 test build. From rc2 to final there
+are three commits: the VT is left on termination only under libseat
+(`hw/xfree86/common/xf86Events.c`), modesetting no longer blocks on an already-drained DRM fd
+(`modesetting/vblank.c`), and the version bump. No SDK header changed, so the ABI is unchanged
+(input 26.0, video 28.0, extension 11.0, module dir `xlibre-25`) and the +lcos1 drivers stay.
+The meson command is the same as for +lcos2, run in a fresh build chroot. `meson test` passed 11/11.
+Packaging uses `packaging/xlibre/package-25.2.4.sh`. The file lists and Depends match rc2.
+A TCG smoke test of 110-06 with these debs reached the XFCE desktop on modesetting with SingleDriver on.
+Details are in `config/packages.chroot/SEED-xlibre-25.2.4-1+lcos1.txt`.
+
+| Package | Version | SHA256 |
+|---|---|---|
+| xlibre-x11-common | 1:25.2.4-1+lcos1 | 1c828c0dbfe7e6ac9c0ec7377888ab1edb25aae44fbc6408fe59156a09e037d8 |
+| xlibre | 1:25.2.4-1+lcos1 | c99f1142876f97bebad33b36b65dc03e86813c9b95629803d0e795ec63d19f65 |
+| xserver-xlibre-common | 2:25.2.4-1+lcos1 | 4825377723fd6134c146b6e2b05ae8e87dbca1524462ec4e31316076cf1ec963 |
+| xserver-xlibre-core | 2:25.2.4-1+lcos1 | c45ee79f612e7fcffc76050cb4f9f73d8d291497dc17051d342aaa661d3bab67 |
+| xserver-xlibre-input-all | 1:25.2.4-1+lcos1 | 0f3df57a345a9e1d7052566e0cb79bb4d46c0c0cbebe7f0584004f81d6cfb255 |
+| xserver-xlibre-video-all | 1:25.2.4-1+lcos1 | 0b997ee7561933b120180e4e3b071d6c363f76b25a81a4db9dae7b48195f08ec |
+| xserver-xlibre | 1:25.2.4-1+lcos1 | b3796ac3b3fd4365bc7622b8e3f61b95045356f35b23780974b0b5c94237d28f |
