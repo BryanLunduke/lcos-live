@@ -1,16 +1,16 @@
 # Lunduke's Linux Kernel
 
-## Current (LCOS 1.1, updated 2026-12-09 America/Chicago)
+## Current (LCOS 1.1, updated 2026-12-12 America/Chicago)
 
 Lunduke's Linux Kernel (LLK) is the default and only ISO kernel (since LCOS 0.7).
 
 | Item | Value |
 |------|-------|
-| Version | `7.3.8-lcos36` (Linux 7.3.8) |
+| Version | `7.3.8-lcos37` (Linux 7.3.8, RIPEMD-160 as a module) |
 | Kernel release | `7.3.8-lunduke` |
-| Source | `BryanLunduke/lunduke-linux-kernel` master `48d3385c` (PR #33) |
-| Seeded debs | `linux-image-7.3.8-lunduke`, `linux-headers-7.3.8-lunduke`, `lunduke-linux-kernel` (all `7.3.8-lcos36`) |
-| Seed note | `config/packages.chroot/SEED-llk-7.3.8-lcos36.txt` |
+| Source | `BryanLunduke/lunduke-linux-kernel` master `417de402` (PR #34) |
+| Seeded debs | `linux-image-7.3.8-lunduke`, `linux-headers-7.3.8-lunduke`, `lunduke-linux-kernel` (all `7.3.8-lcos37`) |
+| Seed note | `config/packages.chroot/SEED-llk-7.3.8-lcos37.txt` |
 | Package list | `config/package-lists/kernel-lunduke.list.chroot` |
 | Initramfs hook | `config/hooks/live/0095-lunduke-initramfs.hook.chroot` (`KVER="7.3.8-lunduke"`) |
 | Bake helper | `helpers/binary_linux-image` (see `helpers/README-LLK-BAKE.md`) |
