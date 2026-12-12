@@ -1,0 +1,32 @@
+SEED LCOS lcos-software-center (LCOS Software Center) 1.1.0-3 2026-12-12
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+New package; first seed. Not in the 1.0.x apt repo, so 1.0.x users never see it.
+
+lcos-software-center 1.1.0-3 amd64
+  Built on the box (dpkg-buildpackage -us -uc -b, clean environment, Debian
+  trixie, g++ 14.2.0) from BryanLunduke/LCOSSoftwareCenter master
+  d3a23f5c553ed241bc52c02ee030a3400a9e9495 (merge of PR #4, "Fix the 1.1.0
+  code review and release 1.1.0-3", merged by the editor 2026-12-12 1:25 PM
+  CT). PR #4 head 056a7adc has the same tree. Nothing is tagged.
+  Note: f4dd9816 (squash-merge of PR #3, the app icon) is 1.1.0-2; 1.1.0-3
+  is the PR #4 review-fix release on top of it.
+  App ID org.lunduke.LcosSoftwareCenter. Includes the app icon from PR #3
+  (concept T: brick-red software box with a navy floppy), installed as
+  hicolor PNGs at 16, 22, 24, 32, 48, 64, 128, 256 and 512 px.
+  Also added lcos-software-center to config/package-lists/apps.list.chroot,
+  the same way the first Lunduke Video Editor seed did.
+  Meson tests: 2 OK (catalog, safety), 1 skipped (gui: no display), 0 failed.
+  Depends: libatkmm-1.6-1v5 (>= 2.28.4), libc6 (>= 2.38),
+  libcairomm-1.0-1v5 (>= 1.14.5), libgcc-s1 (>= 3.0),
+  libglib2.0-0t64 (>= 2.26.0), libglibmm-2.4-1t64 (>= 2.66.8),
+  libgtkmm-3.0-1t64 (>= 3.24.10), libpangomm-1.4-1v5 (>= 2.46.4),
+  libsigc++-2.0-0v5 (>= 2.2.0), libstdc++6 (>= 12), pkexec, curl,
+  ca-certificates, gpgv. Recommends: mate-polkit (not installed; the image
+  already autostarts the xfce-polkit agent). All Depends are already
+  installed in the LCOS 1.1 image, so nothing new is pulled in except the
+  deb itself.
+  Menu: desktop file Categories=System;PackageManager; it lands in the
+  System menu. No menu config change needed.
+  No user-visible "Excalibur" in the desktop file, metainfo, polkit policy,
+  catalog, man page, changelog or binary strings.
+  Size: 298160 bytes; SHA256 b6492ca79d98e42753b8092a6a64318688da6f06d1f8082b0eea85ba1fe0b4a0; see SHA256SUMS.
