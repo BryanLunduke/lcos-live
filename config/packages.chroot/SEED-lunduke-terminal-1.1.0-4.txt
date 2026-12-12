@@ -1,0 +1,24 @@
+SEED LCOS lunduke-terminal 1.1.0-4 2026-12-12
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-terminal 1.1.0-3.
+
+lunduke-terminal 1.1.0-4 amd64
+  Built on the box (Debian trixie) with plain dpkg-buildpackage -b -us -uc
+  (full test suite, no nocheck) from BryanLunduke/Lunduke-Term master
+  d56badbd43e4c528d07fcd4d3a8c5bb8ca6f103c (squash-merge of PR #21,
+  "Lunduke Terminal 1.1"). The PR head
+  2c9863a7e5590d929f4bf63402dad210e872a5c8 has an identical tree
+  (git diff 2c9863a7 d56badbd is empty).
+  One terminal per window (tabs removed), a menubar and a richer
+  right-click menu, CRT warm-up and power-off, an effects intensity
+  setting, monitor presets (IBM 5151, IBM 5153 CGA, DEC VT220,
+  Commodore 1702, Apple ][), -e "cmd args" as one string, the
+  xfce4-terminal/gnome-terminal options (--tab opens a window, --window,
+  --geometry, --maximize, --fullscreen, -H/--hold, --command=, --zoom,
+  --class, --role, --disable-server, --) and drag and drop.
+  Meson tests: 27/27 OK in the package build.
+  The earlier PR-head box build had SHA256
+  3a886fcc49b7331bcff1841fdd96fdf45bc209eb007635c55c7dd65255a9c0f3
+  (builds are not bit-reproducible).
+
+df9d34f1d6c608c400838d66eef84703409d104c1653393303eef7f261e58988  lunduke-terminal_1.1.0-4_amd64.deb

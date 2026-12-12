@@ -245,6 +245,14 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     kernel release 7.3.8-lunduke, so package names, package list and 0095 hook KVER are unchanged. Image
     + headers + meta seeded (no linux-libc-dev). Box-built (Debian GCC 14.2.0-19). Not boot-tested.
     See SEED-llk-7.3.8-lcos37.txt. Not baked. No apt publish.
+  2026-12-12 (editor): Lunduke Terminal 1.1.0-4 from Lunduke-Term master
+    d56badbd (squash-merge of PR #21, head 2c9863a7; identical tree) replaces
+    1.1.0-3. One terminal per window (tabs removed), menubar and richer
+    right-click menu, CRT warm-up/power-off, effects intensity, monitor
+    presets, -e "cmd args", xfce4-terminal/gnome-terminal options, drag and
+    drop. Box-built with plain dpkg-buildpackage; tests 27/27. No lcos-live
+    config passes --tab or relies on tabs. Image name unchanged. See
+    SEED-lunduke-terminal-1.1.0-4.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
