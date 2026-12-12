@@ -1,0 +1,25 @@
+SEED LCOS lunduke-video (Lunduke Video Player) 1.1.0-14 2026-12-12
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-video 1.1.0-12 (removed from this directory; git history has it;
+SEED-lunduke-video-1.1.0-12.txt is kept as the record of that build).
+lunduke-video 1.1.0-13 (user-visible rename to "Lunduke Video Player", PR #11)
+was never seeded, so this seed also brings in that rename.
+
+lunduke-video 1.1.0-14 amd64
+  Built on the box (dpkg-buildpackage -us -uc -b -d, clean environment) from
+  BryanLunduke/LundukeVideo master
+  78c43be932c9016384fe9572db7690ddc0fdb598 (squash-merge of PR #12,
+  "New teal retro TV app icon for Lunduke Video Player (1.1.0-14)", branch
+  head a85d1bda2033e73a12634555517b3e6c51a59b0d; identical tree). No v1.1.0-14 tag.
+  New application icon, concept C: a teal retro TV set with rabbit-ear
+  antennas and a white play triangle, so the player is easy to tell apart
+  from Lunduke Video Editor in the menu. Shipped as hicolor PNGs at 16, 24,
+  32, 48, 64, 128 and 256 px, with hand-tuned 16/24/32 px drawings. The old
+  scalable SVG is no longer installed. Also includes 1.1.0-13, the
+  user-visible rename from "Lunduke Video" to "Lunduke Video Player".
+  libmpv-dev is not installed on the build host: used the private libmpv
+  0.40.0 copy and its missing dependencies under /workspace/lvp-rename/tools.
+  Meson tests: 12/12 OK.
+  Depends: libmpv2 (>= 0.40.0), gtkmm 3, libepoxy0, librsvg2-common,
+  desktop-file-utils, gtk-update-icon-cache. No Qt.
+  Size: 163392 bytes; SHA256 0eb0629e12000c1178bc860c8d45ccd1969686c460f1da44a35dfc1527b41668; see SHA256SUMS.
