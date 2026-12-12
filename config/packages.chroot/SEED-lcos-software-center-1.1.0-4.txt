@@ -1,0 +1,36 @@
+SEED LCOS lcos-software-center (LCOS Software Center) 1.1.0-4 2026-12-12
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+New package; first seed. Not in the 1.0.x apt repo, so 1.0.x users never see it.
+Replaces the 1.1.0-3 deb seeded earlier on this branch (never merged or baked).
+
+lcos-software-center 1.1.0-4 amd64
+  Built on the box (dpkg-buildpackage -us -uc -b, clean environment, Debian
+  trixie, g++ 14.2.0) from BryanLunduke/LCOSSoftwareCenter PR #5 head
+  379f6fb55ee5925d0667f8b2fbd053f37b5f4f3f (branch recommends-xfce-polkit),
+  unmerged at seed time. PR #5 is master
+  d3a23f5c553ed241bc52c02ee030a3400a9e9495 (merge of PR #4, the 1.1.0
+  review fixes, 1.1.0-3) plus the Recommends change. Nothing is tagged.
+  Change from 1.1.0-3: Recommends mate-polkit becomes
+  "xfce-polkit | polkit-1-auth-agent". LCOS ships xfce-polkit 0.3
+  (Provides: polkit-1-auth-agent), autostarted from
+  /etc/xdg/autostart/xfce-polkit.desktop. No code changes.
+  App ID org.lunduke.LcosSoftwareCenter. Includes the app icon from PR #3
+  (concept T: brick-red software box with a navy floppy), installed as
+  hicolor PNGs at 16, 22, 24, 32, 48, 64, 128, 256 and 512 px.
+  Also added lcos-software-center to config/package-lists/apps.list.chroot,
+  the same way the first Lunduke Video Editor seed did.
+  Meson tests: 2 OK (catalog, safety), 1 skipped (gui: no display), 0 failed.
+  Depends: libatkmm-1.6-1v5 (>= 2.28.4), libc6 (>= 2.38),
+  libcairomm-1.0-1v5 (>= 1.14.5), libgcc-s1 (>= 3.0),
+  libglib2.0-0t64 (>= 2.26.0), libglibmm-2.4-1t64 (>= 2.66.8),
+  libgtkmm-3.0-1t64 (>= 3.24.10), libpangomm-1.4-1v5 (>= 2.46.4),
+  libsigc++-2.0-0v5 (>= 2.2.0), libstdc++6 (>= 12), pkexec, curl,
+  ca-certificates, gpgv. Recommends: xfce-polkit | polkit-1-auth-agent
+  (satisfied by the installed xfce-polkit). All Depends are already
+  installed in the LCOS 1.1 image, so nothing new is pulled in except the
+  deb itself.
+  Menu: desktop file Categories=System;PackageManager; it lands in the
+  System menu. No menu config change needed.
+  No user-visible "Excalibur" in the desktop file, metainfo, polkit policy,
+  catalog, man page, changelog or binary strings.
+  Size: 298120 bytes; SHA256 3efa992ad011815b63acfb136337363d1b27273328cf5bc91dd5f894e52b8731; see SHA256SUMS.
