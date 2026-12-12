@@ -1,0 +1,20 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-8 2026-12-12
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-7 (removed from this directory; git history has it).
+
+lcos-settings 1.1.0-8 amd64
+  Built on the box (dpkg-buildpackage -b, Debian trixie) from
+  BryanLunduke/lcos-settings master
+  c8312d63eec2612087634a780d43da7da8d2ac25 (squash-merge of PR #24,
+  "Dark style: Clearlooks-Phenix recolor with steel grey, switch fix and
+  borders restore fix (1.1.0-8)", branch head
+  8c53394e3b5dc0f7e4edf276b293c4ba6fa4c894; identical tree). No v1.1.0-8 tag.
+  Dark style "LCOS Clearlooks Dark" is a dark recolor of Clearlooks-Phenix
+  with steel grey (#7d8a96) highlights and title bars, the Command Center
+  Dark style switch uses steel grey in dark mode, and turning Dark style
+  off restores the LCOS borders (Clearlooks) and style (Clearlooks-Phenix)
+  even after Command Center is restarted while Dark style is on.
+  The dark theme ships inside lcos-settings. The LCOS defaults stay
+  Clearlooks-Phenix (GTK) and Clearlooks (xfwm4), so lcos-desktop-config
+  and the xsettings/xfwm4 defaults are unchanged.
+  Size: 1474128 bytes; SHA256 6f1e481f779310afad6060d145f9fb7a16a050714f9b2dc33c100f3e0b69f53e; see SHA256SUMS.
