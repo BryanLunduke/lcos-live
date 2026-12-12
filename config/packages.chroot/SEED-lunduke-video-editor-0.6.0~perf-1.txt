@@ -1,0 +1,35 @@
+SEED LCOS lunduke-video-editor (Lunduke Video Editor) 0.6.0~perf-1 2026-12-12
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-video-editor 0.5.0~fix-1 (removed from this directory; git
+history has it; SEED-lunduke-video-editor-0.5.0~fix-1.txt is kept as the record
+of that build). Not in the 1.0.x apt repo, so 1.0.x users never see it.
+
+lunduke-video-editor 0.6.0~perf-1 amd64
+  Seeded as-is, not rebuilt: the existing box build
+  /workspace/lunduke-video-editor/opt-round1/lunduke-video-editor_0.6.0~perf-1_amd64.deb
+  from 2026-12-11 (packaging/build-deb.sh, Debian trixie, g++ 14.2.0-19),
+  made for PR #8 from its head a94e3568ed15fc58638bb13bcc655727b6a0767f.
+  BryanLunduke/LundukeVideoEditor master
+  0a25897169ac00f1d89ed78ea0d844798c09951a (squash-merge of PR #8,
+  "Performance round 1: top 15 optimizations") has an identical tree.
+  Nothing is tagged.
+  Includes 0.5.0~fix-2 (PR #7): new app icon, the timeline (clips on tracks,
+  ruler, neon-green playhead in a steel bezel). Installed as hicolor PNGs
+  org.lunduke.LundukeVideoEditor at 16, 24, 32, 48, 64, 128 and 256 px; the
+  placeholder scalable SVG is gone. The window icon loads from the 128 px PNG.
+  Includes 0.6.0~perf-1 (PR #8), performance round 1: keyframe-only
+  thumbnails shown before proxies, faster backward stepping and scrubbing
+  (recent-frame cache), a keyframe-first picture while the playhead is
+  dragged, draft decoding at Half/Quarter preview, export render workers,
+  and low-priority background analysis. New export preset
+  "Fast (hardware) 1080p" (VA-API or NVENC H.264, else x264): untested on a
+  real GPU.
+  Meson tests (perf round build): 48 OK, 1 skipped (interchange_otio), 0 failed.
+  Depends: identical to 0.5.0~fix-1. libavcodec61, libavdevice61,
+  libavfilter10, libavformat61, libavutil59, libswresample5, libswscale8
+  (all >= 7:7.1.6), gtkmm 3, libepoxy0, libcairo2, libpango, librsvg2-common,
+  desktop-file-utils, gtk-update-icon-cache, shared-mime-info. No libmpv, no Qt.
+  No new dependency: the binary links the same libraries as 0.5.0~fix-1, and
+  the hardware encoders are opened through libavcodec/libavutil at run time
+  and fall back to x264 when no GPU encoder opens.
+  Size: 1064464 bytes; SHA256 011d4ae6861d9314526bc55f162ef8ec8294ebb2ab5887f73a04425f21aa4022; see SHA256SUMS.
