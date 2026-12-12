@@ -1,7 +1,8 @@
 # Lunduke Linux Kernel: default ISO kernel for 0.9.5.
-# Seeded 7.3.8-lcos36 on 2026-12-09 CT for LCOS 1.1 (lunduke-linux-kernel
-# master 48d3385c, PR #33); see config/packages.chroot/SEED-llk-7.3.8-lcos36.txt.
-# Replaced 7.3.7-lcos35 (SEED-llk-7.3.7-lcos35.txt kept for history).
+# Seeded 7.3.8-lcos37 on 2026-12-12 CT for LCOS 1.1 (lunduke-linux-kernel
+# master 417de402, PR #34); see config/packages.chroot/SEED-llk-7.3.8-lcos37.txt.
+# Replaced 7.3.8-lcos36 (SEED-llk-7.3.8-lcos36.txt kept for history).
+# lcos37 keeps the lcos36 kernel release (7.3.8-lunduke), so the package names are unchanged.
 # lcos36 is a new kernel release (7.3.8-lunduke), so the image/headers
 # package names changed again (lcos35 used 7.3.7-lunduke; lcos34 used 7.3.6-lunduke; lcos30-lcos33 used 7.2.15-lunduke). Keep this list, the KVER in
 # config/hooks/live/0095-lunduke-initramfs.hook.chroot and the seeded debs in step.
@@ -23,6 +24,7 @@
 # lcos34: Linux 7.3.6 (lcos33 carried forward) + 7.3 picks: RTL8922DE, AW88399, SOF ACP7X, AMD SFH tablet mode, Yoga Book 9 dock, AMD PMF util, MSI Claw, HyperX, SteelSeries, LeapRAID, NXP IW61x, Morse Micro HaLow; 1153 modules.
 # lcos35: Linux 7.3.7 (GeForce MX110-MX250 nouveau boot-hang revert, CS4208 quirk revert, legacy VGA text, Fermi CE fixes) + F2FS (#162), AMD SPI + CS35L41 SPI speaker amps, HID_UCLOGIC (Huion/XP-Pen), ChromeOS EC (Framework/Chromebook), Senary HDA codec, NVIDIA WMI EC backlight, Silead touchscreens, CAN; 1194 modules.
 # lcos36: Linux 7.3.8 stable update (742 upstream fixes); lcos35 config carried forward with olddefconfig, no option changes; 1194 modules.
+# lcos37: lcos36 + CONFIG_CRYPTO_RMD160=m (RIPEMD-160, LCOS#217 VeraCrypt/TrueCrypt); 1195 modules.
 linux-image-7.3.8-lunduke
 linux-headers-7.3.8-lunduke
 lunduke-linux-kernel

@@ -1,0 +1,22 @@
+SEED LLK 7.3.8-lcos37 2026-12-12 CT (LCOS 1.1, testing only)
+GitHub BryanLunduke/lunduke-linux-kernel PR #34 (head 82a41cab), squash-merged as master 417de402.
+Editor asked 2026-12-12 CT for the RIPEMD-160 kernel change (LCOS#217) and merged the PR. No kernel tag.
+Debs built on the box from the committed config (Debian trixie, GCC 14.2.0-19, binutils 2.44,
+pahole 1.30; scripts/build-lunduke-kernel.sh, JOBS=5, about 18 minutes, exit 0).
+Upstream Linux 7.3.8, the same tarball as lcos36 (sha256
+92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec, matches sha256sums.asc).
+No source patches. No Forced Rust. 1195 modules (lcos36: 1194; the only addition is crypto/rmd160.ko).
+/boot/config-7.3.8-lunduke is byte-identical to configs/lunduke-7.3.8-lcos37.config.
+Why: LCOS#217, VeraCrypt and TrueCrypt containers that use the RIPEMD-160 hash fail to open through
+tcplay and cryptsetup tcrypt because the kernel did not build RIPEMD-160.
+Config: lcos36 plus CONFIG_CRYPTO_RMD160=m (was not set); make olddefconfig kept it and changed
+nothing else. One-line delta, docs/config-lcos36-to-lcos37.diff in lunduke-linux-kernel.
+Same kernel release 7.3.8-lunduke as lcos36, so package names, kernel-lunduke.list.chroot entries
+  and KVER in config/hooks/live/0095-lunduke-initramfs.hook.chroot are unchanged.
+Seeded image + headers + meta (same set as lcos36); linux-libc-dev intentionally NOT seeded.
+Replaced LLK 7.3.8-lcos36 (git rm; the lcos36 SEED note stays for history).
+rmd160.ko is in the image deb and modules.dep.
+NOT tested: boot, an actual VeraCrypt/TrueCrypt container, real hardware, ISO bake, no apt publish.
+049861ce899d49103e3eda074dae1e0d0fc4caf4e70b1d3b13d6fac85609fd2c  linux-image-7.3.8-lunduke_7.3.8-lcos37_amd64.deb
+79d1696dd52665ca81eacd314fa14157e92bba4ba4e4fb2a6fb0bb38f1fab7f1  linux-headers-7.3.8-lunduke_7.3.8-lcos37_amd64.deb
+e46470ff8ad995ea8c51b0bacfd8b9775e381d980fc402e888134d0181b97676  lunduke-linux-kernel_7.3.8-lcos37_all.deb
