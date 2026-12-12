@@ -61,6 +61,10 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     both. lcos-bootmenu 1.1.0-3 only raises Pre-Depends to lcos-base
     (>= 1.1.0-7). SEED-lcos-base-1.1.0-7.txt, SEED-lcos-bootmenu-1.1.0-3.txt.
     Not published.
+  2026-12-12: lcos-bootmenu 1.1.0-4. Installed GRUB theme: the console
+    window GRUB shows while an entry loads the kernel and initrd is full
+    screen instead of a black box over the themed menu. Same change as the
+    live ISO theme. SEED-lcos-bootmenu-1.1.0-4.txt. Not published.
   2026-11-22: lcos-desktop-config stays 1.1.0-2 (not published, so no bump).
     lcos-settings stays 1.1.0-1. NoDisplay overrides, same mechanism as the
     twelve already shipped, in packaging/src and the identical

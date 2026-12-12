@@ -12,8 +12,10 @@ themed menu appears and then the firmware rejects the kernel. That error
 looks like a bad download. It is not.
 
 Turn Secure Boot off in the firmware setup, then boot the disk again.
-The UEFI live menu prints this when shim sets `secure_boot=1`, and points
-at the LCOS download page. Do not enroll a MOK.
+The UEFI live menu prints this when GRUB reports `lockdown=y` (shim with
+Secure Boot on), and points at the LCOS download page. GRUB 2.12 has no
+`secure_boot` variable, and its script language has no `&&`; use `-a`.
+Do not enroll a MOK.
 
 ## Installer: Encrypt on a slow machine (Beta known issue)
 

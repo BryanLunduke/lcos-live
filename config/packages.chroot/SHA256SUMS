@@ -2,7 +2,7 @@ d58a00a54522982318dd515fd8b864c0001c8ee01d0a9c6ffe519b7975d135ec  firmware-sof-s
 61fefa8a1a5818524fcbf4ddbc5bae834ca689d3461e21bb464d05c760d30072  lcos-appimage-thumbnailer_0.9.4-1_all.deb
 ecbb74c2856df298110f4670a22fbc6150f5b6311e8007f3e6b6f51c998b2453  lcos-archive-keyring_1.1.0-1_all.deb
 0494d00341d0dce9c49c393cf572f35eb86ea8b8ea033cd7631d7f1b5e3602db  lcos-base_1.1.0-7_all.deb
-bf4c5e4efdad7e6cbff271e013c536c5ca30c6a017978aeed38ddb79c6544433  lcos-bootmenu_1.1.0-3_amd64.deb
+48ed2d8654f52910bf009a3a58601fdd1922c7dc6588bb5499bd1ba6d41ae879  lcos-bootmenu_1.1.0-4_amd64.deb
 a3402ca3a52af36e354629fb3d4a0d7a97b50387afb93936b3918452fecdac02  lcos-branding_1.1.0-1_all.deb
 7abfd19596a89eecaa8f2ffb30661a9ed4a197918d0993ec7262f40db7085ef1  lcos-desktop-config_1.1.0-6_all.deb
 3fdeaeaec141b57d4d39c663753434cabac73ebbf6a130d4ee9acc417ed87d4f  lcos-desktop_1.1.0-1_all.deb
@@ -19,6 +19,7 @@ e43cc7e8520c6a68d0f064d96c66a12ae4ed1f9cac474d10d16094c19397003b  lunduke-edit_1
 c6089a7597826fbdc767bdf62e5b792ccc74c8178a322abaa9cadc3a5ccab716  lunduke-paint_1.1.0-2_amd64.deb
 647bd5ffa15da09132ca8f033a09b5de0a8c3569a9378a1936a30e28e9b13b19  lunduke-space_0.1.1-1_amd64.deb
 6baa027b0ea5f098b000c9377f7c69aec70354a16cfd1a037b2a96b58f6bdf45  lunduke-terminal_1.1.0-3_amd64.deb
+3dbd1f142db3bde33c41c32e6af4d34e19a7c64e659520d7bd97bd64cdd3e99f  lunduke-video-editor_0.5.0~fix-1_amd64.deb
 9a67315923aac814b64e2fbc71bc10ae94ce4b031cfa88f88d92ab134ddaff4c  lunduke-video_1.1.0-12_amd64.deb
 1c828c0dbfe7e6ac9c0ec7377888ab1edb25aae44fbc6408fe59156a09e037d8  xlibre-x11-common_25.2.4-1+lcos1_all.deb
 c99f1142876f97bebad33b36b65dc03e86813c9b95629803d0e795ec63d19f65  xlibre_25.2.4-1+lcos1_amd64.deb
@@ -34,4 +35,3 @@ b9d8acb02f60f8c9dcd74d6adcf7d27558b5e29ba53cbbb8e7eab8473ebd027d  xserver-xlibre
 6edf0cfd6c242759592e23b8bd74594fd320e12aa31c2f5f45fb09823a1c08e9  xserver-xlibre-video-vesa_25.0.0-1+lcos1_amd64.deb
 a5a920a8ad076458e06e5d5b7304e64856477e4a0d2fa75f1830c0d129ca6011  xserver-xlibre-video-vmware_25.0.0-2+lcos1_amd64.deb
 b3796ac3b3fd4365bc7622b8e3f61b95045356f35b23780974b0b5c94237d28f  xserver-xlibre_25.2.4-1+lcos1_amd64.deb
-3dbd1f142db3bde33c41c32e6af4d34e19a7c64e659520d7bd97bd64cdd3e99f  lunduke-video-editor_0.5.0~fix-1_amd64.deb
