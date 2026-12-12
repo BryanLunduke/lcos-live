@@ -13,6 +13,15 @@ title-font: "DejaVu Sans Regular 16"
 title-text: ""
 message-font: "DejaVu Sans Regular 16"
 terminal-font: "DejaVu Sans Regular 16"
+# GRUB switches to its console window when a menu entry starts, to show
+# what the entry prints while it loads the kernel and initrd. By default that
+# is a black box over the middle of the themed screen. Make it the whole
+# screen so it reads as a plain boot message (grub.cfg echoes one).
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
 
 + image {
         left = 50%-100
