@@ -1,0 +1,15 @@
+SEED LCOS lcos-bootmenu 1.1.0-4 2026-12-12 (built by packaging/build-110-system-debs.sh --seed --only lcos-bootmenu)
+Testing only. Unsigned; editor signs the archive. No apt publish, no GitHub release.
+lcos-beta only. Replaces lcos-bootmenu 1.1.0-3.
+
+Only change from 1.1.0-3: the installed GRUB theme
+(/usr/share/grub/themes/lcos/theme.txt) makes GRUB's console window full
+screen. When a menu entry starts, GRUB switched to its default black box
+over the middle of the themed screen while it loaded the kernel and
+initrd. grub-mkconfig entries already echo "Loading Linux ...", so the
+full-screen console shows that. Same change as the live ISO theme.
+Scripts, rEFInd and dependencies are unchanged.
+
+Size: 288196 bytes.
+
+48ed2d8654f52910bf009a3a58601fdd1922c7dc6588bb5499bd1ba6d41ae879  lcos-bootmenu_1.1.0-4_amd64.deb
