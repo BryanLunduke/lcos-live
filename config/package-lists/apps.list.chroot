@@ -34,7 +34,10 @@ lunduke-city-2
 gnumeric
 abiword
 nano
-galculator
+# Lunduke Calculator (GTK 3 gtkmm) replaces galculator in 1.1. Editor 2026-12-15.
+# Seeded deb in config/packages.chroot, see SEED-lunduke-calculator-1.1.0-1.txt.
+# Systems upgraded from 1.0.x keep galculator installed (no Conflicts/Replaces).
+lunduke-calculator
 frotz
 aisleriot
 lunduke-space

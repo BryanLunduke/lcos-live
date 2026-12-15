@@ -1,0 +1,37 @@
+SEED LCOS lunduke-calculator 1.1.0-1 2026-12-15
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces galculator on new images (apps.list.chroot). galculator is not
+removed from systems upgraded from 1.0.x; there is no Conflicts or Replaces.
+
+lunduke-calculator 1.1.0-1 amd64
+  Box build (Debian trixie, dpkg-buildpackage -us -uc -b) of
+  BryanLunduke/LundukeCalculator PR #10 head
+  232c02bdcf92f3561e79ce27311e70f8a2e196d1 (branch
+  lcos-1.1-icon-appid-reset). Built from the PR head, not from master:
+  after PR #10 is squash-merged the deb is to be rebuilt from master and
+  checked for an identical SHA256, or reseeded. No tag.
+  Version reset: the app was 1.2.0-6; it is now 1.1.0-1 to match the other
+  LCOS 1.1 apps. dpkg sorts 1.1.0-1 below 1.2.0-6 (no 1.2.0-N build was
+  ever seeded here).
+  App ID org.lunduke.LundukeCalculator (was org.lunduke.Calculator); new
+  Pocket LCD icon in hicolor 16/22/24/32/48/64/128/256/512 + scalable.
+  Exact rational desktop calculator with a paper tape, units, dates and
+  percentages; Basic, Scientific and Programmer faceplates; .tape files
+  (text/x-lunduke-tape). Menu entry: Lunduke Calculator, Accessories.
+  Tests: engine, fuzz, self-test, ui-smoke, layout-adwaita,
+  layout-clearlooks 6/6 OK (Xvfb :306).
+  Depends: libatkmm-1.6-1v5 (>= 2.28.4), libc6 (>= 2.38),
+  libcairomm-1.0-1v5 (>= 1.14.5), libgcc-s1 (>= 3.0),
+  libglib2.0-0t64 (>= 2.28.0), libglibmm-2.4-1t64 (>= 2.66.8),
+  libgmp10 (>= 2:6.3.0+dfsg), libgtk-3-0t64 (>= 3.9.10),
+  libgtkmm-3.0-1t64 (>= 3.24.10), libmpfr6 (>= 3.1.3),
+  libpangomm-1.4-1v5 (>= 2.46.4), libsigc++-2.0-0v5 (>= 2.8.0),
+  libstdc++6 (>= 13.1). All resolve in the Devuan main mirror
+  used by the build: the 110-07 bake log fetched libgtkmm-3.0-1t64
+  3.24.10-1, libglibmm-2.4-1t64 2.66.8-1, libatkmm-1.6-1v5 2.28.4-1+b2,
+  libcairomm-1.0-1v5 1.14.5-2+b1, libpangomm-1.4-1v5 2.46.4-1+b2,
+  libsigc++-2.0-0v5 2.12.1-3, libmpfr6 4.2.2-1 and libgtk-3-0t64
+  3.24.49-3 from ftp.fau.de/devuan, and libgmp10 2:6.3.0+dfsg-3 is in the
+  base image. Build uses --apt-recommends false; these are Depends, so
+  they are pulled in.
+  Size: 410736 bytes; SHA256 c19de6761ee243d1893f0182e3c2ec94beb07282115a77d81e6c7616533ec1e0; see SHA256SUMS.

@@ -263,6 +263,16 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     1.1.0-4 stays seeded and listed in apps.list.chroot. Image name
     unchanged. See SEED-lcos-settings-1.1.0-12.txt. Not baked. No apt
     publish.
+  2026-12-15 (editor): Lunduke Calculator (BryanLunduke/LundukeCalculator)
+    1.1.0-1 replaces galculator on new images. Seeded from PR #10 head
+    232c02bd (not yet merged; rebuild from master and confirm identical
+    SHA256 after the squash-merge, or reseed). Version reset from 1.2.0-6 to
+    1.1.0-1 to match the other 1.1 apps; app ID org.lunduke.LundukeCalculator;
+    new Pocket LCD icon. apps.list.chroot lists lunduke-calculator instead
+    of galculator. Systems upgraded from 1.0.x keep galculator (no
+    Conflicts/Replaces, as with VLC). Software Center catalog change is in
+    LCOSSoftwareCenter. Image name unchanged. See
+    SEED-lunduke-calculator-1.1.0-1.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
