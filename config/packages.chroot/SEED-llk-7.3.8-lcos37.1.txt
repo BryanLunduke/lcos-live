@@ -1,0 +1,22 @@
+SEED LLK lunduke-linux-kernel metapackage 7.3.8-lcos37.1 2026-12-15 CT (LCOS 1.1, testing only)
+GitHub BryanLunduke/lunduke-linux-kernel PR #35 (head 7644baf6), squash-merged as master fc7da3fd (same tree).
+Editor asked 2026-12-15 CT to fix the kernel metapackage's headers line. No kernel tag.
+Metapackage only: the kernel was NOT rebuilt. linux-image-7.3.8-lunduke and
+linux-headers-7.3.8-lunduke stay 7.3.8-lcos37 (see SEED-llk-7.3.8-lcos37.txt, kept for history).
+Replaces the metapackage lunduke-linux-kernel 7.3.8-lcos37 (git rm).
+The lcos37 metapackage shipped with
+  Recommends: linux-headers-7.3.8-lunduke (= 7.3.8-lcos36)
+left over from lcos36. 7.3.8-lcos37.1 fixes it to
+  Recommends: linux-headers-7.3.8-lunduke (= 7.3.8-lcos37)
+Depends: linux-image-7.3.8-lunduke (= 7.3.8-lcos37) was already correct and is unchanged.
+Version 7.3.8-lcos37.1 sorts above 7.3.8-lcos37 and below a future 7.3.8-lcos38.
+scripts/build-metapackage.sh now names the deb from the control Version.
+Package list kernel-lunduke.list.chroot names packages without versions; unchanged.
+Built on the box with scripts/build-metapackage.sh (dpkg-deb --root-owner-group).
+The master fc7da3fd rebuild is not byte-identical to the PR head 7644baf6 build
+(SHA256 c31dff39c317f55531815a92eb7603600c5c6d5357e970eacdb71d5de0bb7a14): the control file and
+extracted contents are identical; only the file timestamps recorded in the archive
+differ (clone and build time).
+NOT tested: boot, ISO bake. No apt publish.
+883c53c0fdfea44412dca328a2ceb99c9578b700c806d2438367e37e28dd6ad0  lunduke-linux-kernel_7.3.8-lcos37.1_all.deb
+Size: 6612 bytes.

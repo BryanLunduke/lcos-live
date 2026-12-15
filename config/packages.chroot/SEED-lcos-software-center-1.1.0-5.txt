@@ -1,0 +1,20 @@
+SEED LCOS lcos-software-center (LCOS Software Center) 1.1.0-5 2026-12-15
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-software-center 1.1.0-4 (removed from this directory; git history has it;
+SEED-lcos-software-center-1.1.0-4.txt is kept as the record of that build).
+
+lcos-software-center 1.1.0-5 amd64
+  Built on the box (Debian trixie, dpkg-buildpackage -us -uc -b, exit 0) from
+  BryanLunduke/LCOSSoftwareCenter master
+  37eff7e280d7c5eb8fe5acb728ab1eb0530ac37a (squash-merge of PR #6). No tag.
+  Change from 1.1.0-4: the catalog lists Lunduke Calculator
+  (lunduke-calculator) as a default program in Utilities, and Galculator is
+  no longer a default and no longer says it ships with LCOS. Galculator
+  stays in the catalog and can still be installed or removed. Systems
+  upgraded from 1.0.x keep it installed.
+  The shipped /usr/share/lcos-software-center/catalog.ini is byte-identical
+  to data/catalog.ini at 37eff7e2: [App lunduke-calculator] has
+  Default=true, [App galculator] has no Default line. 184 apps, 23 defaults.
+  Lunduke Calculator 1.1.0-1 is seeded here and listed in apps.list.chroot.
+  Depends and Recommends unchanged from 1.1.0-4.
+  Size: 298292 bytes; SHA256 68f027236704f690ff6a454708758cb80af61bbad9e4c05e50289dc950e62d1c; see SHA256SUMS.

@@ -1,0 +1,34 @@
+SEED LCOS lunduke-space 0.1.1-2 2026-12-15
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-space 0.1.1-1 (removed from this directory; git history has it;
+the earlier SEED-lunduke-space-*.txt notes are kept as the record of those builds).
+
+lunduke-space 0.1.1-2 amd64
+  Built on the box (Debian trixie, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/LundukeSpace main
+  1a70111ccb3012b105506a75281aa7608ec6f71c (squash-merge of PR #10, the
+  0.1.1-2 changelog entry; same tree as PR #10 head 9d3f063d). Upstream
+  version stays 0.1.1; package 0.1.1-2.
+  Brings in PR #9 (nine commits since 0.1.1-1, built from main 556b6492):
+  a new deep sound effect set rendered in code, menu move/select/back cues,
+  sound on by default for new settings files; mode changes (Score Attack
+  shorter clock with a time penalty per lost ship, double combos,
+  accuracy-scaled clear bonus; Gauntlet starts with one ship, Boss Rush
+  with three); balance changes (more pressure in waves 3-4 and before each
+  mothership, easier motherships 2-4, late sectors vary enemy mix); firing
+  and controls polish (one fire gap for tap and hold, dry-fire click only
+  on a fresh press, drag 0.6, stick response curve).
+  The new sounds are generated in code, so the package ships no audio
+  files; the file list is identical to 0.1.1-1.
+  SDL3 is not installed on the box, so libsdl3-dev/libsdl3-0 3.2.10+ds-1 and
+  their deps were unpacked from trixie into a private prefix, and a local
+  dpkg-shlibdeps wrapper supplied the shlibs line for libsdl3-0.
+  Meson tests: 22/22 OK (headless smoke and ui_test).
+  Depends: libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgcc-s1 (>= 3.0),
+  libsdl3-0 (>= 3.2.0), libstdc++6 (>= 13.1); identical to 0.1.1-1.
+  The main 1a70111c rebuild is not byte-identical to the PR head 9d3f063d
+  build (SHA256 60c9a246905cbae9e9a2ec45e02fc038000eba394e62fe1021f93807eb194e6c):
+  the extracted contents, including the binary and its ELF build-id, are
+  identical; only the file timestamps recorded in the archive differ
+  (clone and build time).
+  Size: 244700 bytes; SHA256 23eece1d5d48f9dc9367aeccb4111e871b2921600f3f8c1f0ec9ea63ca13bff5; see SHA256SUMS.
