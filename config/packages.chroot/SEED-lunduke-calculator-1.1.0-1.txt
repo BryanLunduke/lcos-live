@@ -5,11 +5,14 @@ removed from systems upgraded from 1.0.x; there is no Conflicts or Replaces.
 
 lunduke-calculator 1.1.0-1 amd64
   Box build (Debian trixie, dpkg-buildpackage -us -uc -b) of
-  BryanLunduke/LundukeCalculator PR #10 head
-  232c02bdcf92f3561e79ce27311e70f8a2e196d1 (branch
-  lcos-1.1-icon-appid-reset). Built from the PR head, not from master:
-  after PR #10 is squash-merged the deb is to be rebuilt from master and
-  checked for an identical SHA256, or reseeded. No tag.
+  BryanLunduke/LundukeCalculator master
+  d5b53b8692d549b3b0fc21fdb61556ca96337520 (squash-merge of PR #10).
+  Master d5b53b86 has the same tree as PR #10's final head 4536afa5
+  (tree ab0ee073). An earlier seed used a build of PR head 232c02bd,
+  before the credit change to Lunduke Journal.
+  The rebuild is not byte-identical to the build of 4536afa5: the deb
+  contents are the same except the ELF build-id of the binary and the
+  .gnu_debuglink name and CRC derived from it. No tag.
   Version reset: the app was 1.2.0-6; it is now 1.1.0-1 to match the other
   LCOS 1.1 apps. dpkg sorts 1.1.0-1 below 1.2.0-6 (no 1.2.0-N build was
   ever seeded here).
@@ -34,4 +37,4 @@ lunduke-calculator 1.1.0-1 amd64
   3.24.49-3 from ftp.fau.de/devuan, and libgmp10 2:6.3.0+dfsg-3 is in the
   base image. Build uses --apt-recommends false; these are Depends, so
   they are pulled in.
-  Size: 410736 bytes; SHA256 c19de6761ee243d1893f0182e3c2ec94beb07282115a77d81e6c7616533ec1e0; see SHA256SUMS.
+  Size: 410512 bytes; SHA256 54321ddd70d399981467633f46e66e2249e5ab27e0ef72acf14fd3784b086104; see SHA256SUMS.
