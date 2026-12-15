@@ -273,6 +273,26 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     Conflicts/Replaces, as with VLC). Software Center catalog change is in
     LCOSSoftwareCenter. Image name unchanged. See
     SEED-lunduke-calculator-1.1.0-1.txt. Not baked. No apt publish.
+  2026-12-15 (editor): LCOS Software Center (lcos-software-center) 1.1.0-5
+    from LCOSSoftwareCenter master 37eff7e2 (squash-merge of PR #6)
+    replaces 1.1.0-4. The catalog lists Lunduke Calculator as the default
+    calculator instead of Galculator; Galculator stays in the catalog.
+    Image name unchanged. See SEED-lcos-software-center-1.1.0-5.txt. Not
+    baked. No apt publish.
+  2026-12-15 (editor): Lunduke Space (lunduke-space) 0.1.1-2 from
+    LundukeSpace main 1a70111c (squash-merge of PR #10, head 9d3f063d;
+    identical tree) replaces 0.1.1-1. Brings in PR #9: new deep sound
+    set with sound on by default, mode and balance changes, firing and
+    controls polish. Packaging revision only; upstream stays 0.1.1.
+    Image name unchanged. See SEED-lunduke-space-0.1.1-2.txt. Not baked.
+    No apt publish.
+  2026-12-15 (editor): kernel metapackage lunduke-linux-kernel
+    7.3.8-lcos37.1 from lunduke-linux-kernel master fc7da3fd (squash-merge
+    of PR #35) replaces the 7.3.8-lcos37 metapackage. Fixes its Recommends
+    linux-headers-7.3.8-lunduke (= 7.3.8-lcos36), which was stale, to
+    (= 7.3.8-lcos37). Metapackage only; the kernel (image and headers
+    7.3.8-lcos37) is not rebuilt. Image name unchanged. See
+    SEED-llk-7.3.8-lcos37.1.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
