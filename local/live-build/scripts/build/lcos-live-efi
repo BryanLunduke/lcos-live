@@ -1,0 +1,179 @@
+#!/bin/sh
+# lcos-live-efi: LCOS 1.1 UEFI layout for the live ISO.
+#
+# Called by binary_grub-efi (inside the chroot) after the stock GRUB EFI
+# images exist in grub-efi-temp. On amd64 it puts the LCOS rEFInd picker
+# (the same patched rEFInd and Mac-style theme lcos-bootmenu installs on
+# a UEFI install) in front of the live GRUB:
+#
+#   EFI/boot/bootx64.efi              rEFInd (lcos-bootmenu refind_x64.efi)
+#   EFI/boot/refind.conf              one "LCOS Live" tile, tools row
+#   EFI/boot/themes/lcos/             theme from lcos-bootmenu
+#   EFI/lcos-live/grubx64.efi         live GRUB, menu hidden (lcos_refind=1)
+#   EFI/lcos-live/menux64.efi         live GRUB, menu shown (lcos_show_menu=1)
+#   EFI/boot/bootia32.efi             unchanged: 32-bit EFI keeps the GRUB menu
+#
+# Both GRUB images read the same /boot/grub/grub.cfg on the ISO; config.cfg
+# hides the menu only when lcos_refind=1 and lcos_show_menu is not 1. On
+# the picker, F2 (or Tab/Insert) on the tile opens "Boot options".
+# BIOS boot does not use any of this (themed grub-pc, unchanged).
+#
+# It then builds boot/grub/efi.img (the El Torito EFI image, also the ESP
+# partition of the isohybrid USB layout) from the whole EFI tree.
+#
+#   lcos-live-efi ROOT SOURCE_DATE_EPOCH ARCHITECTURE
+#     ROOT is "" inside the chroot, or "chroot" when not building in one.
+set -e
+
+ROOT=${1%/}
+EPOCH=$2
+ARCH=$3
+TEMP="$ROOT/grub-efi-temp"
+CFGDIR="$ROOT/grub-efi-temp-cfg"
+BOOTDIR="$TEMP/EFI/boot"
+LIVEDIR="$TEMP/EFI/lcos-live"
+
+die() {
+	echo "E: lcos-live-efi: $*" >&2
+	exit 1
+}
+
+[ -n "$EPOCH" ] || die "SOURCE_DATE_EPOCH not given"
+[ -d "$BOOTDIR" ] || die "$BOOTDIR missing (stock EFI images not built?)"
+
+# One live GRUB image. It is the same shape as live-build's efi-image
+# (memdisk config, so normal mode runs it with the full script language),
+# plus two LCOS variables that config.cfg reads.
+build_live_grub() {
+	out=$1
+	show_menu=$2
+	plat=x86_64-efi
+	moddir="$ROOT/usr/lib/grub/$plat"
+	[ -f "$moddir/normal.mod" ] || die "$moddir/normal.mod missing (grub-efi-amd64-bin)"
+	work=$(mktemp -d "$ROOT/tmp/lcos-live-efi.XXXXXX")
+	mkdir -p "$work/boot/grub"
+	parts=""
+	for m in "$moddir"/part_*.mod; do
+		m=$(basename "$m" .mod)
+		parts="$parts $m"
+	done
+	cat > "$work/boot/grub/grub.cfg" << EOF
+set lcos_refind=1
+export lcos_refind
+set lcos_show_menu=$show_menu
+export lcos_show_menu
+search --file --set=root /.disk/info
+set prefix=(\$root)/boot/grub
+source \$prefix/$plat/grub.cfg
+EOF
+	find "$work" -exec touch -d@"$EPOCH" '{}' ';'
+	(cd "$work" && tar -cf memdisk.tar boot)
+	grub-mkimage -d "$moddir" -O "$plat" -m "$work/memdisk.tar" \
+		-o "$out" -p '(memdisk)/boot/grub' \
+		search iso9660 configfile normal memdisk tar $parts fat
+	rm -rf "$work"
+	[ -s "$out" ] || die "grub-mkimage wrote no $out"
+}
+
+if [ "$ARCH" = amd64 ]; then
+	REFIND="$ROOT/usr/lib/lcos-bootmenu/refind_x64.efi"
+	THEME="$ROOT/usr/share/lcos-bootmenu/refind-theme"
+	[ -s "$REFIND" ] || die "$REFIND missing (lcos-bootmenu not installed in the chroot)"
+	[ -s "$THEME/theme.conf" ] || die "$THEME/theme.conf missing (lcos-bootmenu)"
+	[ -s "$THEME/icons/lcos-badge.png" ] || die "$THEME/icons/lcos-badge.png missing (lcos-bootmenu)"
+
+	# No shim: LCOS does not support Secure Boot (auto/config sets
+	# --uefi-secure-boot disable). Drop any shim-era names all the same.
+	rm -f "$BOOTDIR/bootx64.efi" "$BOOTDIR/grubx64.efi" "$BOOTDIR/mmx64.efi"
+	cp "$REFIND" "$BOOTDIR/bootx64.efi"
+	rm -rf "$BOOTDIR/themes"
+	mkdir -p "$BOOTDIR/themes/lcos"
+	cp -a "$THEME/." "$BOOTDIR/themes/lcos/"
+
+	mkdir -p "$LIVEDIR"
+	build_live_grub "$LIVEDIR/grubx64.efi" 0
+	build_live_grub "$LIVEDIR/menux64.efi" 1
+
+	# rEFInd reads refind.conf from its own directory (EFI/boot). Paths
+	# in the theme are relative to that directory.
+	# use_nvram stays at rEFInd's default (true): with false, rEFInd
+	# would write refind-vars into the FAT image, which on a USB stick
+	# is boot/grub/efi.img and would fail "Verify integrity".
+	cat > "$BOOTDIR/refind.conf" << 'EOF'
+# LCOS live ISO boot picker (UEFI, 64-bit). Written at bake time by
+# lcos-live-efi in the lcos-live repo. The LCOS Live tile starts the live
+# GRUB with its menu hidden. F2 (or Tab) on the tile opens Boot options,
+# which shows the full live menu (safe graphics, failsafe, memory test,
+# verify, firmware setup).
+timeout 5
+enable_mouse
+mouse_size 32
+mouse_speed 4
+scanfor manual
+showtools shutdown,reboot,firmware
+hideui hints,badges,singleuser,safemode,hwtest,arrows
+default_selection "LCOS Live"
+include themes/lcos/theme.conf
+
+menuentry "LCOS Live" {
+    icon /EFI/boot/themes/lcos/icons/lcos-badge.png
+    loader /EFI/lcos-live/grubx64.efi
+    submenuentry "Boot options" {
+        loader /EFI/lcos-live/menux64.efi
+    }
+}
+EOF
+	if grep -qi 'excalibur' "$BOOTDIR/refind.conf" "$BOOTDIR/themes/lcos/theme.conf"; then
+		die "codename in the rEFInd config"
+	fi
+fi
+
+# On some platforms the EFI GRUB image is loaded with root set to the EFI
+# partition. Drop a minimal grub.cfg there that finds the ISO (the
+# partition that holds /.disk/info) and loads its grub.cfg. (Same as
+# stock live-build.)
+mkdir -p "$CFGDIR/grub"
+cat > "$CFGDIR/grub/grub.cfg" << 'EOF'
+search --set=root --file /.disk/info
+set prefix=($root)/boot/grub
+configfile ($root)/boot/grub/grub.cfg
+EOF
+
+find "$TEMP/EFI" "$CFGDIR" -exec touch -d@"$EPOCH" '{}' ';'
+
+# Size the FAT image from the whole tree. Count every file and directory
+# as whole 4 KiB clusters (the theme is many small PNGs), plus 1 MiB of
+# headroom for the FAT tables and root directory.
+size=0
+for f in $(find "$TEMP/EFI" "$CFGDIR" -type f); do
+	s=$(stat -c %s "$f")
+	size=$((size + (s + 4095) / 4096 * 4096))
+done
+ndirs=$(find "$TEMP/EFI" "$CFGDIR" -type d | wc -l)
+size=$((size + (ndirs + 4) * 4096))
+blocks=$(((size / 1024 + 1024 + 31) / 32 * 32))
+
+img="$TEMP/boot/grub/efi.img"
+mkdir -p "$TEMP/boot/grub"
+rm -f "$img"
+# The VOLID must be (truncated to) a 32-bit hexadecimal number. The label
+# is what rEFInd prints in "Boot Options for LCOS Live on <volume>" (with
+# no label it says "on 3 MiB FAT volume").
+mkfs.msdos -C "$img" "$blocks" -n LCOS -i "$(printf '%08x' $((EPOCH % 4294967296)))" > /dev/null
+mmd -i "$img" ::EFI
+for d in "$TEMP"/EFI/*; do
+	[ -d "$d" ] || continue
+	mcopy -s -m -o -i "$img" "$d" "::EFI/"
+done
+mmd -i "$img" ::boot
+mmd -i "$img" ::boot/grub
+mcopy -m -o -i "$img" "$CFGDIR/grub/grub.cfg" "::boot/grub"
+
+if [ "$ARCH" = amd64 ]; then
+	for p in EFI/boot/bootx64.efi EFI/boot/refind.conf \
+		EFI/boot/themes/lcos/theme.conf EFI/boot/themes/lcos/icons/lcos-badge.png \
+		EFI/lcos-live/grubx64.efi EFI/lcos-live/menux64.efi; do
+		mtype -i "$img" "::$p" > /dev/null 2>&1 || die "$p missing from efi.img after mcopy"
+	done
+fi
+echo "I: lcos-live-efi: efi.img $blocks KiB"

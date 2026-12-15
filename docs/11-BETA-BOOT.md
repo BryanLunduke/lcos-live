@@ -6,16 +6,20 @@ unless someone opts into the `lcos-beta` suite and installs the package.
 
 ## Secure Boot
 
-LCOS does not support Secure Boot. The live ISO uses Debian's signed shim
-and GRUB, and the Lunduke kernel is unsigned. With Secure Boot on, the
-themed menu appears and then the firmware rejects the kernel. That error
-looks like a bad download. It is not.
+LCOS does not support Secure Boot. The live ISO has no shim and no
+signed GRUB (auto/config: `--uefi-secure-boot disable`), and the
+Lunduke kernel is unsigned. With Secure Boot on, the firmware refuses
+the ISO's first loader (the LCOS rEFInd picker) before any LCOS screen
+appears; depending on the firmware that is a "Security violation" style
+message or a silent fall-through to the next boot device. That looks
+like a bad download. It is not.
 
 Turn Secure Boot off in the firmware setup, then boot the disk again.
-The UEFI live menu prints this when GRUB reports `lockdown=y` (shim with
-Secure Boot on), and points at the LCOS download page. GRUB 2.12 has no
-`secure_boot` variable, and its script language has no `&&`; use `-a`.
-Do not enroll a MOK.
+Do not enroll a MOK. The GRUB `lockdown=y` notice in the live menu
+(config.cfg) is kept, but on 1.1 media it is only reached if something
+else (another shim) starts the live GRUB with Secure Boot on. GRUB 2.12
+has no `secure_boot` variable, and its script language has no `&&`;
+use `-a`.
 
 ## Installer: Encrypt on a slow machine (Beta known issue)
 
@@ -61,7 +65,26 @@ the machine's one-time boot key.
 
 ## Live menu
 
-Entries, on BIOS and UEFI: **LCOS Live**, **LCOS Live (safe graphics)**
+**UEFI (64-bit):** the firmware starts the LCOS rEFInd picker
+(`EFI/boot/bootx64.efi`, the patched rEFInd and Mac-style theme from
+`lcos-bootmenu`, the same picker an install gets). It shows one
+**LCOS Live** tile and the shutdown, restart and firmware tools, waits
+5 seconds, then starts the live GRUB (`EFI/lcos-live/grubx64.efi`)
+with its menu hidden, which boots LCOS Live straight away ("Starting
+LCOS..."). **F2** (or Tab) on the tile opens **Boot options**
+(`EFI/lcos-live/menux64.efi`): the full live GRUB menu below, with its
+30 second countdown. Holding Shift as GRUB starts does the same. The
+picker writes nothing to the stick (`use_nvram` stays on, so rEFInd
+remembers the last choice in firmware NVRAM, not in `efi.img`).
+Built at bake time by `local/live-build/scripts/build/lcos-live-efi`;
+`config/hooks/normal/0120-lcos-refind-efi-guard.hook.binary` fails
+the bake when rEFInd, its config or its theme is missing from
+`boot/grub/efi.img` or `EFI/boot`.
+
+**BIOS, and 32-bit UEFI (`bootia32.efi`):** no picker; the themed GRUB
+menu below shows as before.
+
+GRUB live menu entries: **LCOS Live**, **LCOS Live (safe graphics)**
 (`nomodeset`), **LCOS Live (failsafe)** (`nomodeset` and `nosplash`;
 SMP and ACPI stay on). Utilities: memory test (`memtest86+` from
 Excalibur), verify integrity, and on UEFI the firmware setup. The menu

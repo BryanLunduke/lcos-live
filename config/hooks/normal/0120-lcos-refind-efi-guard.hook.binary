@@ -1,0 +1,69 @@
+#!/bin/sh
+set -e
+# LCOS 1.1 bake guard: 64-bit UEFI live boot goes through the LCOS rEFInd
+# picker. live-build runs binary hooks with cwd = binary/ (the ISO root).
+# Fails the bake when rEFInd, its config or its theme is missing from
+# boot/grub/efi.img (El Torito EFI image and the USB ESP partition) or
+# from the ISO's EFI/boot tree, when the two copies differ, or when
+# bootx64.efi is not the lcos-bootmenu rEFInd from the chroot.
+# Built by local/live-build/scripts/build/lcos-live-efi.
+
+die() {
+	echo "E: LCOS 0120: $*" >&2
+	exit 1
+}
+
+IMG=boot/grub/efi.img
+REFIND=../chroot/usr/lib/lcos-bootmenu/refind_x64.efi
+THEME=../chroot/usr/share/lcos-bootmenu/refind-theme
+
+command -v mtype > /dev/null 2>&1 || die "mtools (mtype) not on the bake host; cannot check $IMG"
+[ -s "$IMG" ] || die "$IMG missing"
+[ -s "$REFIND" ] || die "$REFIND missing (lcos-bootmenu not in the chroot)"
+[ -s "$THEME/theme.conf" ] || die "$THEME/theme.conf missing"
+
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+# Files that must be in both copies. The theme list is every file
+# lcos-bootmenu ships in refind-theme, so a partial copy also fails.
+LIST="EFI/boot/bootx64.efi EFI/boot/refind.conf EFI/lcos-live/grubx64.efi EFI/lcos-live/menux64.efi"
+for f in $(cd "$THEME" && find . -type f | sed 's|^\./||' | sort); do
+	LIST="$LIST EFI/boot/themes/lcos/$f"
+done
+
+n=0
+for p in $LIST; do
+	mkdir -p "$TMP/$(dirname "$p")"
+	mcopy -n -i "$IMG" "::$p" "$TMP/$p" 2> /dev/null || die "$p missing from $IMG"
+	[ -s "$TMP/$p" ] || die "$p is empty in $IMG"
+	[ -f "$p" ] || die "$p missing from the ISO tree"
+	cmp -s "$TMP/$p" "$p" || die "$p differs between $IMG and the ISO tree"
+	n=$((n + 1))
+done
+
+cmp -s "$TMP/EFI/boot/bootx64.efi" "$REFIND" || die "EFI/boot/bootx64.efi in $IMG is not the lcos-bootmenu rEFInd"
+for f in $(cd "$THEME" && find . -type f | sed 's|^\./||'); do
+	cmp -s "$TMP/EFI/boot/themes/lcos/$f" "$THEME/$f" || die "theme file $f differs from lcos-bootmenu"
+done
+
+C="$TMP/EFI/boot/refind.conf"
+grep -qx 'include themes/lcos/theme.conf' "$C" || die "refind.conf does not include the LCOS theme"
+grep -q 'loader /EFI/lcos-live/grubx64.efi' "$C" || die "refind.conf has no LCOS Live loader"
+grep -q 'loader /EFI/lcos-live/menux64.efi' "$C" || die "refind.conf has no Boot options loader"
+grep -q '^menuentry "LCOS Live"' "$C" || die "refind.conf has no LCOS Live entry"
+if grep -qi 'excalibur' "$C" "$TMP/EFI/boot/themes/lcos/theme.conf"; then
+	die "codename in the rEFInd config"
+fi
+
+# No shim on the boot path (LCOS has no Secure Boot).
+for s in EFI/boot/mmx64.efi EFI/boot/grubx64.efi; do
+	if mtype -i "$IMG" "::$s" > /dev/null 2>&1; then
+		die "$s (shim) still in $IMG"
+	fi
+done
+
+# The live GRUB must hide its menu only for the rEFInd images.
+grep -q 'lcos_refind' boot/grub/config.cfg || die "boot/grub/config.cfg has no rEFInd hidden-menu block"
+
+echo "I: LCOS 0120: rEFInd picker, theme and live GRUB images present in $IMG and EFI/boot ($n files)"
