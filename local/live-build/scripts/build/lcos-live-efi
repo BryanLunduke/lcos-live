@@ -156,8 +156,10 @@ blocks=$(((size / 1024 + 1024 + 31) / 32 * 32))
 img="$TEMP/boot/grub/efi.img"
 mkdir -p "$TEMP/boot/grub"
 rm -f "$img"
-# The VOLID must be (truncated to) a 32-bit hexadecimal number.
-mkfs.msdos -C "$img" "$blocks" -i "$(printf '%08x' $((EPOCH % 4294967296)))" > /dev/null
+# The VOLID must be (truncated to) a 32-bit hexadecimal number. The label
+# is what rEFInd prints in "Boot Options for LCOS Live on <volume>" (with
+# no label it says "on 3 MiB FAT volume").
+mkfs.msdos -C "$img" "$blocks" -n LCOS -i "$(printf '%08x' $((EPOCH % 4294967296)))" > /dev/null
 mmd -i "$img" ::EFI
 for d in "$TEMP"/EFI/*; do
 	[ -d "$d" ] || continue
