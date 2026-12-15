@@ -2,7 +2,7 @@
 set -e
 # LCOS 0.9.5 / LLK default: custom linux-image with --linux-packages none may not
 # generate initrd during dpkg configure; force it for the Lunduke ABI.
-# LCOS 1.1: LLK 7.3.8-lcos37 (kernel release 7.3.8-lunduke; 7.3.7-lunduke for lcos35, 7.3.6-lunduke for lcos34; was 7.2.15-lunduke for lcos30-lcos33, 7.2.6-lunduke before).
+# LCOS 1.1: LLK 7.3.8-lcos38 (kernel release 7.3.8-lunduke; 7.3.7-lunduke for lcos35, 7.3.6-lunduke for lcos34; was 7.2.15-lunduke for lcos30-lcos33, 7.2.6-lunduke before).
 KVER="7.3.8-lunduke"
 if [ -e "/boot/vmlinuz-${KVER}" ] && [ ! -e "/boot/initrd.img-${KVER}" ]; then
 	echo "I: LCOS 0.9.5 LLK hook: generating initrd for ${KVER}"

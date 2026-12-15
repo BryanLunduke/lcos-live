@@ -15,7 +15,7 @@
 > (LCOS #201; `SEED-system-1.1.0-2.txt`).
 > Current versions and seeds: `LCOS-VERSION.txt`, `config/packages.chroot/SHA256SUMS`
 > and the `config/packages.chroot/SEED-*.txt` notes (apps 1.1.0-1, system 1.1.0-1,
-> lcos-base 1.1.0-7, lcos-bootmenu 1.1.0-4, Command Center 1.1.0-6, lcos-desktop-config 1.1.0-6, lcos-desktop 1.1.0-1, XLibre 25.2.4-1+lcos1, LLK 7.3.8-lcos37).
+> lcos-base 1.1.0-7, lcos-bootmenu 1.1.0-4, Command Center 1.1.0-6, lcos-desktop-config 1.1.0-6, lcos-desktop 1.1.0-1, XLibre 25.2.4-1+lcos1, LLK 7.3.8-lcos38).
 > The 1.0.1, 1.0.0, 0.9.x and 0.8 notes below are kept for history.
 
 Lunduke Computer Operating System. Devuan Excalibur live ISO with XLibre,
@@ -43,7 +43,7 @@ Public apt overlay remains the signed **0.7** tree (`lcosrepo1` master `53439b7`
 - Init: sysvinit (`--initsystem sysvinit`, `sysvinit-core`, `live-config-sysvinit`)
 - Kernel (default ISO): **Lunduke Linux Kernel** (`linux-image-7.3.8-lunduke`, 1.1.0);
   live-build `--linux-packages none` + `kernel-lunduke.list.chroot`. Seeded
-  7.3.8-lcos37 debs (Linux 7.3.8 with RIPEMD-160; see `config/packages.chroot/SEED-llk-7.3.8-lcos37.txt`). When the
+  7.3.8-lcos38 debs (Linux 7.3.8 hardware enablement round; see `config/packages.chroot/SEED-llk-7.3.8-lcos38.txt`). When the
   kernel release changes, keep the package list, `KVER` in
   `config/hooks/live/0095-lunduke-initramfs.hook.chroot` and the seeded debs in step. Bake
   override: `helpers/binary_linux-image` — see `helpers/README-LLK-BAKE.md`.
