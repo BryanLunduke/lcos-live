@@ -1,0 +1,31 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-12 2026-12-15
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-8 (removed from this directory; git history has it).
+
+lcos-settings 1.1.0-12 amd64
+  The existing box build (Debian trixie, dpkg-buildpackage -b -uc -us) of
+  BryanLunduke/lcos-settings PR #28 head
+  956c29b5f2221cf93e3b59fd39b7ad21290d8384. PR #28 was squash-merged as
+  master b1f19d226d890a9b2a0f11bb74583c94714d8806, which has the same tree
+  (90d0eee8ea7d3ba105ca28c1cce564c6f7a88db9). A fresh box build from
+  b1f19d22 is byte-identical (same SHA256). No v1.1.0-12 tag.
+  Brings in 1.1.0-9 (new Terminal page), 1.1.0-10 (Terminal page fixes),
+  1.1.0-11 (performance pass: pages built on first visit, icon caching,
+  160 ms page fade) and 1.1.0-12 (fixes from the 1.1.0-11 test pass and
+  code review).
+  1.1.0-12: Sound keeps at most one microphone level-meter stream, and
+  only while Sound is on screen (every visit used to leak one); Recording
+  no longer says PulseAudio is not running when Sound is the first page
+  shown; the meter updates 10 times a second instead of 25; a Terminal
+  change made just before leaving the page is kept; search opens the tab
+  with the match; Date and Time keeps a picked but unset time zone;
+  Language loads in the background; Overview's Dark switch leaves no
+  unsaved change; Network no longer lists "lo"; Overview fills in the
+  X server and graphics card when the lookup is done; icon theme crash
+  and timer fixes.
+  Lunduke Terminal is now Recommends (lunduke-terminal >= 1.1.0-4) plus
+  Breaks (lunduke-terminal << 1.1.0-4), no longer a hard Depends, so
+  removing Lunduke Terminal no longer removes Command Center.
+  lunduke-terminal 1.1.0-4 is seeded here (apps.list.chroot lists both),
+  so the live system still gets it.
+  Size: 4329756 bytes; SHA256 f0bfdea7869b97f0c06b2c9844bffb177c5b98d7f7643a668035d14492fa40bf; see SHA256SUMS.

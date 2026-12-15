@@ -253,6 +253,16 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     drop. Box-built with plain dpkg-buildpackage; tests 27/27. No lcos-live
     config passes --tab or relies on tabs. Image name unchanged. See
     SEED-lunduke-terminal-1.1.0-4.txt. Not baked. No apt publish.
+  2026-12-15 (editor): Command Center (lcos-settings) 1.1.0-12 from
+    lcos-settings master b1f19d22 (squash-merge of PR #28, head
+    956c29b5; identical tree), replaces 1.1.0-8. Brings in 1.1.0-9
+    (Terminal page), 1.1.0-10 (Terminal page fixes), 1.1.0-11
+    (performance pass) and 1.1.0-12 (Sound microphone stream leak and
+    test-pass/review fixes). Lunduke Terminal is now Recommends plus
+    Breaks (<< 1.1.0-4) instead of a hard Depends; lunduke-terminal
+    1.1.0-4 stays seeded and listed in apps.list.chroot. Image name
+    unchanged. See SEED-lcos-settings-1.1.0-12.txt. Not baked. No apt
+    publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
