@@ -1,5 +1,10 @@
 # Devuan default desktop is XFCE. LightDM is the Devuan XFCE DM (not gdm).
 xfce4
+# Polkit authentication agent. Pinned explicitly so apt cannot pick lxpolkit
+# for the "policykit-1-gnome | polkit-1-auth-agent" dependency: lxpolkit's
+# autostart has NotShowIn=...XFCE..., so it never starts on XFCE and pkexec
+# fails with "No authentication agent is running" (110-08, Software Center).
+xfce-polkit
 # xfce4-goodies Depends: xfburn — list the rest explicitly so Xfburn stays out
 ristretto
 # #132 (0.9.3): archive manager. thunar-archive-plugin gives Thunar right-click
