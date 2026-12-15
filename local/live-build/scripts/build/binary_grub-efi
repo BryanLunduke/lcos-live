@@ -149,6 +149,8 @@ case "${LB_BUILD_WITH_CHROOT}" in
 		mkdir -p chroot/${LIVE_BUILD_PATH}
 		cp "${LIVE_BUILD_PATH}/efi-image" "chroot/${LIVE_BUILD_PATH}"
 		cp "${LIVE_BUILD_PATH}/grub-cpmodules" "chroot/${LIVE_BUILD_PATH}"
+		# LCOS: rEFInd picker in front of the live GRUB, and efi.img
+		cp "${LIVE_BUILD_PATH}/lcos-live-efi" "chroot/${LIVE_BUILD_PATH}"
 
 		_CHROOT_DIR=""
 		;;
@@ -250,54 +252,13 @@ case "${LB_ARCHITECTURE}" in
 esac
 
 
-# On some platforms the EFI grub image will be loaded, so grub's root
-# variable will be set to the EFI partition. This means that grub will
-# look in that partition for a grub.cfg file, and even if it finds it
-# it will not be able to find the vmlinuz and initrd.
-# Drop a minimal grub.cfg in the EFI partition that sets the root and prefix
-# to whatever partition holds the /.disk/info file, and load the grub
-# config from that same partition.
-mkdir -p ${_CHROOT_DIR}/grub-efi-temp-cfg
-cat >${_CHROOT_DIR}/grub-efi-temp-cfg/grub.cfg <<EOF
-search --set=root --file /.disk/info
-set prefix=(\\\$root)/boot/grub
-configfile (\\\$root)/boot/grub/grub.cfg
-EOF
-# Set the timestamp within the efi.img file
-touch ${_CHROOT_DIR}/grub-efi-temp-cfg/grub.cfg -d@${SOURCE_DATE_EPOCH}
-
-# The code below is adapted from tools/boot/jessie/boot-x86
-# in debian-cd
-
-# Stuff the EFI boot files into a FAT filesystem, making it as
-# small as possible.  24KiB headroom seems to be enough;
-# (x+31)/32*32 rounds up to multiple of 32.
-# This is the same as in efi-image, but we need to redo it here in
-# the case of a multi-arch amd64/i386 image
-
-size=0
-for file in ${_CHROOT_DIR}/grub-efi-temp/EFI/boot/*.efi \
-		${_CHROOT_DIR}/grub-efi-temp-cfg/grub.cfg; do
-	size=\$((\$size + \$(stat -c %s "\$file")))
-done
-
-# directories: EFI EFI/boot boot boot/grub
-size=\$((\$size + 4096 * 4))
-
-blocks=\$(((\$size / 1024 + 55) / 32 * 32 ))
-
-rm -f ${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img
-# The VOLID must be (truncated to) a 32bit hexadecimal number
-mkfs.msdos -C "${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img" \$blocks -i $(printf "%08x" $((${SOURCE_DATE_EPOCH}%4294967296))) >/dev/null
-mmd -i "${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img" ::EFI
-mmd -i "${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img" ::EFI/boot
-mcopy -m -o -i "${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img" ${_CHROOT_DIR}/grub-efi-temp/EFI/boot/*.efi \
-	"::EFI/boot"
-
-mmd -i "${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img" ::boot
-mmd -i "${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img" ::boot/grub
-mcopy -m -o -i "${_CHROOT_DIR}/grub-efi-temp/boot/grub/efi.img" ${_CHROOT_DIR}/grub-efi-temp-cfg/grub.cfg \
-	"::boot/grub"
+# LCOS 1.1: lcos-live-efi puts the LCOS rEFInd picker (lcos-bootmenu) in
+# front of the live GRUB on 64-bit UEFI, then builds boot/grub/efi.img
+# from the whole EFI tree (rEFInd, its theme, the two live GRUB images,
+# bootia32.efi) plus the stock minimal boot/grub/grub.cfg. It replaces
+# live-build's inline efi.img block, which copied only EFI/boot/*.efi.
+# hooks/normal/0120-lcos-refind-efi-guard.hook.binary checks the result.
+sh "\${LIVE_BUILD_PATH}/lcos-live-efi" "${_CHROOT_DIR}" "${SOURCE_DATE_EPOCH}" "${LB_ARCHITECTURE}"
 END
 
 case "${LB_BUILD_WITH_CHROOT}" in

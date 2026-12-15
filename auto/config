@@ -9,6 +9,9 @@ MIRROR="http://deb.devuan.org/merged"
 # dropped downloads during bakes; plain HTTP to FAU is blocked from the bake
 # box since 2026-10-09; lcos-live-09-04 was built this way).
 BUILD_MIRROR="https://ftp.fau.de/devuan/merged"
+# LCOS 1.1: no Secure Boot, so no shim or signed GRUB on the ISO
+# (--uefi-secure-boot disable). On 64-bit UEFI the LCOS rEFInd picker is
+# EFI/boot/bootx64.efi (local/live-build/scripts/build/lcos-live-efi).
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 DSCRIPT="${HERE}/helpers/debootstrap-excalibur"
 # ISO volume label comes from the single identity file (packaging/lcos-identity.sh).
@@ -48,6 +51,7 @@ lb config noauto \
 	--win32-loader false \
 	--memtest memtest86+ \
 	--binary-images iso-hybrid \
+	--uefi-secure-boot disable \
 	--iso-application "LCOS" \
 	--iso-publisher "The Lunduke Journal" \
 	--iso-volume "${LCOS_ISO_VOLUME}" \
