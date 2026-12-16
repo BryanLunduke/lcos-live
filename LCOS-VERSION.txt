@@ -304,6 +304,15 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     unchanged. Image + headers + meta (7.3.8-lcos38.1) seeded (no
     linux-libc-dev). Box-built (Debian GCC 14.2.0-19). Not boot-tested.
     See SEED-llk-7.3.8-lcos38.txt. Not baked. No apt publish.
+  2026-12-15 (editor 10:40 PM CT, "Just package the fix for 110-10"):
+    alsa-ucm-conf 1.2.14-1+lcos1 seeded (new; the archive 1.2.14-1 from
+    hardware.list.chroot is upgraded by the newer seeded deb). Fixes
+    "Dummy Output" only on the Dell XPS 13 DX13260 (speaker-only cs42l43
+    with cs35l56 bridge amps): backports upstream 9d62696, 5d03f3c and
+    7585f5e onto 1.2.14, keeping UCM Syntax 7 for alsa-lib 1.2.14.
+    Patched tree loads on the XPS (HiFi: Speaker, Mic, HDMI1-3).
+    Image name unchanged. See SEED-alsa-ucm-conf-1.2.14-1+lcos1.txt. Not
+    baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
