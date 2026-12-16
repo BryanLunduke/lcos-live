@@ -1,0 +1,34 @@
+SEED alsa-ucm-conf 1.2.14-1+lcos1 2026-12-15 CT (LCOS 1.1 Beta, testing only)
+Editor approved 2026-12-15 10:40 PM CT ("Just package the fix for 110-10").
+Why: Dell XPS 13 DX13260 (subsystem 1028:0e53) on 110-09 (LLK 7.3.8-lcos38) showed only
+"Dummy Output" in PulseAudio. The kernel side works (sof-soundwire card, CS42L43 on
+SoundWire, two CS35L56 amps on the CS42L43 SPI bridge, firmware loaded, calibrated).
+Card components: "cfg-amp:3 iec61937-pcm:7,6,5 mic:cs42l43-dmic spk:cs35l56-bridge"
+(no hs: headset codec; no headphone PCM). PCMs: Speaker 2, Mic capture 4, HDMI 5/6/7.
+alsa-ucm-conf 1.2.14-1 (Devuan/Debian) sof-soundwire profiles make Speaker
+(cs35l56-bridge.conf) conflict with "Headphones" and Mic (cs42l43-dmic.conf) conflict
+with "Headset", which only exist when a headset codec is present. So the profile
+failed to load:
+  alsaucm -c hw:0 list _verbs -> unable to find device 'Headphones'
+  device management error in verb 'HiFi'; failed to import hw:0 use case configuration -2
+and PulseAudio fell back to auto_null.
+Fix: Debian 1.2.14-1 source (orig sha256 32e9809f...9c21) plus three upstream
+alsa-ucm-conf fixes, backported so the files stay UCM Syntax 7 (alsa-lib 1.2.14
+supports Syntax <= 7; upstream 1.2.16.x sof-soundwire.conf is Syntax 8 and fails on
+the XPS with "Incompatible syntax 8"):
+  9d62696 https://github.com/alsa-project/alsa-ucm-conf/commit/9d62696
+    sof-soundwire: Correct the PCM device for cs35l56 bridge speakers
+  5d03f3c https://github.com/alsa-project/alsa-ucm-conf/commit/5d03f3c
+    sof-soundwire: Add missing conditional for cs42l43 bridge
+  7585f5e https://github.com/alsa-project/alsa-ucm-conf/commit/7585f5e
+    ucm2: sof-soundwire: cs42l43: support UAJ-less configuration
+Changed files vs 1.2.14-1: ucm2/sof-soundwire/cs35l56-bridge.conf,
+  ucm2/sof-soundwire/cs42l43-dmic.conf, ucm2/sof-soundwire/cs42l43-spk.conf.
+  (Debian's PinePhone/PineTab/Librem 5 patches kept.)
+debian/changelog trailer: Lunduke Journal <bryan@lunduke.com>.
+Tested on the XPS (read-only, /tmp copy, ALSA_CONFIG_UCM2): the patched tree loads,
+HiFi verb with Speaker (PlaybackPCM hw:sofsoundwire,2), Mic (capture hw:sofsoundwire,4)
+and HDMI1-3. The installed deb's ucm2 tree is identical to the tested tree.
+Not yet tested: actual playback/capture through PulseAudio, installed image.
+Beta only: seeded in lcos-live (1.1) only; not published to apt, so 1.0.x users are
+not affected.
