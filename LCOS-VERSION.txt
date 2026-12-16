@@ -313,6 +313,20 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     Patched tree loads on the XPS (HiFi: Speaker, Mic, HDMI1-3).
     Image name unchanged. See SEED-alsa-ucm-conf-1.2.14-1+lcos1.txt. Not
     baked. No apt publish.
+  2026-12-15 (editor): gnome-keyring and libpam-gnome-keyring added to
+    desktop.list.chroot (Devuan excalibur 48.0-1). Adds a Secret Service
+    (org.freedesktop.secrets) provider so Electron apps such as Grok Bot
+    keep saved logins across launches; before, libsecret was installed but
+    nothing provided the service. Pulls gcr, gcr4, libgck-1-0,
+    libgcr-base-3-1, libgcr-ui-3-1, p11-kit, p11-kit-modules and
+    pinentry-gnome3 (apt-simulated against the 110-09 package list,
+    --apt-recommends false; ~12 MB installed, ~2.4 MB of debs). No GNOME
+    desktop packages. On XFCE the daemon starts on demand through D-Bus
+    activation; its autostart files are OnlyShowIn=GNOME;Unity;MATE.
+    With LightDM autologin, the first app that saves a secret asks for a
+    new keyring password; a blank one means no later prompts but stores
+    secrets unencrypted. No keyring is pre-created. New ISO builds only;
+    1.0.x is unaffected. Image name unchanged. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

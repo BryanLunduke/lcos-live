@@ -129,3 +129,15 @@ at-spi2-core
 # #116 (0.9.4): 7-Zip (7z/7za/7zz). Excalibur's package is 7zip
 # (p7zip-full is only a transitional dummy). xarchiver uses it for .7z.
 7zip
+# Editor 2026-12-15: Secret Service keyring, so Electron apps (Grok Bot) and
+# others keep saved logins across launches. Without a provider, libsecret
+# finds no org.freedesktop.secrets and nothing is saved. gnome-keyring's
+# autostart files are OnlyShowIn=GNOME;Unity;MATE, so on XFCE the daemon is
+# started on demand by D-Bus activation (org.freedesktop.secrets.service).
+# libpam-gnome-keyring unlocks the keyring at login only when a password is
+# typed (/etc/pam.d/lightdm); LightDM autologin has no password.
+# apt-simulated on 110-09 (no Recommends): gcr, gcr4, libgck-1-0,
+# libgcr-base-3-1, libgcr-ui-3-1, p11-kit, p11-kit-modules, pinentry-gnome3
+# (~12 MB installed). No GNOME desktop packages.
+gnome-keyring
+libpam-gnome-keyring
