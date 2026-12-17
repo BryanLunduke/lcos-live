@@ -1,0 +1,24 @@
+SEED LCOS lunduke-about 1.1.0-3 2026-12-16
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lunduke-about 1.1.0-2 (moved to config/packages.chroot/superseded/,
+not committed; git history has it).
+
+lunduke-about 1.1.0-3 amd64
+  Built on the box (Debian 13, g++ 14.2.0-19) with packaging/build-deb.sh
+  from BryanLunduke/LCOS-AboutThisComputer branch about-1.1.0-3
+  8c258ab9af1b22940055d58ad3630f8ea5a0355b (PR #68, version bump, not merged),
+  based on master b3f40b7eecd903d34019301dea5516954e77c0a6 (squash-merge of
+  PR #67, "About: LCOS 1.0 and LCOS 1.1 Supporters headings"). No tag.
+  Supporters of LCOS: "LCOS 1.0 Supporters" heading at the top of the names
+  list, a blank line, the 73 names, a blank line, then "LCOS 1.1 Supporters"
+  at the end. New supporters go after the 1.1 heading.
+  Meson tests: 4/4 OK. The packaged usr/share/lunduke-about/supporters.txt
+  matches data/supporters.txt. Headings checked on screen with the packaged
+  binary on Xvfb :313 (recorded PID, then killed): 1.0 heading, blank line,
+  names at the top; last name row, blank line, 1.1 heading at the end.
+  No "Excalibur" in the package contents.
+  Depends unchanged from 1.1.0-2.
+  lintian not run (not installed on the box).
+
+Size: 353532 bytes
+SHA256: ef6958c7062cb8d919aa73dac5301d7f910664e773dbf7b71eeaff418e103f40  lunduke-about_1.1.0-3_amd64.deb
