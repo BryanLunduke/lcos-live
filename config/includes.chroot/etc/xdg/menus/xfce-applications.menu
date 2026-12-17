@@ -15,12 +15,16 @@
     <Include>
         <Category>X-Xfce-Toplevel</Category>
         <Filename>org.lunduke.LcosSettings.desktop</Filename>
+        <!-- TEM-91: LCOS Software Center moves from System to the top
+             level, right below Command Center (excluded from System). -->
+        <Filename>org.lunduke.LcosSoftwareCenter.desktop</Filename>
     </Include>
 
     <Layout>
         <Filename>xfce4-run.desktop</Filename>
         <Separator/>
         <Filename>org.lunduke.LcosSettings.desktop</Filename>
+        <Filename>org.lunduke.LcosSoftwareCenter.desktop</Filename>
         <Separator/>
         <Merge type="all"/>
         <Separator/>
@@ -200,6 +204,7 @@
                 <Filename>xfce4-about.desktop</Filename>
                 <Filename>org.lunduke.AboutThisComputer.desktop</Filename>
                 <Filename>calamares.desktop</Filename>
+                <Filename>org.lunduke.LcosSoftwareCenter.desktop</Filename>
             </Or>
         </Exclude>
     </Menu>

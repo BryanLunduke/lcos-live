@@ -1,0 +1,16 @@
+SEED LCOS lcos-desktop-config 1.1.0-7 2026-12-16
+Box build with packaging/build-110-system-debs.sh --seed --only lcos-desktop-config
+from packaging/src/lcos-desktop-config on branch tem91-menu-cleanup (base master ed57672e).
+Testing only. No ISO bake, no apt publish.
+Replaces: lcos-desktop-config 1.1.0-6 (removed from this directory;
+git history has it; packaging/debs keeps it).
+
+LCOS 1.1 Beta 1 menu cleanup (editor's Beta ISO notes, TEM-91):
+- LCOS Software Center moves from the System menu to the top level of
+  the Software menu, right below LCOS Command Center.
+- NoDisplay overrides in /usr/local/share/applications hide Bulk Rename
+  (thunar-bulk-rename.desktop; thunar stays installed), Ristretto Image
+  Viewer and Notes (xfce4-notes).
+
+lcos-desktop-config 1.1.0-7 all
+  Size: 45252 bytes; SHA256 29a4a6148c7805facf4111b0e378ebb44ee90402227d9f269e1d531f3665ab4e; see SHA256SUMS.

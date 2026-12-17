@@ -1,0 +1,9 @@
+# LCOS 1.1 Beta 1 (TEM-91): Ristretto Image Viewer is no longer
+# installed on new images. Hidden here too, so it stays out of the
+# menus on a system that still has ristretto (for example one
+# upgraded from 1.0.x). Harmless when ristretto is not installed.
+[Desktop Entry]
+Type=Application
+Name=Ristretto Image Viewer
+Exec=ristretto %U
+NoDisplay=true
