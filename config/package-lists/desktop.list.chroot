@@ -71,6 +71,16 @@ pulseaudio-utils
 # the volume plugin's mixer button opens that page (lcos-desktop 1.1.0-1).
 xfce4-pulseaudio-plugin
 alsa-utils
+# LCOS 1.1 Beta 1 (TEM-101, editor 2026-12-16 "Keep event sounds"): keep the
+# event-sound library and the freedesktop sound theme on installed systems.
+# Removing Solitaire (aisleriot, TEM-91) dropped the last installed-system
+# package that depended on libcanberra0; now only the installer pulls it in
+# (Calamares' libkf6notifications6), and sound-theme-freedesktop comes only
+# with libcanberra0. Hook 0116-lcos-mark-manual failed the 110-10 bake
+# because removing the installer plus autoremove would purge both. Listed
+# here so they are installed as manual and stay after the install.
+libcanberra0
+sound-theme-freedesktop
 
 # Power: XFCE power manager + panel plugin (battery/brightness/sleep via elogind)
 xfce4-power-manager

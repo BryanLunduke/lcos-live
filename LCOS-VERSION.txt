@@ -374,6 +374,16 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     "dists/backports/InRelease". Depends unchanged. Image name
     unchanged. See SEED-lcos-software-center-1.1.0-7.txt. Not baked. No
     apt publish.
+  2026-12-16 (editor "Keep event sounds (mark them as installed)"): libcanberra0
+    and sound-theme-freedesktop added to desktop.list.chroot (TEM-101) so
+    installed systems keep event sounds. The 110-10 bake from 72daf39 failed in
+    hook 0116-lcos-mark-manual: removing the installer plus autoremove would
+    also purge libcanberra0 and sound-theme-freedesktop. Removing Solitaire
+    (aisleriot, TEM-91) dropped the last installed-system package that depended
+    on libcanberra0, and sound-theme-freedesktop comes only with libcanberra0.
+    Packages listed in config/package-lists are installed as manual, so the
+    installer's autoremove keeps them. Image name unchanged. Not baked. No apt
+    publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
