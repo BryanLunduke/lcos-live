@@ -54,7 +54,7 @@ DCVER=1.1.0-7
 DESKVER=1.1.0-1
 BRVER=1.1.0-1
 ZORKVER=1.1.0-1
-BOOTVER=1.1.0-4
+BOOTVER=1.1.0-5
 ver_of() { case "$1" in lcos-base) echo "$BASEVER";; lcos-archive-keyring) echo "$KEYVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-desktop) echo "$DESKVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
 PKGS="lcos-branding lcos-base lcos-desktop-config lcos-appimage-thumbnailer lcos-archive-keyring lcos-desktop lcos-theme-clearlooks lcos-zork lcos-bootmenu"
 SEED=
