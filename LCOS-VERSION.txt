@@ -353,6 +353,13 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     bottom; they size to their content. Depends unchanged. Image name
     unchanged. See SEED-lcos-software-center-1.1.0-6.txt. Not baked. No
     apt publish.
+  2026-12-16: Command Center (lcos-settings) 1.1.0-13 from lcos-settings
+    branch lcos-settings-1.1.0-13 6b99373c (PR #30, version bump, not
+    merged; based on master ae36e4ac, squash-merge of PR #29) replaces
+    1.1.0-12. Appearance > Window manager dropdown no longer fills with
+    repeated entries on each visit to the page (TEM-93). Depends
+    unchanged. Image name unchanged. See
+    SEED-lcos-settings-1.1.0-13.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
