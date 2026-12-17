@@ -1,0 +1,11 @@
+# LCOS 1.1 Beta 1 (TEM-91): Bulk Rename is removed from the menus.
+# thunar ships this entry, so Thunar itself stays installed; this
+# override in /usr/local/share/applications wins over the package
+# .desktop and survives thunar upgrades. "thunar --bulk-rename" still
+# works from a terminal.
+[Desktop Entry]
+Type=Application
+Name=Bulk Rename
+Exec=thunar --bulk-rename %F
+NoDisplay=true
+Hidden=true

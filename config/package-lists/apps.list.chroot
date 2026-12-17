@@ -21,7 +21,8 @@ lcos-settings
 htop
 curl
 gparted
-synaptic
+# LCOS 1.1 Beta 1 (TEM-91): Synaptic Package Manager removed.
+# lcos-software-center is the package front end.
 lcos-updates
 lcos-branding
 lcos-archive-keyring
@@ -39,7 +40,7 @@ nano
 # Systems upgraded from 1.0.x keep galculator installed (no Conflicts/Replaces).
 lunduke-calculator
 frotz
-aisleriot
+# LCOS 1.1 Beta 1 (TEM-91): Solitaire (aisleriot) removed from Games.
 lunduke-space
 lunduke-paint
 # Lunduke Video (GTK 3 + libmpv, no Qt) replaces VLC as the video player.

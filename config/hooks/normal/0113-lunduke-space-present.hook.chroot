@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+# Lunduke Space from packages.chroot.
+# Fail the bake if the binary the Games menu will Exec is missing.
+# (Aisleriot / Solitaire was removed in 1.1 Beta 1, TEM-91, so the
+# /usr/games/sol check is gone.)
+if [ ! -x /usr/bin/lunduke-space ]; then
+	echo "ERROR: /usr/bin/lunduke-space missing; lunduke-space deb did not land" >&2
+	exit 1
+fi

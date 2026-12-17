@@ -6,7 +6,8 @@ xfce4
 # fails with "No authentication agent is running" (110-08, Software Center).
 xfce-polkit
 # xfce4-goodies Depends: xfburn — list the rest explicitly so Xfburn stays out
-ristretto
+# LCOS 1.1 Beta 1 (editor's menu cleanup notes, TEM-91): Ristretto Image
+# Viewer removed. Image defaults stay Lunduke Paint (mimeapps.list).
 # #132 (0.9.3): archive manager. thunar-archive-plugin gives Thunar right-click
 # Extract/Create Archive and uses xarchiver as its backend.
 thunar-archive-plugin
@@ -49,7 +50,7 @@ gtk2-engines
 # /usr/bin/gio for Bob's live .desktop trust script
 libglib2.0-bin
 thunar
-xfce4-notes
+# LCOS 1.1 Beta 1 (TEM-91): Notes (xfce4-notes) removed.
 lightdm
 lightdm-gtk-greeter
 dbus-x11
