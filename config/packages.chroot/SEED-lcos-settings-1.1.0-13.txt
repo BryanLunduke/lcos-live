@@ -1,0 +1,27 @@
+SEED LCOS lcos-settings (Command Center) 1.1.0-13 2026-12-16
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-settings 1.1.0-12 (removed from this directory; git history has it;
+SEED-lcos-settings-1.1.0-12.txt is kept as the record of that build).
+
+lcos-settings 1.1.0-13 amd64
+  Built on the box (Debian 13.8, g++ 14.2.0-1, dpkg-buildpackage -b -uc -us,
+  exit 0) from BryanLunduke/lcos-settings branch lcos-settings-1.1.0-13
+  6b99373c6eaeb5824f1515996f2bf71d15c625ef (PR #30, version bump, not merged),
+  based on master ae36e4ace4c81477a75edca96d139279f68337c4 (squash-merge of
+  PR #29). No tag.
+  Change from 1.1.0-12: Appearance > Window manager dropdown no longer fills
+  with repeated entries. The theme lists were appended again on every visit
+  to the page and on revert, without clearing the old entries first; they
+  are now cleared before they are refilled (TEM-93, PR #29).
+  Checked with the packaged binary (extracted from the deb) on Xvfb :314
+  with xfwm4: opened Appearance, went to Overview and back four more times,
+  and opened the Window manager dropdown on each of the five visits. Each
+  time it listed the same 6 entries once each (Daloa, Default,
+  Default-hdpi, Default-xhdpi, Kokodi, Moheli); the dropdown crops of all
+  five visits are pixel-identical.
+  Meson tests: 3 OK (logic, session, ui), 1 skipped (services: python3-dbusmock
+  and cupsd missing), 0 failed. The ui test visits Appearance three times and
+  sees 6 rows, 6 distinct, each time at scale 1 and scale 2.
+  Depends, Recommends and Breaks unchanged from 1.1.0-12.
+  No "Excalibur" in the package contents or control fields.
+  Size: 4328740 bytes; SHA256 e2303e3c03d3a8ed688798577bffe0c01558b9b5995b4f0dbc88668c79f402ae; see SHA256SUMS.
