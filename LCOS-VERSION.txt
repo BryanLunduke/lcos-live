@@ -327,6 +327,16 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     new keyring password; a blank one means no later prompts but stores
     secrets unencrypted. No keyring is pre-created. New ISO builds only;
     1.0.x is unaffected. Image name unchanged. Not baked. No apt publish.
+  2026-12-16: Lunduke System Monitor
+    (BryanLunduke/LundukeSystemMonitor) 1.1.0-1 replaces xfce4-taskmanager
+    ("Task Manager") on new images. Built from branch lsm-icon-1.1.0
+    b5417e7f (PR #20, not merged; based on master 2ebbca7a). Version
+    1.1.0; new green bench oscilloscope icon (candidate A, editor's
+    pick). desktop.list.chroot lists lunduke-system-monitor instead of
+    xfce4-taskmanager. Menu entry "Lunduke System Monitor" under System.
+    Systems upgraded from 1.0.x keep xfce4-taskmanager (no
+    Conflicts/Replaces). See SEED-lunduke-system-monitor-1.1.0-1.txt.
+    Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

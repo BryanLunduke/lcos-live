@@ -1,0 +1,38 @@
+SEED LCOS lunduke-system-monitor 1.1.0-1 2026-12-16
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces xfce4-taskmanager (menu name "Task Manager") on new images
+(desktop.list.chroot). xfce4-taskmanager is not removed from systems
+upgraded from 1.0.x; there is no Conflicts or Replaces.
+
+lunduke-system-monitor 1.1.0-1 amd64
+  Box build (Debian trixie, dpkg-buildpackage -us -uc -b) of
+  BryanLunduke/LundukeSystemMonitor branch lsm-icon-1.1.0
+  b5417e7f770162b7507593b2f0f4a9e22c15493d (PR #20, not merged), based on
+  master 2ebbca7ac14b1919eb6c0fed19c7c00086be4b5e. No tag.
+  If PR #20 is squash-merged, the merged commit gets a new SHA; rebuild
+  from master and reseed if the editor wants the seed to name master.
+  Version 1.1.0, in step with the other LCOS 1.1 apps (was 0.3.16).
+  New icon: candidate A, a green bench oscilloscope (editor's pick), in
+  hicolor 16/22/24/32/48/64/128/256/512 + scalable. 16 px and 24 px are
+  hand-tuned; 22 px is rendered from the 24 px drawing.
+  About: version 1.1.0, Copyright © 2026 Lunduke Journal, Credits
+  Lunduke Journal, GPL-3.0, the GitHub link, and the new icon.
+  Menu entry: "Lunduke System Monitor" under System
+  (org.lunduke.SystemMonitor.desktop, Categories=System;Monitor;GTK;).
+  xfce4-taskmanager's entry "Task Manager" (System;Utility;) is gone from
+  new images with the package.
+  Tests: the package build compiles cleanly. On the build box the test
+  step fails the same way on unmodified master: parsers aborts at
+  tests/test_parse.cpp:445 (cpus[0] read after parse_stat("", cpus)
+  cleared the vector) and exercise needs openbox, which is not installed.
+  Built with DEB_BUILD_OPTIONS=nocheck. history-draw and ui-smoke pass.
+  About dialog checked on Xvfb :306.
+  Depends: libatkmm-1.6-1v5 (>= 2.28.4), libc6 (>= 2.38),
+  libcairomm-1.0-1v5 (>= 1.14.5), libgcc-s1 (>= 3.0),
+  libglib2.0-0t64 (>= 2.30.0), libglibmm-2.4-1t64 (>= 2.66.8),
+  libgtk-3-0t64 (>= 3.9.10), libgtkmm-3.0-1t64 (>= 3.24.10),
+  libpangocairo-1.0-0 (>= 1.14.0), libpangomm-1.4-1v5 (>= 2.46.4),
+  libsigc++-2.0-0v5 (>= 2.8.0), libstdc++6 (>= 13.1). All were fetched
+  from the Devuan mirror in the 110-09 bake (build uses
+  --apt-recommends false; these are Depends, so they are pulled in).
+  Size: 328300 bytes; SHA256 5e717c60d0644f2d591fb2ede07b91ff2d2558f3b1ebd9a4bfbb018d1e277c3f; see SHA256SUMS.
