@@ -1,0 +1,31 @@
+SEED LCOS lcos-software-center (LCOS Software Center) 1.1.0-7 2026-12-16
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-software-center 1.1.0-6 (removed from this directory; git history has it;
+SEED-lcos-software-center-1.1.0-6.txt is kept as the record of that build).
+
+lcos-software-center 1.1.0-7 amd64
+  Built on the box (Debian 13.8, g++ 14.2.0-19, dpkg-buildpackage -us -uc -b,
+  exit 0) from BryanLunduke/LCOSSoftwareCenter branch
+  tem99-hide-codename-in-errors 58e7ab3e494c7b409782ec4885f1134564d05587
+  (PR #9), later squash-merged as master
+  ca3536ba768cd23c4de7d59f8b67b7e4a064cb0f. "git diff 58e7ab3e ca3536ba" is
+  empty, so the merged master tree is identical to the PR head this deb was
+  built from, and the PR build was reused. No tag.
+  Change from 1.1.0-6: error details and the apt log no longer show the base
+  distribution's codename (TEM-99). When a repository cannot be reached, the
+  "Could not install" error details and the Details log showed apt's raw
+  lines, such as "Failed to fetch
+  http://deb.devuan.org/merged/dists/excalibur-backports/InRelease".
+  hide_base_codename() now cleans every LOG and ERROR line from the
+  privileged helper, and the GUI's helper client cleans the lines it
+  receives: "excalibur-backports" becomes "backports",
+  "excalibur-security" and "excalibur-updates" become "security" and
+  "updates", and a bare "excalibur" becomes "release". URLs, hosts, IP
+  addresses and the failure reason are kept.
+  The shipped /usr/share/lcos-software-center/catalog.ini is byte-identical
+  to data/catalog.ini at ca3536ba and to the one in 1.1.0-6.
+  Meson tests under Xvfb: 3/3 OK (catalog, safety, gui), including new
+  safety tests for the cleaned network-error details.
+  Depends and Recommends unchanged from 1.1.0-6.
+  No "Excalibur" in the package contents, binaries or control fields.
+  Size: 299568 bytes; SHA256 c8656c67445b37b570357c42fe776b844bf5064a334928e2ba9a0dfe651d0c2c; see SHA256SUMS.
