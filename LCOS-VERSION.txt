@@ -337,6 +337,14 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     Systems upgraded from 1.0.x keep xfce4-taskmanager (no
     Conflicts/Replaces). See SEED-lunduke-system-monitor-1.1.0-1.txt.
     Not baked. No apt publish.
+  2026-12-16: About This Computer (lunduke-about) 1.1.0-3. Supporters of
+    LCOS gets "LCOS 1.0 Supporters" at the top of the names list and
+    "LCOS 1.1 Supporters" at the end, each with a blank line between it
+    and the names; new supporters go after the 1.1 heading. Built from
+    LCOS-AboutThisComputer branch about-1.1.0-3 8c258ab9 (PR #68, not
+    merged; based on master b3f40b7e, PR #67). Replaces 1.1.0-2 (moved to
+    superseded/, not committed). Depends unchanged. See
+    SEED-lunduke-about-1.1.0-3.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
