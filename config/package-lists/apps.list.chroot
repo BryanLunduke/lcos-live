@@ -49,7 +49,7 @@ lunduke-video
 # Lunduke Video Editor (GTK 3 + FFmpeg libav*, no Qt, no libmpv). New in 1.1 Beta 1.
 lunduke-video-editor
 # LCOS Software Center (GTK 3 gtkmm, pkexec + apt). New in 1.1; seeded deb in
-# config/packages.chroot, see SEED-lcos-software-center-1.1.0-5.txt.
+# config/packages.chroot, see SEED-lcos-software-center-1.1.0-6.txt.
 lcos-software-center
 lunduke-edit
 lunduke-about
