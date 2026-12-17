@@ -345,6 +345,14 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     merged; based on master b3f40b7e, PR #67). Replaces 1.1.0-2 (moved to
     superseded/, not committed). Depends unchanged. See
     SEED-lunduke-about-1.1.0-3.txt. Not baked. No apt publish.
+  2026-12-16: LCOS Software Center (lcos-software-center) 1.1.0-6 from
+    LCOSSoftwareCenter branch software-center-1.1.0-6 31f23323 (PR #8,
+    version bump, not merged; based on master 92fcf876, squash-merge of
+    PR #7) replaces 1.1.0-5. The Install Software and Remove Software
+    confirmation dialogs no longer have excessive empty space at the
+    bottom; they size to their content. Depends unchanged. Image name
+    unchanged. See SEED-lcos-software-center-1.1.0-6.txt. Not baked. No
+    apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 

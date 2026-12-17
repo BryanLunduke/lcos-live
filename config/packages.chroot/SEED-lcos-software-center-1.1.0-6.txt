@@ -1,0 +1,30 @@
+SEED LCOS lcos-software-center (LCOS Software Center) 1.1.0-6 2026-12-16
+Testing only. Unsigned. No ISO bake, no apt publish, no GitHub release.
+Replaces lcos-software-center 1.1.0-5 (removed from this directory; git history has it;
+SEED-lcos-software-center-1.1.0-5.txt is kept as the record of that build).
+
+lcos-software-center 1.1.0-6 amd64
+  Built on the box (Debian 13.8, g++ 14.2.0-19, dpkg-buildpackage -us -uc -b,
+  exit 0) from BryanLunduke/LCOSSoftwareCenter branch software-center-1.1.0-6
+  31f2332312d25bf45a7599e37ebddf858572286f (PR #8, version bump, not merged),
+  based on master 92fcf87658cd3f487b3af80bc3ac468c020d3c7c (squash-merge of
+  PR #7). No tag.
+  Change from 1.1.0-5: the Install Software and Remove Software confirmation
+  dialogs no longer have excessive empty space at the bottom; they size to
+  their content. Two causes were fixed: the progress view was shown by
+  show_all() and hidden again, leaving the dialog at the height it had with
+  both views, and the resizable dialog took its initial height from the
+  height needed at its minimum width, where the wrapping labels are taller.
+  The progress view is unchanged.
+  Checked with the packaged binary on Xvfb :314 with xfwm4: Remove Software
+  (git) 520x460 with the seeded 1.1.0-5, 520x284 with 1.1.0-6; Install
+  Software (libreoffice) 520x249; the progress view still shows the step,
+  progress bar and log.
+  The shipped /usr/share/lcos-software-center/catalog.ini is byte-identical
+  to data/catalog.ini at 92fcf876. /usr/libexec/lcos-software-center-priv is
+  byte-identical to the one in 1.1.0-5.
+  Meson tests: 2 OK (catalog, safety), 1 skipped (gui: no display during the
+  package build), 0 failed.
+  Depends and Recommends unchanged from 1.1.0-5.
+  No "Excalibur" in the package contents or control fields.
+  Size: 298396 bytes; SHA256 ae6388a22a956e22b764cc379539d36403bed8fce85229203189889c65f0dd39; see SHA256SUMS.
