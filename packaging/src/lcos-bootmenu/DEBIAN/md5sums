@@ -1,11 +1,11 @@
-d9dc5a3de5e9e7e6baed42180b0092ac  etc/default/grub.d/zz-lcos-bootmenu.cfg
+7c645868fa82a2bd0af8265c944711a4  etc/default/grub.d/zz-lcos-bootmenu.cfg
 5a4eb1c74ece78d927453aa910d6a271  etc/grub.d/00_00_lcos_keymap
 f25e89d245ab86d57b50ab7e9d7eaa8b  etc/grub.d/06_lcos_bootmenu
 3742fb11e4c51e1dcb92f594cca01a8e  etc/grub.d/15_lcos_safe_graphics
 4caa5ffc282295306e181d895ff7ed89  usr/lib/lcos-bootmenu/refind_x64.efi
 c9a2a3fd73100105daea927c87c7d1c1  usr/sbin/lcos-bootmenu
 19b9912f05601ae83e2a2a6989e82cfd  usr/share/doc/lcos-bootmenu/README.Debian
-6e8b8518ac70a7b3c4dae3d405d2eb9c  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
+015bb7640663659ecc73e0d2ab27f33b  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
 185dc9ad1c10d1e450548cf379009a8f  usr/share/doc/lcos-bootmenu/copyright
 0427da92ec0e8ae0a7181885eeeb66e0  usr/share/doc/lcos-bootmenu/lcos-menu.patch
 586062c84cec3e59215d7ebf2e8ef5f4  usr/share/doc/lcos-bootmenu/refind-README

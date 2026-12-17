@@ -1,0 +1,24 @@
+SEED LCOS lcos-bootmenu 1.1.0-5 2026-12-16 (built by packaging/build-110-system-debs.sh --seed --only lcos-bootmenu)
+Testing only. Unsigned; editor signs the archive. No apt publish, no GitHub release.
+lcos-beta only. Replaces lcos-bootmenu 1.1.0-4.
+
+Only change from 1.1.0-4: the installed GRUB menu shows one memtest86+
+entry instead of two (TEM-100). memtest86+ 7.20's /etc/grub.d/20_memtest86+
+adds a second "Memory test (..., serial console)" entry next to the normal
+one on BIOS and UEFI installs (seen in the 110-07, 110-08 and 110-09 QA).
+/etc/default/grub.d/zz-lcos-bootmenu.cfg now sets
+GRUB_MEMTEST_DISABLE_SERIAL=true, which that script reads, so only the
+normal memory test entry is written.
+
+Checked by running memtest86+ 7.20-1's /etc/grub.d/20_memtest86+ against
+the lcos-base 1.1.0-7 and lcos-bootmenu grub defaults: with 1.1.0-4 it
+wrote the normal and the serial console entry for each memtest image;
+with 1.1.0-5 only the normal entry.
+Depends, Pre-Depends and Recommends unchanged from 1.1.0-4.
+
+The same branch fixes the live ISO UEFI "unicode.pf2 not found" flash in
+config/bootloaders/grub-pc/config.cfg (no package change).
+
+Size: 288524 bytes.
+
+cf02d545103abff0881207c80d21d759c5ea4bd4882639b06a7f4c6636dbe091  lcos-bootmenu_1.1.0-5_amd64.deb

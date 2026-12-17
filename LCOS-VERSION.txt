@@ -360,6 +360,12 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     repeated entries on each visit to the page (TEM-93). Depends
     unchanged. Image name unchanged. See
     SEED-lcos-settings-1.1.0-13.txt. Not baked. No apt publish.
+  2026-12-16: boot menu fixes (TEM-100). lcos-bootmenu 1.1.0-5 replaces
+    1.1.0-4: the installed GRUB menu shows one memtest86+ entry instead of
+    two (the serial console entry is no longer added). The live ISO UEFI
+    GRUB config loads unicode.pf2 from /boot/grub, so the "unicode.pf2 not
+    found" flash after the rEFInd picker is gone. See
+    SEED-lcos-bootmenu-1.1.0-5.txt. Not baked. No apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
