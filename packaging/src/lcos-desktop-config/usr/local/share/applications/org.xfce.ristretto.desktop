@@ -7,3 +7,4 @@ Type=Application
 Name=Ristretto Image Viewer
 Exec=ristretto %U
 NoDisplay=true
+Hidden=true

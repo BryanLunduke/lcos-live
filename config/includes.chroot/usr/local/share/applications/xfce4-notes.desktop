@@ -7,3 +7,4 @@ Type=Application
 Name=Notes
 Exec=xfce4-notes
 NoDisplay=true
+Hidden=true

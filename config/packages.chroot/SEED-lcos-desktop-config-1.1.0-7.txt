@@ -8,9 +8,9 @@ git history has it; packaging/debs keeps it).
 LCOS 1.1 Beta 1 menu cleanup (editor's Beta ISO notes, TEM-91):
 - LCOS Software Center moves from the System menu to the top level of
   the Software menu, right below LCOS Command Center.
-- NoDisplay overrides in /usr/local/share/applications hide Bulk Rename
+- NoDisplay+Hidden overrides in /usr/local/share/applications hide Bulk Rename
   (thunar-bulk-rename.desktop; thunar stays installed), Ristretto Image
   Viewer and Notes (xfce4-notes).
 
 lcos-desktop-config 1.1.0-7 all
-  Size: 45252 bytes; SHA256 29a4a6148c7805facf4111b0e378ebb44ee90402227d9f269e1d531f3665ab4e; see SHA256SUMS.
+  Size: 45252 bytes; SHA256 99552e012a7ecf4e06104e50719825c4f276b034b89c56cbe66f149eb5ea9541; see SHA256SUMS.
