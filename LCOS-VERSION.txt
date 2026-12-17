@@ -366,6 +366,14 @@ Next bake filename: lcos-live-110-05.iso (test bake; not published until approve
     GRUB config loads unicode.pf2 from /boot/grub, so the "unicode.pf2 not
     found" flash after the rEFInd picker is gone. See
     SEED-lcos-bootmenu-1.1.0-5.txt. Not baked. No apt publish.
+  2026-12-16: LCOS Software Center (lcos-software-center) 1.1.0-7 from
+    LCOSSoftwareCenter master ca3536ba (squash-merge of PR #9; same tree
+    as PR head 58e7ab3e) replaces 1.1.0-6. Error details and the apt log
+    no longer show the base distribution's codename (TEM-99); for
+    example, a failed backports fetch is shown as
+    "dists/backports/InRelease". Depends unchanged. Image name
+    unchanged. See SEED-lcos-software-center-1.1.0-7.txt. Not baked. No
+    apt publish.
 Autologin stays ON by default; screensaver and lock stay OFF by default.
 Apt: do NOT publish from this open until approved. Official 1.0.1 overlay is live (lcosrepo1 facb90f5).
 
