@@ -42,4 +42,17 @@ if [ "$1" = remove ] || [ "$1" = purge ]; then
 			--divert "$diverted" --remove "$target"
 	done
 fi
+
+# LCOS 1.1 (#209): undo the Wayland session divert on remove and on purge.
+# Only a diversion this package added is removed; --rename moves
+# xfce-wayland.desktop.disabled back.
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+	target=/usr/share/wayland-sessions/xfce-wayland.desktop
+	diverted=/usr/share/wayland-sessions/xfce-wayland.desktop.disabled
+	existing=$(dpkg-divert --list "$target" 2>/dev/null || true)
+	if printf '%s\n' "$existing" | grep -q 'by lcos-desktop-config$'; then
+		dpkg-divert --package lcos-desktop-config --rename \
+			--divert "$diverted" --remove "$target"
+	fi
+fi
 exit 0
