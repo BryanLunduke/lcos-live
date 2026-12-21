@@ -169,6 +169,43 @@ pin_terminal() {
 	fi
 }
 
+# LCOS 1.1 (#209): LightDM's session menu lists every *.desktop file in
+# /usr/share/wayland-sessions, including xfce4-session's
+# xfce-wayland.desktop ("Xfce Session (Wayland)"). LCOS runs on XLibre and
+# ships no Wayland compositor, so that session hangs. Divert the file to
+# xfce-wayland.desktop.disabled; LightDM only reads *.desktop, so the entry
+# disappears, and an xfce4-session upgrade installs the file at the diverted
+# name instead of bringing it back. Other Wayland sessions a user installs
+# later still show up. The diversion is added even when the file is not
+# there yet, so it also covers xfce4-session being installed afterwards.
+# --package (not --local) records the diversion as ours; a diversion
+# someone else added is left alone.
+install_wayland_session_divert() {
+	target=/usr/share/wayland-sessions/xfce-wayland.desktop
+	diverted=/usr/share/wayland-sessions/xfce-wayland.desktop.disabled
+	existing=$(dpkg-divert --list "$target" 2>/dev/null || true)
+	if [ -z "$existing" ]; then
+		# Leftover .disabled with no recorded diversion (a manual fix or
+		# an interrupted earlier run). dpkg-divert --rename --add refuses
+		# to overwrite it, so clear it when it is a copy of the session
+		# file or is not owned by a package; otherwise skip and continue.
+		if [ -e "$diverted" ] || [ -L "$diverted" ]; then
+			if [ -f "$target" ] && [ -f "$diverted" ] && cmp -s "$target" "$diverted"; then
+				rm -f "$diverted"
+			elif ! dpkg-query -S "$diverted" >/dev/null 2>&1; then
+				rm -f "$diverted"
+			else
+				echo "lcos-desktop-config: $diverted already exists and is owned by another package; not diverting $target" >&2
+				return 0
+			fi
+		fi
+		dpkg-divert --package lcos-desktop-config --rename \
+			--divert "$diverted" --add "$target"
+	elif ! printf '%s\n' "$existing" | grep -q 'by lcos-desktop-config$'; then
+		echo "lcos-desktop-config: $target is diverted by another package; leaving it" >&2
+	fi
+}
+
 if [ "$1" = triggered ]; then
 	install_redirects
 	exit 0
@@ -176,6 +213,7 @@ fi
 
 if [ "$1" = configure ]; then
 	install_display_divert
+	install_wayland_session_divert
 	install_redirects
 	# Conffiles under /etc/xdg and /etc/skel are updated by dpkg when the
 	# admin has not edited them. Homes are not conffiles.

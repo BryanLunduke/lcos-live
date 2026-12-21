@@ -36,6 +36,11 @@ v4l-utils
 # Vulkan (Mesa ICDs only)
 mesa-vulkan-drivers
 
+# Graphics probing/testing tools (#177, editor 2026-12-21): glxinfo,
+# glxgears, eglinfo. mesa-utils Depends mesa-utils-bin; ~3 MB installed,
+# no services or autostart items.
+mesa-utils
+
 # Thunderbolt / USB4 userspace (editor via Ted 2026-10-02)
 bolt
 
