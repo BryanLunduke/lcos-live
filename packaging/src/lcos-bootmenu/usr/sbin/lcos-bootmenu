@@ -9,17 +9,20 @@
 # never writes EFI/lcos/grub.cfg. The "Boot options" image, which only sets
 # lcos_show_menu=1 and then loads the same config, lives in EFI/lcos-bootmenu.
 #
-# rEFInd is not started from a package script: a 1.0.x upgrade that installs
-# this package does not touch the ESP. Calamares calls `lcos-bootmenu install`
-# after GRUB on a new install. A failure here must not fail the install:
-# install/refresh log a warning and exit 0, leaving GRUB bootable.
+# Calamares calls `lcos-bootmenu install` after GRUB on a new install.
+# A 1.0.x → 1.1 upgrade runs `lcos-bootmenu upgrade-install` once from
+# postinst on a real installed system. That path keeps every guard
+# fail-open: GRUB stays bootable, apt never fails, and a skip leaves
+# the themed GRUB menu. A failure here must not fail the install:
+# install/refresh/upgrade-install log a warning and exit 0.
 # BIOS machines return success without writing a boot sector; they use the
 # GRUB theme shipped in this package.
 #
 #   lcos-bootmenu install
-#   lcos-bootmenu refresh     same as install, when the marker is present
-#   lcos-bootmenu remove      drop rEFInd and show GRUB's menu again
-#   lcos-bootmenu status      print firmware, ESP, marker and NVRAM state
+#   lcos-bootmenu refresh         same as install, when the marker is present
+#   lcos-bootmenu upgrade-install one-time 1.0.x → 1.1 migration
+#   lcos-bootmenu remove          drop rEFInd and show GRUB's menu again
+#   lcos-bootmenu status          print firmware, ESP, marker and NVRAM state
 #
 # Optional environment (rescue and image tests; a normal install leaves
 # them unset):
@@ -37,8 +40,20 @@
 #                              The hidden-GRUB drop-in is not written.
 #   LCOS_BOOTMENU_SKIP_GRUB_MKCONFIG=1
 #                              do not run update-grub
+#   LCOS_BOOTMENU_FORCE_MKCONFIG=1
+#                              run update-grub even when BOOT is not /boot
+#                              (tests mock update-grub on PATH)
 #   LCOS_BOOTMENU_SKIP_KEYMAP=1
 #                              do not write /boot/grub/lcos.gkb
+#   LCOS_BOOTMENU_STAMP        migrated stamp (default /var/lib/lcos/bootmenu-migrated)
+#   LCOS_BOOTMENU_DISABLED     opt-out file (default /etc/lcos/bootmenu-disabled)
+#   LCOS_BOOTMENU_UPGRADE_LOG  upgrade log (default /var/log/lcos-bootmenu-upgrade.log)
+#   LCOS_BOOTMENU_EFIVARS      efivarfs dir (default /sys/firmware/efi/efivars)
+#   LCOS_BOOTMENU_LOCKDOWN     lockdown file (default /sys/kernel/security/lockdown)
+#   LCOS_BOOTMENU_LIVE_MEDIUM  live-medium path (default /run/live/medium)
+#   LCOS_BOOTMENU_LIVE_MOUNT   live-mount path (default /lib/live/mount)
+#   LCOS_BOOTMENU_TEST_CHROOT=1
+#                              treat this process as a chroot (tests)
 set -euE
 
 SHARE=${LCOS_BOOTMENU_SHARE:-/usr/share/lcos-bootmenu}
@@ -49,9 +64,17 @@ GRUB_D=${LCOS_BOOTMENU_GRUB_D:-/etc/default/grub.d}
 UEFI_DROPIN="$GRUB_D/zz-lcos-bootmenu-uefi.cfg"
 MARKER_NAME=".lcos-bootmenu"
 OURS_DIR="lcos-bootmenu"
+STAMP=${LCOS_BOOTMENU_STAMP:-/var/lib/lcos/bootmenu-migrated}
+DISABLED=${LCOS_BOOTMENU_DISABLED:-/etc/lcos/bootmenu-disabled}
+UPGRADE_LOG=${LCOS_BOOTMENU_UPGRADE_LOG:-/var/log/lcos-bootmenu-upgrade.log}
+EFIVARS=${LCOS_BOOTMENU_EFIVARS:-/sys/firmware/efi/efivars}
+LOCKDOWN=${LCOS_BOOTMENU_LOCKDOWN:-/sys/kernel/security/lockdown}
+LIVE_MEDIUM=${LCOS_BOOTMENU_LIVE_MEDIUM:-/run/live/medium}
+LIVE_MOUNT=${LCOS_BOOTMENU_LIVE_MOUNT:-/lib/live/mount}
+ESP_MIN_KIB=30720
 
 usage() {
-	echo "usage: lcos-bootmenu install|refresh|remove|status" >&2
+	echo "usage: lcos-bootmenu install|refresh|upgrade-install|remove|status" >&2
 	exit 2
 }
 
@@ -59,11 +82,11 @@ warn() {
 	echo "lcos-bootmenu: $*" >&2
 }
 
-# install/refresh must not abort Calamares. set -E (errtrace) is required:
-# without it bash does not run this trap inside a function, and almost all
-# of the work is in functions. An unexpected error leaves the system GRUB
-# in place and returns success.
-if [ "${1:-}" = install ] || [ "${1:-}" = refresh ]; then
+# install/refresh/upgrade-install must not abort Calamares or apt.
+# set -E (errtrace) is required: without it bash does not run this trap
+# inside a function, and almost all of the work is in functions. An
+# unexpected error leaves the system GRUB in place and returns success.
+if [ "${1:-}" = install ] || [ "${1:-}" = refresh ] || [ "${1:-}" = upgrade-install ]; then
 	trap 'warn "install stopped near line $LINENO; the system GRUB was left in place"; exit 0' ERR
 fi
 
@@ -151,6 +174,95 @@ want_uefi() {
 	[ -d /sys/firmware/efi ]
 }
 
+in_chroot() {
+	[ "${LCOS_BOOTMENU_TEST_CHROOT:-}" = 1 ] && return 0
+	command -v ischroot >/dev/null 2>&1 && ischroot
+}
+
+# ISO builds, Calamares package steps, and live USB sessions must not
+# migrate and must not write the stamp.
+skip_upgrade_environment() {
+	[ -n "${DPKG_ROOT:-}" ] && return 0
+	in_chroot && return 0
+	[ -e "$LIVE_MEDIUM" ] && return 0
+	[ -e "$LIVE_MOUNT" ] && return 0
+	return 1
+}
+
+log_upgrade() {
+	mkdir -p "$(dirname "$UPGRADE_LOG")" 2>/dev/null || true
+	printf '%s %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$*" >> "$UPGRADE_LOG" 2>/dev/null || true
+}
+
+write_stamp() {
+	mkdir -p "$(dirname "$STAMP")" 2>/dev/null || true
+	printf '%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$STAMP" 2>/dev/null || true
+}
+
+write_disabled() {
+	mkdir -p "$(dirname "$DISABLED")" 2>/dev/null || true
+	printf '%s\n' "disabled by lcos-bootmenu remove" > "$DISABLED" 2>/dev/null || true
+}
+
+clear_disabled() {
+	rm -f "$DISABLED" 2>/dev/null || true
+}
+
+# Last byte of the EFI SecureBoot variable is 0x01 when firmware Secure
+# Boot is on. Kernel lockdown other than [none] is treated the same:
+# unsigned refind_x64.efi would be rejected.
+secure_boot_enabled() {
+	f=''
+	last=''
+	if [ -d "$EFIVARS" ]; then
+		for f in "$EFIVARS"/SecureBoot-*; do
+			[ -f "$f" ] || continue
+			last=$(tail -c 1 "$f" 2>/dev/null | od -An -tu1 | tr -d '[:space:]')
+			[ "$last" = 1 ] && return 0
+		done
+	fi
+	if [ -f "$LOCKDOWN" ]; then
+		if ! grep -q '\[none\]' "$LOCKDOWN" 2>/dev/null; then
+			return 0
+		fi
+	fi
+	return 1
+}
+
+esp_mounted_rw() {
+	opts=
+	[ -d "$ESP" ] || return 1
+	opts=$(findmnt -no OPTIONS --target "$ESP" 2>/dev/null || true)
+	case ",$opts," in
+		*,ro,*) return 1 ;;
+	esac
+	probe="$ESP/.lcos-bootmenu-write-test.$$"
+	if touch "$probe" 2>/dev/null; then
+		rm -f "$probe"
+		return 0
+	fi
+	return 1
+}
+
+esp_free_kib() {
+	df -Pk "$ESP" 2>/dev/null | awk 'NR==2 {print $4}'
+}
+
+apply_grub_theme() {
+	run_grub_mkconfig || warn "update-grub failed; GRUB's previous config is still there"
+}
+
+marker_path() {
+	echo "$ESP/EFI/refind/$MARKER_NAME"
+}
+
+foreign_refind_present() {
+	[ -d "$ESP/EFI/refind" ] || [ -d "$ESP/EFI/REFIND" ] || return 1
+	[ -f "$(marker_path)" ] && return 1
+	[ -f "$ESP/EFI/REFIND/$MARKER_NAME" ] && return 1
+	return 0
+}
+
 refind_share() {
 	if [ -n "${LCOS_BOOTMENU_REFIND_DIR:-}" ]; then
 		echo "$LCOS_BOOTMENU_REFIND_DIR"
@@ -187,7 +299,9 @@ partuuid_of() {
 # disk used. Never the removable fallback and never our own directory.
 find_grub_efi() {
 	id=$1
-	name= f= base=
+	name=''
+	f=''
+	base=''
 	for name in lcos debian devuan; do
 		f="$ESP/EFI/$name/grub$id.efi"
 		if [ -f "$f" ]; then
@@ -241,7 +355,7 @@ run_grub_mkconfig() {
 	if [ "${LCOS_BOOTMENU_SKIP_GRUB_MKCONFIG:-}" = 1 ]; then
 		return 0
 	fi
-	if [ "$BOOT" != /boot ]; then
+	if [ "$BOOT" != /boot ] && [ "${LCOS_BOOTMENU_FORCE_MKCONFIG:-}" != 1 ]; then
 		warn "not running update-grub (BOOT is $BOOT, not /boot)"
 		return 0
 	fi
@@ -340,7 +454,7 @@ write_boot_options_cfg() {
 # GRUB image that loads EFI/lcos-bootmenu/grub.cfg (the variable, then the
 # real config). This is not the system GRUB.
 build_menu_efi() {
-	arch=$1          # x64 or ia32
+	# $1 is x64 or ia32; the image format is $2.
 	grub_fmt=$2      # x86_64-efi or i386-efi
 	out_efi=$3
 	moddir="/usr/lib/grub/$grub_fmt"
@@ -629,23 +743,23 @@ install_menu() {
 		# Nothing here writes a boot sector.
 		run_grub_mkconfig || warn "update-grub failed; GRUB's previous config is still there"
 		echo "lcos-bootmenu: not a UEFI boot. The GRUB theme is already installed; rEFInd was not."
-		exit 0
+		return 0
 	fi
 	if [ ! -d "$THEME_SRC" ]; then
 		warn "theme missing at $THEME_SRC; GRUB boot left as-is"
-		exit 0
+		return 0
 	fi
 	if ! findmnt "$ESP" >/dev/null 2>&1 && [ ! -d "$ESP/EFI" ]; then
 		warn "ESP is not mounted at $ESP; GRUB boot left as-is"
-		exit 0
+		return 0
 	fi
 	src=$(refind_share) || {
 		warn "refind_x64.efi not found (install the refind package); GRUB boot left as-is"
-		exit 0
+		return 0
 	}
 	grub_x64=$(find_grub_efi x64) || {
 		warn "no grubx64.efi under $ESP/EFI (run grub-install first); GRUB boot left as-is"
-		exit 0
+		return 0
 	}
 	grub_dir=$(basename "$(dirname "$grub_x64")")
 	# Remember the real binary. Nothing below may replace it.
@@ -693,13 +807,13 @@ install_menu() {
 	now=$(md5sum "$grub_x64" | awk '{print $1}')
 	if [ "$now" != "$grub_sum" ]; then
 		warn "system GRUB $grub_x64 changed during install; that must not happen"
-		exit 0
+		return 0
 	fi
 	if [ -n "$stub_sum" ]; then
 		now=$(md5sum "$ESP/EFI/$grub_dir/grub.cfg" | awk '{print $1}')
 		if [ "$now" != "$stub_sum" ]; then
 			warn "GRUB stub $ESP/EFI/$grub_dir/grub.cfg changed during install; that must not happen"
-			exit 0
+			return 0
 		fi
 	fi
 	nvram_ok=no
@@ -725,10 +839,121 @@ install_menu() {
 	fi
 }
 
+# One-time 1.0.x → 1.1 migration. Every guard fails open to themed GRUB
+# and returns 0 so dpkg/apt never fails. The stamp is written only on a
+# real installed system, after the attempt, including fallbacks.
+upgrade_install_menu() {
+	avail=''
+	grub_x64=''
+	reason=''
+
+	if skip_upgrade_environment; then
+		echo "lcos-bootmenu: upgrade-install skipped (chroot, DPKG_ROOT, or live session); stamp not written"
+		return 0
+	fi
+
+	if [ -f "$DISABLED" ]; then
+		log_upgrade "skip opt-out: $DISABLED is present; rEFInd was not installed"
+		echo "lcos-bootmenu: boot menu opt-out is set; rEFInd was not installed"
+		return 0
+	fi
+
+	if [ -f "$STAMP" ]; then
+		if [ -f "$(marker_path)" ]; then
+			install_menu
+			log_upgrade "already migrated; refreshed existing LCOS rEFInd"
+		else
+			log_upgrade "already migrated; stamp present, no further change"
+		fi
+		return 0
+	fi
+
+	if [ -f "$(marker_path)" ]; then
+		install_menu
+		write_stamp
+		log_upgrade "marker already present; refreshed LCOS rEFInd and stamped migrated"
+		echo "lcos-bootmenu: existing LCOS boot menu refreshed"
+		return 0
+	fi
+
+	if ! want_uefi; then
+		install_menu
+		write_stamp
+		log_upgrade "BIOS: left boot sector untouched; applied GRUB theme; stamped migrated"
+		return 0
+	fi
+
+	if secure_boot_enabled; then
+		apply_grub_theme
+		write_stamp
+		reason="Secure Boot is enabled; unsigned rEFInd was not installed; themed GRUB kept"
+		log_upgrade "$reason"
+		warn "$reason"
+		return 0
+	fi
+
+	if foreign_refind_present; then
+		apply_grub_theme
+		write_stamp
+		reason="foreign rEFInd at $ESP/EFI/refind has no .lcos-bootmenu marker; left untouched"
+		log_upgrade "$reason"
+		warn "$reason"
+		return 0
+	fi
+
+	if ! esp_mounted_rw; then
+		apply_grub_theme
+		write_stamp
+		reason="ESP $ESP is not mounted read-write; rEFInd skipped; themed GRUB kept"
+		log_upgrade "$reason"
+		warn "$reason"
+		return 0
+	fi
+
+	avail=$(esp_free_kib || true)
+	case "$avail" in
+		''|*[!0-9]*)
+			apply_grub_theme
+			write_stamp
+			reason="could not read free space on ESP $ESP; rEFInd skipped; themed GRUB kept"
+			log_upgrade "$reason"
+			warn "$reason"
+			return 0
+			;;
+	esac
+	if [ "$avail" -lt "$ESP_MIN_KIB" ]; then
+		apply_grub_theme
+		write_stamp
+		reason="ESP $ESP has ${avail} KiB free (need ${ESP_MIN_KIB} KiB); rEFInd skipped; themed GRUB kept"
+		log_upgrade "$reason"
+		warn "$reason"
+		return 0
+	fi
+
+	if ! grub_x64=$(find_grub_efi x64); then
+		apply_grub_theme
+		write_stamp
+		reason="no grubx64.efi under $ESP/EFI; rEFInd skipped; themed GRUB kept"
+		log_upgrade "$reason"
+		warn "$reason"
+		return 0
+	fi
+
+	install_menu
+	write_stamp
+	if [ -f "$(marker_path)" ]; then
+		log_upgrade "UEFI upgrade: installed LCOS rEFInd; system GRUB $grub_x64 left untouched; stamped migrated"
+	else
+		log_upgrade "UEFI upgrade: rEFInd was not installed; themed GRUB kept; stamped migrated"
+	fi
+	return 0
+}
+
 restore_saved_fallback() {
 	fb=$1
 	stem=$2
-	saved= orig=
+	saved=''
+	orig=''
 	for saved in "$fb/$stem.efi.lcos-saved" "$fb/$(printf '%s' "$stem" | tr '[:lower:]' '[:upper:]').EFI.lcos-saved"; do
 		[ -f "$saved" ] || continue
 		orig=${saved%.lcos-saved}
@@ -759,6 +984,9 @@ remove_recorded_path() {
 
 remove_menu() {
 	restored_fallback=0
+	# Record the opt-out first so a later package upgrade never puts
+	# rEFInd back after an admin asked for GRUB.
+	write_disabled
 	if [ "${LCOS_BOOTMENU_PLATFORM:-auto}" = bios ] && [ ! -d "$ESP/EFI/refind" ]; then
 		echo "lcos-bootmenu: nothing to remove"
 		exit 0
@@ -848,6 +1076,16 @@ status_menu() {
 	if grub_found=$(find_grub_efi x64 2>/dev/null); then
 		grub_dir=$(basename "$(dirname "$grub_found")")
 	fi
+	if [ -f "$STAMP" ]; then
+		migrated=yes
+	else
+		migrated=no
+	fi
+	if [ -f "$DISABLED" ]; then
+		disabled=yes
+	else
+		disabled=no
+	fi
 	echo "firmware: $fw"
 	echo "esp: $ESP"
 	echo "refind: $refind"
@@ -856,12 +1094,18 @@ status_menu() {
 	echo "nvram: $nvram"
 	echo "hidden-grub: $hidden"
 	echo "grub-directory: $grub_dir"
+	echo "migrated: $migrated"
+	echo "disabled: $disabled"
 	echo "bootloader-id: lcos (FAT shows this directory as EFI/lcos or EFI/LCOS; they are the same folder)"
 }
 
 [ $# -eq 1 ] || usage
 case "$1" in
-	install|refresh) install_menu ;;
+	install|refresh)
+		clear_disabled
+		install_menu
+		;;
+	upgrade-install) upgrade_install_menu ;;
 	remove) remove_menu ;;
 	status) status_menu ;;
 	*) usage ;;

@@ -104,10 +104,39 @@ repository.
 
 Upgrades from 1.0.x
 -------------------
-Installing this package does not modify the EFI system partition and
-does not run update-grub. The theme drop-in applies the next time
-grub-mkconfig runs (a later kernel update). To switch a UEFI machine
-that is already installed:
+lcos-base 1.1.0-8 Depends on this package, so a 1.0.x → 1.1 upgrade
+installs it even when Updates runs apt-get with --no-install-recommends.
+Installing refind still does not write the EFI system partition:
+refind/install_to_esp stays false (this package's preinst, lcos-base
+preinst and postinst, and /etc/apt/apt.conf.d/90lcos-refind-no-esp).
+
+On a real installed system, postinst runs `lcos-bootmenu upgrade-install`
+once. That command is a no-op in a chroot, when DPKG_ROOT is set, and
+on a live USB (/run/live/medium or /lib/live/mount). Those sessions do
+not write the stamp.
+
+The one-time stamp is /var/lib/lcos/bootmenu-migrated. It is written
+after the attempt, whether rEFInd was installed or the machine stayed
+on themed GRUB, so a later 1.1.x package update does not try again.
+If EFI/refind/.lcos-bootmenu is already present (a fresh 1.1 Calamares
+install), upgrade-install only refreshes the picker and writes the
+stamp.
+
+Every guard fails open to themed GRUB and exits 0, so apt never fails:
+
+- BIOS: no boot sector is written; update-grub applies the theme.
+- UEFI Secure Boot (SecureBoot efivar last byte 0x01, or kernel
+  lockdown other than [none]): unsigned rEFInd is skipped.
+- Foreign rEFInd (EFI/refind without .lcos-bootmenu): left untouched.
+- ESP not mounted read-write, or less than 30 MiB (30720 KiB) free:
+  rEFInd is skipped.
+- Missing grubx64.efi: rEFInd is skipped. An existing LCOS GRUB is
+  never replaced; a non-LCOS EFI/BOOT/BOOTX64.EFI is never overwritten.
+
+Each decision is appended as one timestamped line to
+/var/log/lcos-bootmenu-upgrade.log.
+
+To switch a UEFI machine by hand:
 
     sudo lcos-bootmenu install
 
@@ -116,11 +145,13 @@ package wrote:
 
     sudo lcos-bootmenu remove
 
-`apt remove lcos-bootmenu` runs that. `apt purge` also drops the
+`remove` writes /etc/lcos/bootmenu-disabled. Future upgrades then leave
+GRUB alone. An explicit `lcos-bootmenu install` clears that file.
+`apt remove lcos-bootmenu` runs remove. `apt purge` also drops the
 generated drop-in and keymap and runs update-grub. `refresh` is the
-same as `install`. After a GRUB update, postinst runs refresh when
-EFI/refind/.lcos-bootmenu exists, so the Boot options image is rebuilt
-from the new modules.
+same as `install`. After a GRUB update, postinst runs upgrade-install;
+when the stamp and EFI/refind/.lcos-bootmenu both exist, that refreshes
+the picker so the Boot options image is rebuilt from the new modules.
 
 What rEFInd cannot do
 ---------------------

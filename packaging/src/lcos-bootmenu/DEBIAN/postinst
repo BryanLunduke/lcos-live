@@ -1,15 +1,26 @@
 #!/bin/sh
 set -e
-# Do not install rEFInd on unpack. preinst only preseeds
-# refind/install_to_esp=false. The ESP is written by `lcos-bootmenu install`
-# (Calamares, after GRUB) or by an admin. configure refreshes an ESP that
-# already has our marker, including after a GRUB package update (trigger
-# on /usr/lib/grub), so the Boot options image is not left on old modules.
-# A chroot (the ISO build, and Calamares' package step before GRUB exists)
-# does not refresh and does not run update-grub.
+# One-time 1.0.x → 1.1 migration lives here: lcos-bootmenu and refind are
+# unpacked and ready, and postinst runs once per configure. preinst only
+# preseeds refind/install_to_esp=false. Upstream refind's postinst never
+# writes the ESP. Calamares still calls `lcos-bootmenu install` after GRUB
+# on a new install.
+# A chroot (the ISO build, and Calamares' package step before GRUB exists),
+# DPKG_ROOT, and a live USB session do not migrate and do not write the
+# stamp. configure / a GRUB trigger call `lcos-bootmenu upgrade-install`,
+# which refreshes an ESP that already has our marker, honours the opt-out
+# file, and otherwise runs the guarded one-time migration.
 
 in_chroot() {
 	command -v ischroot >/dev/null 2>&1 && ischroot
+}
+
+skip_migrate() {
+	[ -n "${DPKG_ROOT:-}" ] && return 0
+	in_chroot && return 0
+	[ -e "${LCOS_BOOTMENU_LIVE_MEDIUM:-/run/live/medium}" ] && return 0
+	[ -e "${LCOS_BOOTMENU_LIVE_MOUNT:-/lib/live/mount}" ] && return 0
+	return 1
 }
 
 preseed_refind() {
@@ -21,11 +32,11 @@ preseed_refind() {
 case "$1" in
 	configure|triggered)
 		preseed_refind
-		if [ -n "${DPKG_ROOT:-}" ] || in_chroot; then
+		if skip_migrate; then
 			exit 0
 		fi
-		if [ -f /boot/efi/EFI/refind/.lcos-bootmenu ]; then
-			lcos-bootmenu refresh || true
+		if command -v lcos-bootmenu >/dev/null 2>&1; then
+			lcos-bootmenu upgrade-install || true
 		fi
 		;;
 esac
