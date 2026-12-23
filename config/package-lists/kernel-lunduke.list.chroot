@@ -26,6 +26,7 @@
 # lcos36: Linux 7.3.8 stable update (742 upstream fixes); lcos35 config carried forward with olddefconfig, no option changes; 1194 modules.
 # lcos37: lcos36 + CONFIG_CRYPTO_RMD160=m (RIPEMD-160, LCOS#217 VeraCrypt/TrueCrypt); 1195 modules.
 # lcos38: hardware enablement round (CS42L43 pinctrl/SPI, CS35L56 I2C, SDCA, IPU7, AMD ISP4/XDNA, laptop platform, HID, USB-C); 1561 modules.
-linux-image-7.3.8-lunduke
-linux-headers-7.3.8-lunduke
+# lcos40: Linux 7.3.10 LTS; new kernel release 7.3.10-lunduke, so the image/headers package names and the 0095 hook KVER changed (was 7.3.8-lunduke).
+linux-image-7.3.10-lunduke
+linux-headers-7.3.10-lunduke
 lunduke-linux-kernel
