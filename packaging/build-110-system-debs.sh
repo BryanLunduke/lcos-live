@@ -53,7 +53,7 @@ BASEVER=1.1.0-7
 KEYVER=1.1.0-1
 DCVER=1.1.0-8
 DESKVER=1.1.0-1
-BRVER=1.1.0-1
+BRVER=1.1.0-2
 ZORKVER=1.1.0-1
 BOOTVER=1.1.0-5
 ver_of() { case "$1" in lcos-theme-clearlooks) echo "$CLVER";; lcos-base) echo "$BASEVER";; lcos-archive-keyring) echo "$KEYVER";; lcos-branding) echo "$BRVER";; lcos-desktop-config) echo "$DCVER";; lcos-desktop) echo "$DESKVER";; lcos-zork) echo "$ZORKVER";; lcos-bootmenu) echo "$BOOTVER";; *) echo "$VER";; esac; }
