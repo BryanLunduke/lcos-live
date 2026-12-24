@@ -1,14 +1,13 @@
 Package: lcos-bootmenu
-Version: 1.1.0-5
+Version: 1.1.0-6
 Section: admin
 Priority: optional
 Architecture: amd64
 Installed-Size: 984
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Pre-Depends: lcos-base (>= 1.1.0-7)
-Depends: grub-common, grub-efi-amd64-bin, refind (>= 0.14.2), refind (<< 0.14.3)
-Recommends: efibootmgr, grub-efi-ia32-bin
+Depends: lcos-base (>= 1.1.0-7), grub-common, grub-efi-amd64-bin, refind (>= 0.14.2), refind (<< 0.14.3), efibootmgr
+Recommends: grub-efi-ia32-bin
 Description: LCOS 1.1 boot menu (rEFInd picker, GRUB theme)
  Mac-style boot menu for LCOS 1.1. On a new UEFI install, Calamares runs
  lcos-bootmenu after GRUB and rEFInd becomes the picker: big OS icons,
@@ -20,11 +19,15 @@ Description: LCOS 1.1 boot menu (rEFInd picker, GRUB theme)
  .
  BIOS installs and the live ISO use the same navy GRUB theme (DejaVu,
  logo, OS icons) plus an "LCOS (safe graphics)" entry (nomodeset).
- The package does not install rEFInd from its maintainer scripts.
  preinst preseeds refind/install_to_esp=false, and lcos-base ships the
- same preseed plus an apt snippet, so installing this package does not
- write the EFI system partition. Only `lcos-bootmenu install` does.
- `remove` and prerm undo that. `status` prints the current state.
+ same preseed plus an apt snippet, so installing refind does not write
+ the EFI system partition. On a real installed system, postinst runs
+ `lcos-bootmenu upgrade-install` once: UEFI machines that pass the
+ guards get the LCOS rEFInd picker; BIOS, Secure Boot, a foreign
+ rEFInd, a tight or read-only ESP, and every other skip keep themed
+ GRUB. ISO builds, chroots, and live sessions do not migrate.
+ `remove` writes /etc/lcos/bootmenu-disabled so a later upgrade does
+ not put rEFInd back. `status` prints the current state.
  .
  The rEFInd binary is the patched 0.14.2 build. Devuan's refind package
  still supplies the HFS driver and icons, so Depends is bounded below

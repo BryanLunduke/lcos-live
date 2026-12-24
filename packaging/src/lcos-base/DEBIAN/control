@@ -1,12 +1,12 @@
 Package: lcos-base
-Version: 1.1.0-7
+Version: 1.1.0-8
 Section: admin
 Priority: optional
 Architecture: all
 Installed-Size: 244
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Depends: lcos-archive-keyring (>= 0.7), lcos-branding (>= 0.9-1), eject, cifs-utils, keyutils, gvfs-backends, dialog, xfce4-screensaver, xarchiver, thunar-archive-plugin, exfatprogs, xdg-desktop-portal-gtk, fonts-noto-color-emoji, firmware-iwlwifi, firmware-intel-sound, firmware-intel-graphics, fwupd, thermald, iio-sensor-proxy, switcheroo-control, ipp-usb, sane-airscan, intel-media-va-driver, zstd, console-setup, at-spi2-core, 7zip, x11-utils, libnss-mdns, system-config-printer, cups-pk-helper, fdisk, ntfs-3g, libmtp-runtime, gdebi, usbutils, less, libegl1
+Depends: lcos-archive-keyring (>= 0.7), lcos-branding (>= 0.9-1), lcos-bootmenu (>= 1.1.0-6), eject, cifs-utils, keyutils, gvfs-backends, dialog, xfce4-screensaver, xarchiver, thunar-archive-plugin, exfatprogs, xdg-desktop-portal-gtk, fonts-noto-color-emoji, firmware-iwlwifi, firmware-intel-sound, firmware-intel-graphics, fwupd, thermald, iio-sensor-proxy, switcheroo-control, ipp-usb, sane-airscan, intel-media-va-driver, zstd, console-setup, at-spi2-core, 7zip, x11-utils, libnss-mdns, system-config-printer, cups-pk-helper, fdisk, ntfs-3g, libmtp-runtime, gdebi, usbutils, less, libegl1
 Replaces: base-files
 Description: LCOS identity, GRUB drop-in, X/boot-order system config
  os-release / issue (LCOS 1.1 track), lcos-write-os-release,
@@ -218,3 +218,9 @@ Description: LCOS identity, GRUB drop-in, X/boot-order system config
  non-interactive grub-pc upgrade does not stop apt (#212). The ISO
  chroot is skipped. Not for the 1.0.x apt suite. Editor 2026-12-03;
  merged with 1.1.0-6 2026-12-09.
+ 1.1.0-8: Depends lcos-bootmenu (>= 1.1.0-6) so a 1.0.x → 1.1 upgrade
+ through the Updates tool (--no-install-recommends) installs the boot
+ menu package. preinst preseeds refind/install_to_esp=false before
+ later packages in the same apt run configure. The apt snippet
+ /etc/apt/apt.conf.d/90lcos-refind-no-esp is unchanged. Not for the
+ 1.0.x apt suite. Editor 2026-12-23.
