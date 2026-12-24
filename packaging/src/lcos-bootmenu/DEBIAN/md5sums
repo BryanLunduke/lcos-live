@@ -3,9 +3,9 @@
 f25e89d245ab86d57b50ab7e9d7eaa8b  etc/grub.d/06_lcos_bootmenu
 3742fb11e4c51e1dcb92f594cca01a8e  etc/grub.d/15_lcos_safe_graphics
 4caa5ffc282295306e181d895ff7ed89  usr/lib/lcos-bootmenu/refind_x64.efi
-c9a2a3fd73100105daea927c87c7d1c1  usr/sbin/lcos-bootmenu
-19b9912f05601ae83e2a2a6989e82cfd  usr/share/doc/lcos-bootmenu/README.Debian
-015bb7640663659ecc73e0d2ab27f33b  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
+965bee3c8faef6c491d5b08ce1286467  usr/sbin/lcos-bootmenu
+4ee1f3f17f7955cfdd9f9016b2d9f24a  usr/share/doc/lcos-bootmenu/README.Debian
+f5734ac89b6b293254cd0d480f3bbe89  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
 185dc9ad1c10d1e450548cf379009a8f  usr/share/doc/lcos-bootmenu/copyright
 0427da92ec0e8ae0a7181885eeeb66e0  usr/share/doc/lcos-bootmenu/lcos-menu.patch
 586062c84cec3e59215d7ebf2e8ef5f4  usr/share/doc/lcos-bootmenu/refind-README
@@ -107,4 +107,4 @@ e4afa129f84b105a08bd35f635f50234  usr/share/lcos-bootmenu/refind-theme/icons/os_
 ac2e0aacfffc4c956b18a02e89e6c4b1  usr/share/lcos-bootmenu/refind-theme/selection_big.png
 884cd96b0e0e99833326d0f3ead96fa3  usr/share/lcos-bootmenu/refind-theme/selection_small.png
 f586db80db841a1a69184072aa439ad0  usr/share/lcos-bootmenu/refind-theme/theme.conf
-330a1a4027e892cf00361dbc35c32970  usr/share/man/man8/lcos-bootmenu.8.gz
+5767e2b08778e69fda6f6f0fb9ea09f9  usr/share/man/man8/lcos-bootmenu.8.gz

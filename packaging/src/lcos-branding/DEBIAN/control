@@ -3,7 +3,7 @@ Version: 1.1.0-2
 Section: x11
 Priority: optional
 Architecture: all
-Installed-Size: 13464
+Installed-Size: 21984
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
 Depends: plymouth-label
