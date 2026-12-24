@@ -1,5 +1,5 @@
 Package: lcos-base
-Version: 1.1.0-8
+Version: 1.1.0-9
 Section: admin
 Priority: optional
 Architecture: all
@@ -224,3 +224,13 @@ Description: LCOS identity, GRUB drop-in, X/boot-order system config
  later packages in the same apt run configure. The apt snippet
  /etc/apt/apt.conf.d/90lcos-refind-no-esp is unchanged. Not for the
  1.0.x apt suite. Editor 2026-12-23.
+ 1.1.0-9: on a real Legacy BIOS machine, preinst records
+ grub-pc/install_devices when that answer is empty, and clears stale
+ grub-pc/install_devices_empty and install_devices_failed_upgrade
+ flags, before grub-pc configures in the same apt run. 1.1.0-7 did
+ this in postinst, which is too late: dpkg configures grub-pc first,
+ grub-pc stays half-configured, and apt-get upgrade exits 100.
+ postinst keeps the same seed as a no-op once the answer is set.
+ Chroot, ISO live-build, DPKG_ROOT, live USB, and UEFI are skipped.
+ The refind/install_to_esp=false preseed is unchanged. Not for the
+ 1.0.x apt suite. Editor 2026-12-24.

@@ -150,13 +150,17 @@ if [ "$1" = configure ]; then
     printf '%s\n' 'refind refind/install_to_esp boolean false' | debconf-set-selections || true
   fi
 
-  # LCOS 1.1.0-7 (#212): a BIOS install can leave grub-pc/install_devices
-  # empty, and grub-pc's postinst then fails a non-interactive upgrade.
-  # Record the disk only on a real machine, and only when the answer is
-  # still empty. Skip a chroot: during the ISO build grub-probe can see
-  # the build host. Calamares records the same answer from
-  # `lcos-bootmenu install` after GRUB is written.
+  # LCOS 1.1.0-7 (#212), moved to preinst in 1.1.0-9: a BIOS install can
+  # leave grub-pc/install_devices empty, and grub-pc's postinst then fails
+  # a non-interactive upgrade. preinst records the disk before grub-pc
+  # configures in the same apt run. This block stays as a fallback and is
+  # a no-op once the answer is already set. Same guards as preinst: real
+  # installed Legacy BIOS only; skip chroot, DPKG_ROOT, live USB, UEFI.
+  # Calamares records the same answer from `lcos-bootmenu install` after
+  # GRUB is written.
   if [ -z "${DPKG_ROOT:-}" ] && [ "$in_chroot" = no ] \
+     && [ ! -e /run/live/medium ] && [ ! -e /lib/live/mount ] \
+     && [ ! -d /sys/firmware/efi ] \
      && [ -f /boot/grub/i386-pc/core.img ] \
      && command -v grub-probe >/dev/null 2>&1 \
      && command -v debconf-set-selections >/dev/null 2>&1; then
@@ -169,7 +173,11 @@ if [ "$1" = configure ]; then
         fi
         current=$(printf '%s' "$current" | tr -d '[:space:]')
         if [ -z "$current" ]; then
-          if printf 'grub-pc grub-pc/install_devices multiselect %s\n' "$disk" | debconf-set-selections; then
+          if printf '%s\n' \
+              "grub-pc grub-pc/install_devices multiselect $disk" \
+              'grub-pc grub-pc/install_devices_empty boolean false' \
+              'grub-pc grub-pc/install_devices_failed_upgrade boolean false' \
+              | debconf-set-selections; then
             echo "lcos-base: recorded grub-pc/install_devices=$disk"
           else
             echo "lcos-base: could not record grub-pc/install_devices" >&2

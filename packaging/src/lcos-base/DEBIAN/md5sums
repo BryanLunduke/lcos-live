@@ -22,6 +22,6 @@ c4a736801446af16ab2c4fe13d4ba604  etc/issue
 1c677d4fd5e55873f0f475bc511618e1  usr/libexec/system-sleep/lcos-sleep
 6f597a501a2e679716263a746ba733ef  usr/local/sbin/lcos-write-os-release
 5b90c679f46607fa88d6367dbddc736c  usr/share/X11/xorg.conf.d/05-lcos-singledriver.conf
-dbf885d563fa0d2fdd5093c8a8e7a44c  usr/share/doc/lcos-base/changelog.gz
+09b33fd61d9a2c5c7c208a53f87171e0  usr/share/doc/lcos-base/changelog.gz
 e082e949338be5244e6b201963071fe8  usr/share/doc/lcos-base/copyright
 776cd7b3d6b91ff04930e6508e22b1fe  usr/share/lcos-base/print-applet-hidden.desktop

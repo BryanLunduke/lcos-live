@@ -3,6 +3,80 @@ set -e
 # LCOS 0.9.2-2 (#115/#118): /etc/init.d/lcos-amdgpu-ddx (conffile in
 # 0.9.1-2 .. 0.9.2-1) is dropped; Xorg autoselects the AMD driver again.
 # Disable its rcS link while the script still exists, then let dpkg remove it.
+
+# Optional overrides for package tests. A normal install leaves them unset.
+LCOS_BOOT=${LCOS_BASE_BOOT:-/boot}
+LCOS_EFI=${LCOS_BASE_EFI:-/sys/firmware/efi}
+LCOS_LIVE_MEDIUM=${LCOS_BASE_LIVE_MEDIUM:-/run/live/medium}
+LCOS_LIVE_MOUNT=${LCOS_BASE_LIVE_MOUNT:-/lib/live/mount}
+
+# LCOS 1.1.0-9 (#212): grub-pc.postinst runs before lcos-base.postinst in
+# the same apt upgrade, so an empty grub-pc/install_devices answer leaves
+# grub-pc half-configured and apt exits 100. Seed the disk here, on
+# install and upgrade, before later packages in this run unpack or
+# configure. Fail-open: every error is ignored so preinst never aborts.
+# Only a real installed Legacy BIOS system is touched. Chroot, ISO
+# live-build, DPKG_ROOT, live USB, and UEFI are skipped. postinst keeps
+# the same seed and is a no-op once this has recorded a device.
+seed_grub_pc_install_devices() {
+  [ -z "${DPKG_ROOT:-}" ] || return 0
+  if [ "${LCOS_BASE_TEST_CHROOT:-}" = 1 ]; then
+    return 0
+  fi
+  if command -v ischroot >/dev/null 2>&1 && ischroot; then
+    return 0
+  fi
+  [ -e "$LCOS_LIVE_MEDIUM" ] && return 0
+  [ -e "$LCOS_LIVE_MOUNT" ] && return 0
+  # UEFI firmware: this machine is not a Legacy BIOS install.
+  [ -d "$LCOS_EFI" ] && return 0
+  [ -f "$LCOS_BOOT/grub/i386-pc/core.img" ] || return 0
+  command -v grub-probe >/dev/null 2>&1 || return 0
+  command -v debconf-set-selections >/dev/null 2>&1 || return 0
+  # grub-pc must already be on the system (installed, or unpacked for
+  # upgrade). A UEFI-only disk without grub-pc is left alone.
+  if command -v dpkg-query >/dev/null 2>&1; then
+    grub_pc_status=$(dpkg-query -W -f='${Status}' grub-pc 2>/dev/null || true)
+    case "$grub_pc_status" in
+      *" ok installed"|*" ok unpacked"|*" ok half-configured"|*" ok triggers-awaited"|*" ok triggers-pending")
+        ;;
+      *)
+        return 0
+        ;;
+    esac
+  else
+    return 0
+  fi
+
+  disk=$(grub-probe --target=disk "$LCOS_BOOT/grub" 2>/dev/null || true)
+  case "$disk" in
+    /dev/*) ;;
+    *) return 0 ;;
+  esac
+
+  current=""
+  if command -v debconf-communicate >/dev/null 2>&1; then
+    current=$(printf 'GET grub-pc/install_devices\n' | debconf-communicate grub-pc 2>/dev/null | sed -n 's/^0 //p' || true)
+  fi
+  current=$(printf '%s' "$current" | tr -d '[:space:]')
+  if [ -n "$current" ]; then
+    return 0
+  fi
+
+  # Record the disk and clear stale flags from a previous empty or
+  # failed grub-pc configure, so a non-interactive upgrade can proceed.
+  if printf '%s\n' \
+      "grub-pc grub-pc/install_devices multiselect $disk" \
+      'grub-pc grub-pc/install_devices_empty boolean false' \
+      'grub-pc grub-pc/install_devices_failed_upgrade boolean false' \
+      | debconf-set-selections; then
+    echo "lcos-base: recorded grub-pc/install_devices=$disk"
+  else
+    echo "lcos-base: could not record grub-pc/install_devices" >&2
+  fi
+  return 0
+}
+
 if [ "$1" = upgrade ] || [ "$1" = install ]; then
   # Seed before later packages in this apt run configure. refind's
   # postinst writes the ESP when install_to_esp is true; keep it false
@@ -10,6 +84,7 @@ if [ "$1" = upgrade ] || [ "$1" = install ]; then
   if command -v debconf-set-selections >/dev/null 2>&1; then
     printf '%s\n' 'refind refind/install_to_esp boolean false' | debconf-set-selections || true
   fi
+  seed_grub_pc_install_devices || true
   if [ -n "$2" ] && dpkg --compare-versions "$2" lt 0.9.2-2~; then
     if command -v update-rc.d >/dev/null 2>&1; then
       update-rc.d -f lcos-amdgpu-ddx remove >/dev/null 2>&1 || true
