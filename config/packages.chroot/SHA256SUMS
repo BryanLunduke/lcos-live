@@ -2,8 +2,8 @@ ef259633cef7a16974ccb6ae11c64dc849933ed1fa96dd874b164efc72667f36  alsa-ucm-conf_
 d58a00a54522982318dd515fd8b864c0001c8ee01d0a9c6ffe519b7975d135ec  firmware-sof-signed_2026.09.1-1_all.deb
 61fefa8a1a5818524fcbf4ddbc5bae834ca689d3461e21bb464d05c760d30072  lcos-appimage-thumbnailer_0.9.4-1_all.deb
 ecbb74c2856df298110f4670a22fbc6150f5b6311e8007f3e6b6f51c998b2453  lcos-archive-keyring_1.1.0-1_all.deb
-0dd95ac4dc6bca3c3d58b78bd8a1fbf789d309be43f10e87e5753ba4c41c5fb4  lcos-base_1.1.0-9_all.deb
-0f7ca09eea5dfeff4bd2c6add4409ae2af3e6d7106000e6ae818ab6c056924b7  lcos-bootmenu_1.1.0-6_amd64.deb
+42e5eb4903616c0e1667b8147f608133345ece4ee656c8b80b021887598ade84  lcos-base_1.1.0-10_all.deb
+03e2ef8cecc3479b0f2a9c4333f05e0a00f212fedfdc5540ae82c425c739fb5e  lcos-bootmenu_1.1.0-7_amd64.deb
 5a46893397dd660a2ae7fe934eae1c3b048ae8efa3f4af3910913b241db9e94f  lcos-branding_1.1.0-2_all.deb
 01f26193abebf199eabea0e506c57cb29f3937cc26f3eddd006239ef9c44cbc7  lcos-desktop-config_1.1.0-9_all.deb
 3fdeaeaec141b57d4d39c663753434cabac73ebbf6a130d4ee9acc417ed87d4f  lcos-desktop_1.1.0-1_all.deb
@@ -23,7 +23,7 @@ fc315a2830ea515c6338b35af447a47653e2929524156609dda8e5b9b2a2a7e3  lunduke-paint_
 d15be2a819f56c5cdf19297fcee0796109c91b80bddf46f09481b4b30f8e81bd  lunduke-space_0.1.1-3_amd64.deb
 848c48d846f2370fb27e494c58a2a063765cdde5835cc8c1e68c0354f62f03a3  lunduke-system-monitor_1.1.0-5_amd64.deb
 379c67c0175a985f3f19531b783f1e47ca9db67711c38c92756035fb5ab86ae3  lunduke-terminal_1.1.0-8_amd64.deb
-8466318c015645a1492376b3367d079c0b6e82448bc3f2b84f3228a71566b0ff  lunduke-video-editor_1.1.0-6_amd64.deb
+3292c33376f6077760acae95e6b045a99fbe497eb3db2eaa44065d4db9a57b40  lunduke-video-editor_1.1.0-7_amd64.deb
 0eb0629e12000c1178bc860c8d45ccd1969686c460f1da44a35dfc1527b41668  lunduke-video_1.1.0-14_amd64.deb
 1c828c0dbfe7e6ac9c0ec7377888ab1edb25aae44fbc6408fe59156a09e037d8  xlibre-x11-common_25.2.4-1+lcos1_all.deb
 c99f1142876f97bebad33b36b65dc03e86813c9b95629803d0e795ec63d19f65  xlibre_25.2.4-1+lcos1_amd64.deb
