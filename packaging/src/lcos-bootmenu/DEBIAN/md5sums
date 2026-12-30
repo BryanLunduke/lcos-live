@@ -4,8 +4,8 @@ f25e89d245ab86d57b50ab7e9d7eaa8b  etc/grub.d/06_lcos_bootmenu
 3742fb11e4c51e1dcb92f594cca01a8e  etc/grub.d/15_lcos_safe_graphics
 4caa5ffc282295306e181d895ff7ed89  usr/lib/lcos-bootmenu/refind_x64.efi
 965bee3c8faef6c491d5b08ce1286467  usr/sbin/lcos-bootmenu
-4ee1f3f17f7955cfdd9f9016b2d9f24a  usr/share/doc/lcos-bootmenu/README.Debian
-f5734ac89b6b293254cd0d480f3bbe89  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
+1160cbf63da2ffd1e382f853ab672b35  usr/share/doc/lcos-bootmenu/README.Debian
+08e7e1a0e17598c376541ea219417afd  usr/share/doc/lcos-bootmenu/changelog.Debian.gz
 185dc9ad1c10d1e450548cf379009a8f  usr/share/doc/lcos-bootmenu/copyright
 0427da92ec0e8ae0a7181885eeeb66e0  usr/share/doc/lcos-bootmenu/lcos-menu.patch
 586062c84cec3e59215d7ebf2e8ef5f4  usr/share/doc/lcos-bootmenu/refind-README
@@ -30,7 +30,7 @@ d4ef8ab711a2e950e5db57eb28c4ca06  usr/share/grub/themes/lcos/lcos-logo.png
 6c0d819027fe29aa53a73d6b0789be2f  usr/share/grub/themes/lcos/select_se.png
 2e94e72a7db0b72a7ec29c25c8b4bba9  usr/share/grub/themes/lcos/select_sw.png
 2e94e72a7db0b72a7ec29c25c8b4bba9  usr/share/grub/themes/lcos/select_w.png
-6c50626358180946b0ef930831f87d9c  usr/share/grub/themes/lcos/theme.txt
+12aaf8dafa738ccf561ec8906db66c3d  usr/share/grub/themes/lcos/theme.txt
 23b7ac86ceea33bd1fe3475ef407c525  usr/share/lcos-bootmenu/refind-theme/background.png
 6c92ed8956f52d3b6584482bf0ee8da4  usr/share/lcos-bootmenu/refind-theme/dejavu-mono-16.png
 e4b39a5835c4ebf6ae9d032f71b33607  usr/share/lcos-bootmenu/refind-theme/icons/func_firmware.png

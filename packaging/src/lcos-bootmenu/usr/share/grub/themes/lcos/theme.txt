@@ -37,7 +37,7 @@ terminal-border: "0"
         left = 0
         width = 100%
         height = 22
-        text = "LCOS 1.1 Beta 1"
+        text = "LCOS 1.1"
         align = "center"
         color = "#d6deea"
         font = "DejaVu Sans Regular 16"
