@@ -21,6 +21,8 @@ slideshow:
     - lcos-05-slide-04.png
     - lcos-05-slide-05.png
     - lcos-05-slide-06.png
+    - lcos-05-slide-07.png
+    - lcos-05-slide-08.png
 # Calamares 3.3.x style keys are case-sensitive and start with a capital
 # letter. The old 3.2 names (sidebarBackground, sidebarText, sidebarTextSelect,
 # sidebarTextHighlight) are rejected as "Unknown branding style entry", which
