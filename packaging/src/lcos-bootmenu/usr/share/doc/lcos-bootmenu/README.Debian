@@ -92,7 +92,7 @@ BIOS
 ----
 There is no rEFInd. GRUB uses /usr/share/grub/themes/lcos (navy field,
 the smooth badge, DejaVu, a selection bar, icons for Linux, Windows,
-macOS and Haiku, and the text "LCOS 1.1 Beta 1"). Timeout stays at 5
+macOS and Haiku, and the text "LCOS 1.1"). Timeout stays at 5
 seconds and os-prober still lists other systems. "LCOS (safe graphics)"
 is the newest kernel plus nomodeset.
 `lcos-bootmenu install` records grub-pc/install_devices when that

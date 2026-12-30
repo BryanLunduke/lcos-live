@@ -1,5 +1,5 @@
 Package: lcos-bootmenu
-Version: 1.1.0-6
+Version: 1.1.0-7
 Section: admin
 Priority: optional
 Architecture: amd64
@@ -42,3 +42,7 @@ Description: LCOS 1.1 boot menu (rEFInd picker, GRUB theme)
  when that answer is empty (#212). The GRUB passphrase prompt loads
  /boot/grub/lcos.gkb when the prompt is in grub.cfg. An encrypted /boot
  asks in the GRUB image itself and still uses the US layout.
+ .
+ 1.1.0-7: installed GRUB theme text is "LCOS 1.1" (was
+ "LCOS 1.1 Beta 1"). README.Debian updated to match. Nothing else
+ changed. Not for the 1.0.x apt suite. Editor 2026-12-29.

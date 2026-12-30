@@ -72,16 +72,16 @@ mkdir -p "$WORK/binary/.disk" "$WORK/chroot/etc"
 printf '%s\n' 'Debian GNU/Linux 1.1.0-beta1 "Excalibur" - Snapshot amd64 LIVE Binary 20261204-08:25' \
 	> "$WORK/binary/.disk/info"
 cat > "$WORK/chroot/etc/os-release" <<OS
-PRETTY_NAME="LCOS 1.1 Beta 1"
+PRETTY_NAME="LCOS 1.1"
 NAME="LCOS"
-VERSION_ID="1.1.0-beta1"
-VERSION="1.1 Beta 1"
+VERSION_ID="1.1"
+VERSION="1.1"
 VERSION_CODENAME=excalibur
 ID=lcos
 OS
 ( cd "$WORK/binary" && "$HOOK" )
 got=$(cat "$WORK/binary/.disk/info")
-want='LCOS 1.1 Beta 1 - Snapshot amd64 LIVE Binary 20261204-08:25'
+want='LCOS 1.1 - Snapshot amd64 LIVE Binary 20261204-08:25'
 if [ "$got" = "$want" ]; then
 	pass "0110 hook rewrites .disk/info (got: $got)"
 else
@@ -97,7 +97,7 @@ fi
 printf '%s\n' 'Debian GNU/Linux 1.1.0-beta1 "Excalibur" - Snapshot amd64 LIVE Binary 20261204-08:25' \
 	> "$WORK/binary/.disk/info"
 cat > "$WORK/chroot/etc/os-release" <<OS
-PRETTY_NAME="LCOS 1.1 Beta 1 (excalibur)"
+PRETTY_NAME="LCOS 1.1 (excalibur)"
 OS
 if ( cd "$WORK/binary" && "$HOOK" ) >/tmp/lcos-disk-info-refuse.out 2>&1; then
 	fail "0110 hook should refuse a PRETTY_NAME that contains excalibur"
