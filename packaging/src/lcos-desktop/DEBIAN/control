@@ -1,12 +1,12 @@
 Package: lcos-desktop
-Version: 1.1.0-1
+Version: 1.1.0-2
 Section: metapackages
 Priority: optional
 Architecture: all
 Installed-Size: 28
 Maintainer: LCOS <lcos@lunduke.com>
 Homepage: https://lunduke.com
-Depends: lcos-base (>= 0.7), lcos-desktop-config (>= 1.1.0-5), lcos-theme-clearlooks (>= 0.7), plymouth, libplymouth5, pulseaudio, pulseaudio-utils, xfce4-pulseaudio-plugin, alsa-utils, xfce4-power-manager, xfce4-power-manager-plugins, upower, lcos-appimage-thumbnailer (>= 0.7), tumbler
+Depends: lcos-base (>= 0.7), lcos-desktop-config (>= 1.1.0-5), lcos-theme-clearlooks (>= 0.7), plymouth, libplymouth5, pulseaudio, pulseaudio-utils, xfce4-pulseaudio-plugin, alsa-utils, xfce4-power-manager, xfce4-power-manager-plugins, upower, lcos-appimage-thumbnailer (>= 0.7), tumbler, lcos-software-center, lunduke-calculator, lunduke-city-2, lunduke-space, lunduke-system-monitor, lunduke-video-editor
 Recommends: xfce4, lightdm, lightdm-gtk-greeter, elementary-xfce-icon-theme, gtk2-engines, lcos-zork, micropolis, lunduke-paint
 Description: LCOS XFCE desktop edition metapackage
  Pulls LCOS identity, XFCE look, and Clearlooks. Depends on
@@ -20,3 +20,9 @@ Description: LCOS XFCE desktop edition metapackage
  mixer button opens that page (lcos-desktop-config 1.1.0-5, which this
  version requires). An upgraded system keeps an installed pavucontrol.
  Editor 2026-12-04.
+ .
+ 1.1.0-2: depends on the six new LCOS 1.1 apps (lcos-software-center,
+ lunduke-calculator, lunduke-city-2, lunduke-space, lunduke-system-monitor,
+ lunduke-video-editor) so upgrades from 1.0.x and 1.1 Beta pull them in
+ while allowing users to remove any app later without losing desktop
+ settings. Editor 2027-01-02.
